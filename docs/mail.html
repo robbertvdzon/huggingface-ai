@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contactgegevens uit een mail halen · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Contactgegevens uit een mail halen</h1>
+<p class="soort">Token Classification</p>
+    <p>Welke prompt geef je mee? Bij dit model laat je de opdracht weg. Geef de tekst rechtstreeks aan de functie die <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> aanroept.</p>
+    <blockquote>Mail naar <mark>sam@example.org</mark> of bel <mark>06-12345678</mark> voor een afspraak op <mark>Kerkstraat 12</mark> in <mark>Haarlem</mark></blockquote>
+
+<h3>Op je Mac</h3>
+<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+
+<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="mail.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/mail.py --alle 'Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem'</code></pre>
+<h3>Wat komt eruit?</h3>
+    <pre><code>EMAIL sam@example.org
+PHONE 06-12345678
+ADDRESS Kerkstraat 12
+CITY Haarlem</code></pre>
+    <p>Het model wijst de stukjes aan. De bibliotheek voegt de tokens samen en geeft per groep het label en de posities terug. Met die posities haal je de originele tekst op.</p>
+    <pre><code>for groep in herken(tekst):
+    waarde = tekst[groep["start"]:groep["end"]]
+    print(groep["entity_group"], waarde)</code></pre>
+<h3>Alleen het e-mailadres</h3><pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/mail.py 'Mail me op sam@example.org.'</code></pre>
+  <p>De uitvoer van deze test was <code>sam@example.org</code>. In <a href="mail.py">mail.py</a> maakt <code>pipeline</code> een functie die tekst accepteert. Bij <code>herken(tekst)</code> gaat de hele zin naar het model. De lus houdt de groepen met het label EMAIL over. Bij nul treffers print het script niets. Probeer eens twee adressen in één zin.</p>
+  <p>Aan een chatmodel kun je bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet je code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
+    <details>
+      <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
+      <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
+      <p>Je kunt Qwen ook vragen een afdeling te schrijven. Dan los je met tekstgeneratie een classificatieprobleem op. Dat verklaart waarom het taakfilter maar een deel van de mogelijke oplossingen laat zien. <a href="https://huggingface.co/learn/llm-course/chapter1/6">Meer over de drie bouwvormen</a>.</p>
+    </details>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

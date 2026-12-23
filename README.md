@@ -1,31 +1,21 @@
 # Hoe vind je een AI-model op Hugging Face?
 
-[Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Zelf aan de slag](https://robbertvdzon.github.io/huggingface-ai/zelf.html)
+[Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Lokale voorbeelden](https://robbertvdzon.github.io/huggingface-ai/taken.html)
 
-Lokale Python-proeven voor softwareontwikkelaars. Gebruik [uv](https://docs.astral.sh/uv/) om de scripts vanaf de root van deze repo uit te voeren.
-
-```sh
-uv run docs/fill_mask.py 'De hoofdstad van Nederland is <mask>.'
-uv run docs/mail.py --alle "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"
-uv run docs/sentiment.py
-uv run docs/zoeken.py "Ik wil mijn afspraak verzetten."
-```
-
-De eerste keer worden libraries en modelgewichten gedownload.
-
-Start de site lokaal met `python3 -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000).
-
-## Meer voorbeelden
-
-[Alle 52 taken](https://robbertvdzon.github.io/huggingface-ai/#taken) · [Praktijkproeven](https://robbertvdzon.github.io/huggingface-ai/taken.html) · [Delen en hosten](https://robbertvdzon.github.io/huggingface-ai/delen.html)
+Open Terminal op je Mac. Installeer [uv](https://docs.astral.sh/uv/) zo nodig met `brew install uv`. Kies een voorbeeld en voer het commando uit vanuit een willekeurige map.
 
 ```sh
-uv run docs/mail.py "Mail me op sam@example.org."
-uv run docs/archief.py
-uv run docs/aanvullen.py
-uv run docs/samenvatten.py
-uv run docs/beeld.py foto.jpg
-uv run docs/verkeer.py --uur 8 --regen
+uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is <mask>.'
 ```
 
-Gebruik voor beeldherkenning een eigen fotobestand. De verkeersproef traint op fictieve tellingen.
+De scripts draaien lokaal. Bij de eerste start downloadt uv de benodigde bibliotheken en halen de voorbeelden hun modelbestanden op. De verkeersproef traint zelf op fictieve tellingen.
+
+- [Een ontbrekend woord invullen](https://robbertvdzon.github.io/huggingface-ai/fill-mask.html) · Fill-Mask
+- [Contactgegevens uit een mail halen](https://robbertvdzon.github.io/huggingface-ai/mail.html) · Token Classification
+- [Het sentiment van een bericht bepalen](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) · Text Classification
+- [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity
+- [Katten op een foto aanwijzen](https://robbertvdzon.github.io/huggingface-ai/beeld.html) · Object Detection
+- [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation
+- [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Summarization
+- [Namen in een archieftekst vinden](https://robbertvdzon.github.io/huggingface-ai/archief.html) · Token Classification
+- [Verkeersdrukte voorspellen](https://robbertvdzon.github.io/huggingface-ai/verkeer.html) · Tabular Regression

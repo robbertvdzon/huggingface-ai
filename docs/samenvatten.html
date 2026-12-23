@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Een werkbon inkorten · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Een werkbon inkorten</h1>
+<p class="soort">Summarization</p>
+    <p>Je kunt zoeken op <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a> en bij elke kandidaat kijken in welke taal en op welk soort teksten hij is getraind. Je kunt ook een instructiemodel gebruiken. Hier gebruik je Text Generation voor een samenvatting. Het model is <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5 1.5B Instruct</a>.</p>
+    <p>In <a href="samenvatten.py">het script</a> staat de opdracht ‘Vat de tekst samen in één Nederlandse zin. Behoud de terugbelafspraak.’ Dit is de invoer.</p>
+    <blockquote>De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. De klant wil donderdag teruggebeld worden. Een nieuwe afspraak is nog niet gemaakt.</blockquote>
+
+<h3>Op je Mac</h3>
+<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+
+<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="samenvatten.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/samenvatten.py</code></pre>
+<h3>Wat komt eruit?</h3>
+    <p>Tijdens de test maakte Qwen daar onder andere ‘dinsdag om 14:00 uur’ en ‘donderdag om 15:30 uur’ van. Die tijden staan nergens in de invoer. Ook de instructie om één zin te schrijven ging mis. Controleer op een reeks werkbonnen of de afspraak behouden blijft en of er data, tijden of toezeggingen bij komen.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/samenvatten.py 'De oven werkt weer. De klant wil vrijdag worden teruggebeld.'</code></pre>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

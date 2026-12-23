@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namen in een archieftekst vinden · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Namen in een archieftekst vinden</h1>
+<p class="soort">Token Classification</p>
+    <p>Wie opende in de jaren twintig een winkel in Heemskerk? Om die vraag te beantwoorden kun je de artikelen van de Historische Kring Heemskerk doorzoeken. Een lijst van alle mensen en alle winkels zou een begin zijn. Maar wie opende welke winkel?</p>
+    <p>Neem deze fictieve archiefzin.</p>
+    <blockquote>In 1924 opende Anna Visser een bakkerij in Heemskerk.</blockquote>
+
+<h3>Op je Mac</h3>
+<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+
+<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="archief.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/archief.py 'In 1924 opende Anna Visser een bakkerij in Heemskerk.'</code></pre>
+<h3>Wat komt eruit?</h3>
+    <p>Met <a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> kies je zelf welke gegevens je zoekt. In <a href="archief.py">archief.py</a> geef je de tekst en vier labels mee.</p>
+    <pre><code>model.predict_entities(tekst, ["person", "location", "year", "business"])</code></pre>
+    <p>Dit geeft het model terug, inclusief de begin- en eindposities.</p>
+    <pre><code>year      1924         3   7
+person    Anna Visser 15  26
+business  bakkerij    31  39
+location  Heemskerk   43  52</code></pre>
+    <p>Het woord ‘opende’ ontbreekt. Juist dat werkwoord vertelt welke relatie er tussen Anna en de bakkerij bestaat. Leg de opening als gebeurtenis vast in een kennisgraaf. Zo kun je later een tweede bron of een afwijkend jaartal toevoegen.</p>
+    <pre><code>Anna Visser ── verrichtte ──► opening #1
+opening #1  ── van ─────────► bakkerij #1
+opening #1  ── plaats ──────► Heemskerk
+opening #1  ── jaar ────────► 1924</code></pre>
+<p>Dit schema is met de hand uit de zin afgeleid. Voor een vervolgstap kun je de originele alinea en de gevonden namen aan een instructiemodel geven. Probeer bijvoorbeeld deze opdracht.</p>    <pre><code>Zoek expliciet genoemde openingen van winkels.
+Geef een JSON-lijst met per opening de velden
+wie, zaak, plaats, jaar en letterlijk_bewijs.
+Vul onbekende velden met null. Neem de bewijszin exact over.
+Sla ontkende of alleen geplande openingen over.
+Geef [] als de tekst geen opening bevestigt.</code></pre>
+    <p>Probeer nu ‘Anna Visser opende in 1924 geen bakkerij in Heemskerk.’ Dezelfde namen zijn aanwezig. Het gewenste antwoord is nu <code>[]</code>. Dit ene woordje is een mooie test voor de stap die relaties uit tekst haalt.</p>
+    <h3>Hoe pas je dat toe op het hele archief?</h3>
+    <ol>
+      <li>Loop elk artikel langs en splits het op in passages met het artikelnummer, de versie, pagina en tekstpositie. Bewaar ook het originele fragment. Een zoekopdracht naar ‘bakkerij’ zou bijvoorbeeld een artikel met alleen het woord ‘broodwinkel’ kunnen missen.</li>
+      <li>Leg per passage de gevonden namen en gebeurtenissen als voorlopige beweringen vast. Controleer in code of de bewijszin letterlijk voorkomt. Controleer ook of die zin de bewering ondersteunt. Een krant uit 1970 kan over een opening in 1924 schrijven.</li>
+      <li>Vergelijk vermeldingen op naam, adres en periode. Laat twijfelgevallen door een archiefkenner beoordelen. Twee mensen met dezelfde naam kunnen verschillende personen zijn. Bewaar tegenstrijdige dateringen met hun eigen bronnen.</li>
+      <li>Test op nagekeken artikelen, inclusief OCR-fouten en herdrukken. Tel hoeveel openingen ontbreken en hoeveel koppelingen fout zijn. Laat elke link terugwijzen naar een vindplaats die de lezer mag zien. Werk bij bronwijzigingen ook de afgeleide gegevens bij.</li>
+    </ol>
+    <p>Begin met die ene relatie en een kleine selectie artikelen. Voor de eerste versie volstaan tabellen met gebeurtenissen, betrokkenen en vindplaatsen in PostgreSQL. Alleen de herkenning van de vier vermeldingen hierboven is in deze proef uitgevoerd.</p>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoeken op betekenis · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Zoeken op betekenis</h1>
+<p class="soort">Sentence Similarity</p>
+  <p>In <a href="zoeken.py">zoeken.py</a> staan drie mails. Het <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">meertalige MiniLM-model</a> maakt van iedere mail en de vraag een vector met 384 getallen. Start het script met de standaardvraag.</p>
+
+<h3>Op je Mac</h3>
+<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+
+<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="zoeken.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Ik wil mijn afspraak verzetten.'</code></pre>
+<h3>Wat komt eruit?</h3>
+  <p>Dit zijn de zoekopdracht en de drie scores.</p>
+  <pre><code>Ik wil mijn afspraak verzetten.
+
+0.299  Kan de monteur een dag later komen?
+0.192  Het bedrag op de rekening klopt volgens mij niet.
+0.127  Mijn vaatwasser lekt alweer na de reparatie.</code></pre>
+  <p>Hoe komt die volgorde tot stand? Deze twee regels doen het werk.</p>
+  <pre><code>vectoren = model.encode([vraag, *mails], normalize_embeddings=True)
+scores = vectoren[1:] @ vectoren[0]</code></pre>
+  <p>De eerste rij bevat de vector van de vraag. Iedere volgende rij hoort bij een mail. De <code>@</code> vermenigvuldigt per mail de overeenkomstige getallen met elkaar en telt de 384 producten op. Omdat alle vectoren vooraf lengte één hebben gekregen, is dat de <em>cosinusgelijkenis</em>. Hoe hoger de score, hoe meer de twee vectoren dezelfde kant op wijzen. 0,299 is dus geen percentage correct.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Ik heb te veel betaald.'</code></pre>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Mijn fiets is gestolen.'</code></pre>
+  <p>Bij de vraag over de gestolen fiets zie je een nadeel van altijd het bovenste resultaat tonen. Ook bij een vraag die nergens bij past, eindigt er een mail bovenaan. In een echte zoekfunctie kun je de vectoren van de mails vooraf opslaan en per zoekopdracht alleen de nieuwe vraag omzetten.</p>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

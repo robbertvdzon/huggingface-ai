@@ -130,3 +130,22 @@ nav a[aria-current] { text-decoration: underline; }
   #taaktabel .aantal { color: #435960; font-size: .86rem; }
   #taaktabel tbody tr { padding-block: .5rem; border-bottom: 1px solid var(--line); }
 }
+
+.proeven { padding: 0; margin: 2rem 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+.proeven li { margin: 0; border-top: 1px solid var(--line); }
+.proeven a { display: block; height: 100%; padding: 1.15rem 0 1.45rem; text-decoration: none; }
+.proeven span, .soort { color: var(--rust); font-size: .85rem; font-weight: 650; }
+article > h1 + .soort { margin-top: -1.5rem; }
+.proeven strong { display: block; margin: .35rem 0; font: 400 1.55rem/1.1 Georgia, serif; letter-spacing: -.025em; }
+.proeven small { display: block; font-size: .92rem; line-height: 1.5; }
+.proeven a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.terminal { display: flex; gap: .85rem; align-items: flex-start; }
+.terminal code { flex: 1; min-width: 0; }
+.terminal button { order: 1; cursor: pointer; color: white; background: transparent; border: 1px solid #a4b7b3; padding: .3rem .6rem; font: 600 .8rem system-ui; border-radius: .3rem; }
+.terminal button:is(:hover,:focus-visible) { background: var(--green); }
+@media (max-width: 960px) { .proeven { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) {
+  .proeven { grid-template-columns: 1fr; }
+  .terminal { display: block; padding: 1rem; }
+  .terminal button { display: block; margin: 0 0 .6rem auto; }
+}

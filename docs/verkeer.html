@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verkeersdrukte voorspellen · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Verkeersdrukte voorspellen</h1>
+<p class="soort">Tabular Regression</p>
+    <p>De voorspelling gaat over het aantal voertuigen dat in een kwartier één meetpunt passeert. Elke rij bevat het uur, of het weekend is en of er regen verwacht wordt. Het gewenste antwoord is een getal. Dat heet <strong>regressie</strong>.</p>
+
+<h3>Op je Mac</h3>
+<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+
+<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="verkeer.py">het Python-script</a> en de benodigde bibliotheken op. Het script traint het model lokaal met fictieve gegevens.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/verkeer.py --uur 8 --regen</code></pre>
+<h3>Wat komt eruit?</h3>
+    <p>In <a href="verkeer.py">verkeer.py</a> genereer je acht weken fictieve tellingen met een ochtend- en avondspits. Met <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">RandomForestRegressor</a> train je lokaal een verzameling beslisbomen op de eerste zeven weken. De bomen schatten ieder een aantal. Het gemiddelde is de voorspelling.</p>
+    <p>Voor een regenachtige werkdag om acht uur voorspelde het model 166 voertuigen per kwartier. In de laatste week zat het model er gemiddeld 6,5 voertuigen naast. Gewoon de telling van een week eerder overnemen gaf een gemiddelde afwijking van 11,7. Die cijfers gelden alleen voor deze fictieve weg.</p>
+<p>Verander nu alleen het type dag. Het uur en de regen blijven gelijk.</p><pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/verkeer.py --uur 8 --regen --weekend</code></pre>
+    <p>Wil je met de laatste reeks tellingen de volgende vier kwartieren voorspellen? Probeer dan <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a>. Dat tijdreeksmodel kan extra kenmerken meenemen. Geef voor morgen alleen gegevens mee die je vandaag al kent, zoals de weersverwachting. Beoordeel beide aanpakken op dezelfde latere weken en bekijk apart hoe vaak je een drukke spits onderschat.</p>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

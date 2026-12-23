@@ -14,9 +14,7 @@
   <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
   <nav aria-label="Blog">
     <a href="./" aria-current="page">Artikel</a>
-    <a href="taken.html">Praktijkproeven</a>
-    <a href="zelf.html">Zelf aan de slag</a>
-    <a href="delen.html">Delen en hosten</a>
+    <a href="taken.html">Voorbeelden</a>
   </nav>
 </header>
 <main>
@@ -49,17 +47,17 @@
       <thead><tr><th scope="col">Task op Hugging Face</th><th scope="col" class="aantal">Modellen</th><th scope="col">Wat doet het model?</th><th scope="col">Voorbeeld</th></tr></thead>
       <tbody>
         <tr><th scope="rowgroup" colspan="4">Natural Language Processing · Taal</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></th><td class="aantal"><span>Modellen </span>132.443</td><td>Een hele tekst indelen</td><td>Is deze review positief of negatief? <a href="zelf.html#sentiment">Sentiment meten →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></th><td class="aantal"><span>Modellen </span>32.373</td><td>Stukjes tekst een label geven</td><td>‘Bel 06-12345678’ → PHONE bij het nummer. <a href="zelf.html#namen">Contactgegevens vinden →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></th><td class="aantal"><span>Modellen </span>132.443</td><td>Een hele tekst indelen</td><td>Is deze review positief of negatief? <a href="sentiment.html">Sentiment meten →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></th><td class="aantal"><span>Modellen </span>32.373</td><td>Stukjes tekst een label geven</td><td>‘Bel 06-12345678’ → PHONE bij het nummer. <a href="mail.html">Contactgegevens vinden →</a></td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=table-question-answering">Table Question Answering</a></th><td class="aantal"><span>Modellen </span>191</td><td>Een vraag over een tabel beantwoorden</td><td>Welke maand had de meeste storingen?</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=question-answering">Question Answering</a></th><td class="aantal"><span>Modellen </span>14.465</td><td>Een antwoord vinden in een passage</td><td>Wanneer werd de bakkerij geopend? → 1924</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=zero-shot-classification">Zero-Shot Classification</a></th><td class="aantal"><span>Modellen </span>1.146</td><td>Een tekst indelen met labels die je bij de aanroep meegeeft</td><td>‘De oven lekt’ → storing, uit de opties storing en factuur.</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a></th><td class="aantal"><span>Modellen </span>20.209</td><td>Tekst vertalen</td><td>‘Afspraak verzetten’ → ‘Reschedule appointment’</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></th><td class="aantal"><span>Modellen </span>3.124</td><td>De kern van een tekst opschrijven</td><td>Een lange werkbon → één zin met de vervolgafspraak. <a href="taken.html#samenvatten">Een werkbon inkorten →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=feature-extraction">Feature Extraction</a></th><td class="aantal"><span>Modellen </span>23.274</td><td>Kenmerken van tekst als getallen teruggeven</td><td>Van een zin naar vectoren per token. Je kunt ze combineren tot één vector voor de zin. <a href="zelf.html#zoeken">Vectoren gebruiken →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a></th><td class="aantal"><span>Modellen </span>460.167</td><td>Tekst of code aanvullen</td><td>Na ‘return a +’ stelt het model ‘ b’ voor. <a href="taken.html#code">Code aanvullen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></th><td class="aantal"><span>Modellen </span>18.738</td><td>Een ontbrekend stukje tekst voorspellen</td><td>‘De monteur komt &lt;mask&gt; langs.’ → ‘graag’. <a href="taken.html#fill-mask">Test RobBERT op je Mac →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=sentence-similarity">Sentence Similarity</a></th><td class="aantal"><span>Modellen </span>21.172</td><td>Meten hoeveel twee teksten op elkaar lijken</td><td>Welke mail lijkt het meest op ‘afspraak verzetten’? <a href="zelf.html#zoeken">Zoeken op betekenis →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></th><td class="aantal"><span>Modellen </span>3.124</td><td>De kern van een tekst opschrijven</td><td>Een lange werkbon → één zin met de vervolgafspraak. <a href="samenvatten.html">Een werkbon inkorten →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=feature-extraction">Feature Extraction</a></th><td class="aantal"><span>Modellen </span>23.274</td><td>Kenmerken van tekst als getallen teruggeven</td><td>Van een zin naar vectoren per token. Je kunt ze combineren tot één vector voor de zin. <a href="zoeken.html">Vectoren gebruiken →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a></th><td class="aantal"><span>Modellen </span>460.167</td><td>Tekst of code aanvullen</td><td>Na ‘return a +’ stelt het model ‘ b’ voor. <a href="code.html">Code aanvullen →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></th><td class="aantal"><span>Modellen </span>18.738</td><td>Een ontbrekend stukje tekst voorspellen</td><td>‘De monteur komt &lt;mask&gt; langs.’ → ‘graag’. <a href="fill-mask.html">Test RobBERT op je Mac →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=sentence-similarity">Sentence Similarity</a></th><td class="aantal"><span>Modellen </span>21.172</td><td>Meten hoeveel twee teksten op elkaar lijken</td><td>Welke mail lijkt het meest op ‘afspraak verzetten’? <a href="zoeken.html">Zoeken op betekenis →</a></td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-ranking">Text Ranking</a></th><td class="aantal"><span>Modellen </span>1.730</td><td>Kandidaten op relevantie voor een vraag sorteren</td><td>Zet de tien zoekresultaten over de bakkerij op volgorde.</td></tr>
       </tbody>
       <tbody>
@@ -78,7 +76,7 @@
         <tr><th scope="rowgroup" colspan="4">Computer Vision · Beeld en video</th></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=depth-estimation">Depth Estimation</a></th><td class="aantal"><span>Modellen </span>1.043</td><td>Afstand per pixel schatten</td><td>Welke auto op de foto staat het dichtst bij de camera?</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-classification">Image Classification</a></th><td class="aantal"><span>Modellen </span>32.036</td><td>Een hele afbeelding indelen</td><td>Staat op deze foto een fiets of een auto?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></th><td class="aantal"><span>Modellen </span>8.481</td><td>Objecten herkennen en aanwijzen</td><td>Twee katten → twee rechthoeken met coördinaten. <a href="taken.html#beeld">De katten opsporen →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></th><td class="aantal"><span>Modellen </span>8.481</td><td>Objecten herkennen en aanwijzen</td><td>Twee katten → twee rechthoeken met coördinaten. <a href="beeld.html">De katten opsporen →</a></td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-segmentation">Image Segmentation</a></th><td class="aantal"><span>Modellen </span>4.798</td><td>Pixels indelen naar object of soort</td><td>Welke pixels horen bij de weg en welke bij de stoep?</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-image">Text-to-Image</a></th><td class="aantal"><span>Modellen </span>115.500</td><td>Een afbeelding maken van een beschrijving</td><td>‘Een fiets in de sneeuw’ → illustratie.</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-to-text">Image-to-Text</a></th><td class="aantal"><span>Modellen </span>2.906</td><td>Een afbeelding omzetten naar tekst</td><td>Een foto → ‘Twee katten op een bank’.</td></tr>
@@ -108,7 +106,7 @@
       <tbody>
         <tr><th scope="rowgroup" colspan="4">Tabular · Tabellen en tijdreeksen</th></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></th><td class="aantal"><span>Modellen </span>1.621</td><td>Uit kenmerken een categorie voorspellen</td><td>Uur, weer en dagtype → rustig, normaal of druk.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="taken.html#verkeer">Verkeer voorspellen →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="verkeer.html">Verkeer voorspellen →</a></td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>De laatste zeven dagen aan tellingen → de komende vier kwartieren.</td></tr>
       </tbody>
       <tbody>
@@ -126,7 +124,7 @@
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>
     <h3>Kan één model meerdere taken uitvoeren?</h3>
     <p>Ja. Een modelpagina heeft doorgaans één hoofdtaak, de <a href="https://huggingface.co/docs/hub/model-cards"><code>pipeline_tag</code></a>. Een chatmodel met de tag Text Generation kan ook vertalen en samenvatten. Je vindt het dus niet vanzelf terug onder Summarization. Een chatmodel dat ook foto’s accepteert, kan bijvoorbeeld onder <strong>Image-Text-to-Text</strong> staan.</p>
-    <p>Ook de omgekeerde situatie komt voor. RobBERT voorspelt in de basisversie een ontbrekend stukje tekst. Een ontwikkelaar kan er een andere uitvoerlaag op trainen die namen herkent. Dat levert een aparte versie met de taak Token Classification op. De <a href="taken.html#fill-mask">proef met RobBERT</a> laat zien wat die uitvoerlaag verandert.</p>
+    <p>Ook de omgekeerde situatie komt voor. RobBERT voorspelt in de basisversie een ontbrekend stukje tekst. Een ontwikkelaar kan er een andere uitvoerlaag op trainen die namen herkent. Dat levert een aparte versie met de taak Token Classification op. De <a href="fill-mask.html">proef met RobBERT</a> laat zien wat die uitvoerlaag verandert.</p>
     <h3>Kun je alle 3,3 miljoen modellen via een API aanroepen?</h3>
     <p>Nee. Bij <a href="https://huggingface.co/models">Models zonder filters</a> stond de teller op 3.355.034. Dat getal verandert voortdurend. Het telt publieke modelpagina’s, van een basismodel tot tientallen versies die iemand verder heeft getraind of kleiner heeft gemaakt. Sommige pagina’s bevatten alleen een aanvulling op een ander model. Een downloadbare set bestanden vertelt je nog niet of ergens een server klaarstaat.</p>
     <p>Zet boven de resultaten <a href="https://huggingface.co/models?inference_provider=all">Inference Available</a> aan. Dan zie je welke modellen volgens de Hub al bij een aangesloten aanbieder draaien. Op de peildatum waren dat 58.292 resultaten over alle taken samen. Voor alleen tekstchat is de selectie veel kleiner.</p>
@@ -139,7 +137,7 @@
     <h3>Wat betekenen de andere filters?</h3>
     <dl class="filters">
       <dt>One-click Deployment · Zelf een server starten</dt>
-      <dd>Heb je een specifiek model nodig waarvoor geen gedeelde API beschikbaar is? Dit filter toont modellen waarvoor je vanuit de Hub een eigen deployment kunt instellen via Inference Endpoints, Microsoft Foundry of Amazon SageMaker AI. Je kiest onder meer hardware en regio. Alleen filteren kost niets. Na het starten kan de server ook geld kosten als je geen verzoeken doet. <a href="delen.html#kosten">Bereken de kosten van een eigen endpoint</a>.</dd>
+      <dd>Heb je een specifiek model nodig waarvoor geen gedeelde API beschikbaar is? Dit filter toont modellen waarvoor je vanuit de Hub een eigen deployment kunt instellen via Inference Endpoints, Microsoft Foundry of Amazon SageMaker AI. Je kiest onder meer hardware en regio. Alleen filteren kost niets. Na het starten kan de server ook geld kosten als je geen verzoeken doet.</dd>
       <dt>Libraries · Welke software kan de bestanden lezen?</dt>
       <dd>Gebruik je Python zoals in de RobBERT-proef, kies dan <a href="https://huggingface.co/models?library=transformers">Transformers</a>. Voor een model in de browser kun je zoeken op <a href="https://huggingface.co/models?library=transformers.js">Transformers.js</a>. Hier staan ook bestandsformaten zoals GGUF en Safetensors. Roep je alleen een externe API aan, laat dit filter dan leeg.</dd>
       <dt>Apps · Waar wil je het model openen?</dt>
@@ -152,11 +150,26 @@
     <h3>OpenRouter, Hugging Face of Ollama?</h3>
     <p>Neem <a href="https://huggingface.co/Qwen/Qwen3-14B">Qwen3 14B</a>. Dezelfde modelnaam ziet er bij elke dienst net iets anders uit. Zo controleer je of je het model daar ook echt kunt gebruiken.</p>
     <ol class="keuze">
-      <li><strong>Via je bestaande OpenRouter-account.</strong> Zoek in <a href="https://openrouter.ai/models">Models</a> op <code>Qwen3 14B</code>. Open <a href="https://openrouter.ai/qwen/qwen3-14b">de modelpagina</a>, vergelijk onder Providers de tokenprijzen en de tijd tot het eerste token. Kopieer <code>qwen/qwen3-14b</code> naar het veld <code>model</code> in je <a href="zelf.html#openrouter">HTTP-verzoek</a>. Het Hugging Face-filter voor providers toont een andere selectie.</li>
+      <li><strong>Via je bestaande OpenRouter-account.</strong> Zoek in <a href="https://openrouter.ai/models">Models</a> op <code>Qwen3 14B</code>. Open <a href="https://openrouter.ai/qwen/qwen3-14b">de modelpagina</a>, vergelijk onder Providers de tokenprijzen en de tijd tot het eerste token. Kopieer <code>qwen/qwen3-14b</code> naar het veld <code>model</code> in je HTTP-verzoek. Het Hugging Face-filter voor providers toont een andere selectie.</li>
       <li><strong>Via de API van Hugging Face.</strong> Combineer de taak met <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;inference_provider=all">Inference Available</a>. Controleer op de modelkaart welke aanbieder het model uitvoert. Gebruik bij die API <code>Qwen/Qwen3-14B</code> en een Hugging Face-token. Voor chat gebruikt Hugging Face <a href="https://huggingface.co/docs/inference-providers/en/routing">standaard de router van OpenRouter</a>. Je account en tegoed blijven per dienst gescheiden.</li>
       <li><strong>Lokaal via Ollama.</strong> Zoek in de <a href="https://ollama.com/library/qwen3:14b">Ollama-bibliotheek</a> naar de juiste modelgrootte. Met Ollama geïnstalleerd start je dit model vanuit Terminal met <code>ollama run qwen3:14b</code>. Controleer vooraf de downloadgrootte en houd extra geheugen vrij voor het gesprek. Zoek je op de Hub, combineer dan <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;apps=ollama">Text Generation en Apps → Ollama</a>. Bij geschikte GGUF-bestanden vind je het commando onder <a href="https://huggingface.co/docs/hub/ollama">Use this model → Ollama</a>.</li>
     </ol>
-    <p>Een gespecialiseerd model zoals RobBERT kun je ook rechtstreeks met de bibliotheek Transformers laden. Voor het <a href="taken.html#fill-mask">invullen van een ontbrekend woord op je Mac</a> heb je dan geen externe server nodig.</p>
+    <p>Een gespecialiseerd model zoals RobBERT kun je ook rechtstreeks met de bibliotheek Transformers laden. Voor het <a href="fill-mask.html">invullen van een ontbrekend woord op je Mac</a> heb je dan geen externe server nodig.</p>
+    <details>
+      <summary>Voorbeeld van een HTTP-verzoek via OpenRouter</summary>
+      <p>Deze optionele aanroep stuurt fictieve tekst naar OpenRouter en kan kosten maken. Zet je <a href="https://openrouter.ai/docs/quickstart">API-sleutel</a> in de omgevingsvariabele <code>OPENROUTER_API_KEY</code>.</p>
+  <pre><code>curl --fail-with-body https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen/qwen3-14b",
+    "messages": [
+      {"role": "system", "content": "Schrijf een kort conceptantwoord. Vraag bij verplaatsen naar twee mogelijke dagen. Bevestig geen afspraak."},
+      {"role": "user", "content": "Kan de monteur een dag later komen?"}
+    ]
+  }'</code></pre>
+  <p>Het concept staat in <code>choices[0].message.content</code>. Controleer of het model twee dagen uitvraagt en of het geen tijdstip toezegt. De modelnaam komt uit de <a href="https://openrouter.ai/models">catalogus van OpenRouter</a>. Hugging Face gebruikt de namen van de repositories.</p>
+    </details>
     <h3>Hoe filter je op Nederlands?</h3>
     <p>Kies <strong>Languages → Dutch</strong>. Op de peildatum bleven van de 460.167 resultaten voor Text Generation nog <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl">1.763 met de tag Dutch</a> over. Met het filter <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl&amp;inference_provider=all">Inference Providers</a> erbij bleven er drie over. De filters werken samen.</p>
     <p>Het taalfilter kijkt naar de metadata. Een meertalig model kan prima Nederlands schrijven terwijl de tag ontbreekt. Probeer daarom ook een zoekopdracht zonder taalfilter. Geef kandidaten dezelfde Nederlandse klantmail en controleer of ze bijvoorbeeld een gevraagde datum bewaren en geen afspraak toezeggen.</p>
@@ -179,11 +192,11 @@
       <dt>roberta</dt><dd>De architectuur. In het onderdeel <strong>Model tree</strong> staat met welk basismodel de maker is begonnen.</dd>
     </dl>
     <p>Bekijk de licentie en de testresultaten op de modelkaart. Een hoge score op Engelstalige nieuwsartikelen zegt weinig over Nederlandse klantmails. Vergelijk twee kandidaten op dezelfde set berichten, ook op een mail zonder persoonsgegevens. Tel zowel gemiste adressen als woorden die onterecht een label kregen.</p>
-    <a class="cta" href="taken.html">Probeer de modellen op je eigen laptop →</a>
+    <a class="cta" href="taken.html">Bekijk alle lokale voorbeelden →</a>
     <h2 id="diensten">Wat biedt Hugging Face nog meer?</h2>
     <p>Bij de reparatiedienst wil je kunnen terugvinden met welke mails een model is getraind en hoe het op nieuwe berichten presteert. Daarvoor kun je verschillende onderdelen van de Hub combineren.</p>
     <h3>Modellen en trainingsdata beheren</h3>
-    <p>In <a href="https://huggingface.co/models">Models</a> zet je de gewichten, tokenizer en configuratie van de mailrouter. In de modelkaart beschrijf je de zes afdelingen, de volgorde van de scores en de testresultaten. Met het revisienummer kan een collega precies dezelfde versie laden. <a href="delen.html">Zo publiceer je een eigen model</a>.</p>
+    <p>In <a href="https://huggingface.co/models">Models</a> zet je de gewichten, tokenizer en configuratie van de mailrouter. In de modelkaart beschrijf je de zes afdelingen, de volgorde van de scores en de testresultaten. Met het revisienummer kan een collega precies dezelfde versie laden.</p>
     <p>In <a href="https://huggingface.co/datasets">Datasets</a> zet je de fictieve mails met hun labels. Met de <a href="https://huggingface.co/docs/hub/datasets-viewer">Dataset Viewer</a> kan een collega in de browser door de rijen bladeren. Controleer eerst of een mail over een mislukte reparatie bij Nazorg staat en of dezelfde voorbeelden ook in de eindtest voorkomen.</p>
     <p>Voor alle tijdelijke bestanden die een training oplevert, zoals een tussenstand na elke honderd stappen, zijn er <a href="https://huggingface.co/docs/hub/storage-buckets">Storage Buckets</a>. Je kunt die synchroniseren met een lokale map. Alleen de gekozen tussenstand gaat als nieuwe modelversie naar de Hub.</p>
     <h3>Trainen en testen met Jobs</h3>
@@ -216,13 +229,11 @@ gr.Interface(fn=afdelingen, inputs="text", outputs="label").launch()</code></pre
         <tr><td>Inference Endpoints</td><td><a href="https://www.scaleway.com/en/docs/generative-apis/faq/">Scaleway Dedicated Deployment</a> of een eigen container</td><td>Controleer welke modellen ondersteund worden. Voor de RobBERT-classifier kun je ook zelf een HTTP-route maken.</td></tr>
       </tbody>
     </table>
-    <p>Bij Europese hosting controleer je ook waar logs en back-ups terechtkomen en van welke diensten de installatie afhangt. <a href="delen.html#onafhankelijk">Zo test je of de mailrouter zonder Amerikaanse diensten kan herstarten</a>.</p>
+    <p>Bij Europese hosting controleer je ook waar logs en back-ups terechtkomen en van welke diensten de installatie afhangt.</p>
 
     <h2 id="hosting">Modellen hosten in de VS en Europa</h2>
-    <p>Voor een chatmodel kun je via de Amerikaanse aanbieder <a href="https://openrouter.ai/terms-of-service-enterprise">OpenRouter</a> met één API verschillende modellen aanroepen. OpenRouter stuurt een verzoek door naar een aanbieder van het gekozen model. Waar de berekening plaatsvindt hangt dus ook van die aanbieder af. <a href="zelf.html#openrouter">Bekijk het HTTP-verzoek voor een conceptantwoord</a>.</p>
+    <p>Voor een chatmodel kun je via de Amerikaanse aanbieder <a href="https://openrouter.ai/terms-of-service-enterprise">OpenRouter</a> met één API verschillende modellen aanroepen. OpenRouter stuurt een verzoek door naar een aanbieder van het gekozen model. Waar de berekening plaatsvindt hangt dus ook van die aanbieder af.</p>
     <p>In Europa kun je voor een vergelijkbare aanroep rechtstreeks terecht bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. Controleer eerst of de gewenste modelversie in de catalogus staat.</p>
-    <p><a href="delen.html#hosting">Vergelijk hosting in de VS en Europa</a> · <a href="delen.html#kosten">Bereken de maandkosten</a> · <a href="delen.html#europa">Bekijk tarieven per seconde</a></p>
-    <a class="cta" href="zelf.html">Probeer de voorbeelden zelf →</a>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">Finetunen</a></footer>
