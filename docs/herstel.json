@@ -1,0 +1,139 @@
+[
+  {
+    "model": "klein",
+    "mail": "Ik ben Sam Jansen. Kan de monteur vrijdag komen? Mail me op sam@example.org.",
+    "gevonden": [
+      {
+        "tekst": "Sam Jansen.",
+        "label": "PERSON",
+        "begin": 7,
+        "einde": 18,
+        "score": 0.8283
+      },
+      {
+        "tekst": "sam@example.org.",
+        "label": "EMAIL",
+        "begin": 60,
+        "einde": 76,
+        "score": 0.8337
+      }
+    ]
+  },
+  {
+    "model": "klein",
+    "mail": "Vrijdag lukt niet. Kan het maandag? Groet, Sam",
+    "gevonden": [
+      {
+        "tekst": "Sam",
+        "label": "PERSON",
+        "begin": 43,
+        "einde": 46,
+        "score": 0.9554
+      }
+    ]
+  },
+  {
+    "model": "klein",
+    "mail": "Mijn oven is weer kapot. Het gaat om werkbon 12345678.",
+    "gevonden": []
+  },
+  {
+    "model": "klein",
+    "mail": "De monteur moet naar de Kerkstraat 12 in Haarlem. Bel me op 06-12345678.",
+    "gevonden": [
+      {
+        "tekst": "Kerkstraat 12",
+        "label": "ADDRESS",
+        "begin": 24,
+        "einde": 37,
+        "score": 0.8259
+      },
+      {
+        "tekst": "Haarlem.",
+        "label": "CITY",
+        "begin": 41,
+        "einde": 49,
+        "score": 0.9958
+      },
+      {
+        "tekst": "06-12345678.",
+        "label": "PHONE",
+        "begin": 60,
+        "einde": 72,
+        "score": 0.7098
+      }
+    ]
+  },
+  {
+    "model": "middel",
+    "mail": "Ik ben Sam Jansen. Kan de monteur vrijdag komen? Mail me op sam@example.org.",
+    "gevonden": [
+      {
+        "tekst": "Sam Jansen.",
+        "label": "PERSON",
+        "begin": 7,
+        "einde": 18,
+        "score": 0.8045
+      },
+      {
+        "tekst": "sam@example.org",
+        "label": "EMAIL",
+        "begin": 60,
+        "einde": 75,
+        "score": 0.9709
+      }
+    ]
+  },
+  {
+    "model": "middel",
+    "mail": "Vrijdag lukt niet. Kan het maandag? Groet, Sam",
+    "gevonden": [
+      {
+        "tekst": "Sam",
+        "label": "PERSON",
+        "begin": 43,
+        "einde": 46,
+        "score": 0.8379
+      }
+    ]
+  },
+  {
+    "model": "middel",
+    "mail": "Mijn oven is weer kapot. Het gaat om werkbon 12345678.",
+    "gevonden": []
+  },
+  {
+    "model": "middel",
+    "mail": "De monteur moet naar de Kerkstraat 12 in Haarlem. Bel me op 06-12345678.",
+    "gevonden": [
+      {
+        "tekst": "Kerkstraat 12",
+        "label": "ADDRESS",
+        "begin": 24,
+        "einde": 37,
+        "score": 0.94
+      },
+      {
+        "tekst": "Haarlem.",
+        "label": "CITY",
+        "begin": 41,
+        "einde": 49,
+        "score": 0.909
+      },
+      {
+        "tekst": "06-12345678",
+        "label": "PHONE",
+        "begin": 60,
+        "einde": 71,
+        "score": 0.6186
+      },
+      {
+        "tekst": ".",
+        "label": "PHONE",
+        "begin": 71,
+        "einde": 72,
+        "score": 0.5013
+      }
+    ]
+  }
+]

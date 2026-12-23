@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoe vind ik een AI-model op Hugging Face? · Robbert van der Zon</title>
+  <meta name="description" content="Van een Nederlandse klantmail naar twee lokale modellen. Zoek mee op Hugging Face, lees een modelkaart en vergelijk de uitkomsten.">
+  <link rel="stylesheet" href="stijl.css">
+  <script defer src="proef.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
+  <nav aria-label="In dit artikel">
+    <a href="#zoeken">Zoeken</a>
+    <a href="#modelkaart">Modelkaart</a>
+    <a href="#proef">Mijn proef</a>
+    <a href="zelf.html">Zelf aan de slag ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Hoe vind ik een AI-model op <em>Hugging Face?</em></h1>
+      <p>Als je voor een bepaalde usecase een AI-model wilt gebruiken, dan is het handig om uit te zoeken welk model hiervoor het meest geschikt is. In plaats van zomaar altijd het frontiermodel te gebruiken, zijn er wellicht modellen die specifiek gemaakt zijn voor die taak.</p>
+      <p>Hugging Face is een site waar al die modellen beschreven staan. Ik kende Hugging Face wel, maar ik begreep nooit hoe ik daar het beste modellen kon zoeken en wat Hugging Face verder allemaal te bieden heeft. Ik ben dat eens gaan uitzoeken en de resultaten staan in deze blog.</p>
+    </div>
+    <figure class="demo" id="demo">
+      <div class="mail">
+        <div class="envelope" aria-hidden="true"></div>
+        <div class="sheet">
+          <div class="subject">Re: afspraak monteur</div>
+          <div id="voorbeeld">Ik ben Sam Jansen. Kan de monteur vrijdag komen? Mail me op sam@example.org.</div>
+        </div>
+      </div>
+      <div class="switch" hidden>
+        <button type="button" aria-pressed="false">Origineel</button>
+        <button type="button" aria-pressed="true">Herkend</button>
+        <button type="button" aria-pressed="false">Afgeschermd</button>
+      </div>
+      <figcaption id="uitleg" aria-live="polite">Een fictieve mail aan de reparatiedienst.</figcaption>
+    </figure>
+  </section>
+  <article>
+    <h2>Wat wil ik eigenlijk terugkrijgen?</h2>
+    <p>Voor mijn <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">vorige blog</a> had ik een fictieve reparatiedienst bedacht. Binnenkomende mails moesten naar de juiste afdeling. Stel dat ik nu een paar van die mails wil gebruiken in een bugreport. Dan wil ik eerst weten waar de persoonsgegevens staan, zodat ik die kan weghalen.</p>
+    <p>Mijn eerste ingeving zou zijn om de mail aan een chatmodel te geven met de vraag om de persoonsgegevens te vervangen. Maar ik wil ook kunnen controleren dat de rest van de mail letter voor letter hetzelfde blijft. Als ik de begin- en eindposities van alle namen en e-mailadressen krijg, kan ik het vervangen zelf in een paar regels code doen.</p>
+    <p>Zo kwam ik erachter waarom ik op Hugging Face telkens bij de verkeerde modellen uitkwam. Ik zocht op wat ik erin stopte. Dat was in alle gevallen een mail. Het verschil zit hier in wat ik eruit wil krijgen.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Mijn vraag over dezelfde mail</th><th>Gewenste uitvoer</th><th>Task op Hugging Face</th></tr></thead>
+        <tbody>
+          <tr><td>Waar moet hij heen?</td><td>Planning</td><td><a href="https://huggingface.co/tasks/text-classification">Text Classification</a></td></tr>
+          <tr><td>Waar staat een naam?</td><td>Sam Jansen, positie 7 tot 17 (exclusief)</td><td><a href="https://huggingface.co/tasks/token-classification">Token Classification</a></td></tr>
+          <tr><td>Kun je een antwoord opstellen?</td><td>Beste Sam, we kijken even of…</td><td><a href="https://huggingface.co/tasks/text-generation">Text Generation</a></td></tr>
+          <tr><td>Welke andere mail lijkt hierop?</td><td>Een score per paar mails</td><td><a href="https://huggingface.co/tasks/sentence-similarity">Sentence Similarity</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bij <strong>Token Classification</strong> krijgt elk stukje tekst, een token, een label. Zo kan het model aangeven dat ‘Sam’ het begin van een naam is en ‘Jansen’ bij diezelfde naam hoort. Het herkennen van zulke namen, plaatsen en andere gegevens heet <em>Named Entity Recognition</em>. Vandaar dat je bij veel modellen de afkorting <strong>NER</strong> ziet.</p>
+
+    <h2 id="zoeken">Hoe kom ik bij een Nederlands model?</h2>
+    <p>Open <a href="https://huggingface.co/models">Models</a>. Boven de resultaten zit het zoekveld <strong>Filter by name</strong>. Daar heb ik weinig aan zolang ik nog geen modelnaam ken. Ik begin bij de filters.</p>
+    <ol>
+      <li>Open <strong>Add filters → Tasks</strong>. Typ in het zoekveld voor taken <code>token</code> en kies <strong>Token Classification</strong>. Je vindt die taak ook onder Natural Language Processing. <a href="https://huggingface.co/models?pipeline_tag=token-classification">Bekijk de modellen voor deze taak</a>.</li>
+      <li>Kies bij <strong>Languages</strong> de taal <strong>Dutch</strong> en pas de filters toe. Ook meertalige modellen kunnen in de resultaten staan. Het taalfilter werkt met de tags op een modelkaart. Een ontbrekende tag kan dus ook een geschikt model verbergen. <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl">Bekijk de Nederlandse selectie</a>.</li>
+      <li>Open een paar modellen en kijk welke gegevens ze herkennen. Ik zoek naar <code>EMAIL</code> en <code>PERSON</code>. De Engelse zoekterm voor persoonsgegevens is <em>personally identifiable information</em>. Dat verklaart weer zo’n afkorting die ik overal tegenkwam, <strong>PII</strong>.</li>
+    </ol>
+    <p>Neem bijvoorbeeld <a href="https://huggingface.co/Davlan/xlm-roberta-base-ner-hrl">dit meertalige model van Davlan</a>. Het kent Nederlands en herkent personen, organisaties en locaties. In de lijst met labels ontbreekt een e-mailadres. Voor mijn bugreport valt het daarmee af.</p>
+    <p>Bij LokaalHub vond ik twee kandidaten die wél een label voor e-mailadressen hebben. Vul bij <strong>Filter by name</strong> eens <code>nl-lokaal</code> in. <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl&amp;search=nl-lokaal">Open de zoekopdracht met beide modellen</a>.</p>
+
+    <h2 id="modelkaart">Wat staat er allemaal op zo’n modelkaart?</h2>
+    <p>Open <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub/nl-lokaal-middel</a>. Dat lijkt wel wat op een GitHub-repository. Voor de schuine streep staat de eigenaar, erachter de naam van de repository. Die hele combinatie gebruik ik straks in mijn code. De <em>Model card</em> is de README van het model.</p>
+    <dl>
+      <dt>Token Classification</dt><dd>De taak waarvoor deze versie getraind is. Onder <strong>Use this model</strong> vind je de bijbehorende voorbeeldcode.</dd>
+      <dt>Transformers</dt><dd>De bibliotheek van Hugging Face die ik in Python kan gebruiken om het model te laden en uit te voeren.</dd>
+      <dt>Safetensors</dt><dd>Het bestandsformaat waarin de getrainde gewichten staan. Onder <strong>Files</strong> vind je <code>model.safetensors</code>.</dd>
+      <dt>roberta</dt><dd>De architectuur. In het onderdeel <strong>Model tree</strong> staat met welk basismodel de maker is begonnen. En daar zag ik een bekende naam staan.</dd>
+    </dl>
+    <h3>Hé, dat is RobBERT!</h3>
+    <p>Ik had <a href="https://huggingface.co/DTAI-KULeuven/robbert-2023-dutch-base">RobBERT-2023</a> ook geprobeerd voor de reparatiedienst. Alleen staat er bij dat model <strong>Fill-Mask</strong>. Dan geef je het bijvoorbeeld ‘De monteur komt &lt;mask&gt; langs’ en laat je het ontbrekende stukje voorspellen. Hoe kan hetzelfde basismodel nu ineens namen herkennen?</p>
+    <p>RobBERT leest een zin en berekent voor ieder token een reeks getallen. De woorden eromheen tellen mee. Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. In de eerste zin gaat het waarschijnlijk om een persoon. Welke vraag je aan die getallen stelt, hangt af van de laatste laag van het netwerk.</p>
+    <p>In mijn <a href="https://robbertvdzon.github.io/fizzbuzz-ai/berekening.html">FizzBuzz-model</a> had die laag vier uitgangen. Bij de reparatiedienst waren dat zes scores voor de hele mail, één per afdeling. LokaalHub heeft RobBERT verder getraind met een laag die <strong>voor elk token opnieuw</strong> scores berekent. Dat is precies wat ik nodig heb om iets in de mail aan te wijzen.</p>
+    <p>Kijk eens in <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel/blob/main/config.json">Files → config.json</a> bij <code>id2label</code>. Daar staat welke betekenis de programmeur aan ieder uitgangsnummer moet geven.</p>
+    <pre><code>"0": "O",
+"1": "B-PERSON",
+"2": "I-PERSON"</code></pre>
+    <p><code>B</code> staat voor het begin van een naam, <code>I</code> voor het vervolg en <code>O</code> voor tekst buiten de herkende groepen. Met 23 soorten gegevens kom je zo op 2 × 23 + 1 = 47 uitgangen. De voorbeeldcode voegt de stukjes weer samen tot bijvoorbeeld ‘Sam Jansen’.</p>
+    <details>
+      <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
+      <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
+      <p>Je kunt Qwen ook vragen een afdeling te schrijven. Dan los je met tekstgeneratie een classificatieprobleem op. Dat verklaart waarom de taakfilter maar een deel van de mogelijke oplossingen laat zien. <a href="https://huggingface.co/learn/llm-course/chapter1/6">Meer over de drie bouwvormen</a>.</p>
+    </details>
+    <h2 id="proef">Twee modellen, vier mails en een losse S</h2>
+    <p>Ik heb <a href="https://huggingface.co/LokaalHub/nl-lokaal-klein">nl-lokaal-klein</a> en <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> lokaal op de CPU gedraaid. Klein is ongeveer 177 MB en middel 473 MB. Op de Nederlandse validatieset van de makers scoort middel hoger. Ik was benieuwd wat ik terug zou krijgen als ik er een paar zelfbedachte mails doorheen haalde.</p>
+    <div id="vergelijk" hidden>
+      <label for="mailkeuze">Probeer een andere mail</label>
+      <select id="mailkeuze">
+        <option>Afspraak met Sam</option>
+        <option>Alleen een voornaam</option>
+        <option>Een werkbonnummer</option>
+        <option>Adres en telefoonnummer</option>
+      </select>
+      <div aria-live="polite">
+        <section id="klein"><h3>nl-lokaal-klein</h3><p></p><small></small></section>
+        <section id="middel"><h3>nl-lokaal-middel</h3><p></p><small></small></section>
+      </div>
+    </div>
+    <p>Hierboven zie je de opgeslagen <a href="resultaten.json">uitkomsten van de proef</a>. De gekleurde stukjes zijn precies de tekens die mijn code zou vervangen. Kijk eens naar het begin van de naam bij het middelgrote model. De S blijft staan! En als ik het e-mailadres vervang, houd ik ook daar een losse s over.</p>
+    <p>Had het model nou echt ‘am Jansen’ als naam herkend? Om dat uit te zoeken heb ik de tokenizer bekeken. Die knipt een tekst in stukjes en houdt bij waar die in de oorspronkelijke tekst staan. Het token voor ‘Sam’ was compleet. Alleen begon de opgegeven positie bij 8. Als ik vanaf nul tel, staat de S op positie 7.</p>
+    <pre><code>mail[8:18]  →  'am Jansen.'
+mail[7:18]  →  'Sam Jansen.'</code></pre>
+    <p>Ik heb voor <strong>middel</strong> de optie <code>trim_offsets=False</code> meegegeven aan de tokenizer. De eerste letter kwam terug. De scores bleven gelijk. De punt achter Jansen verdwijnt nog steeds als ik de naam vervang. Dat was me ontgaan als ik alleen naar het label PERSON had gekeken. <a href="herstel.json">Bekijk alle posities na de aanpassing</a>.</p>
+    <p>Vier mails zijn genoeg om deze fout te vinden. Om te beslissen welk model ik zou inzetten, zou ik op een grotere set vooraf markeren wat er precies weg moet. Ik zou zowel tellen hoeveel persoonsgegevens blijven staan als hoeveel gewone tekst verdwijnt. Denk ook aan het werkbonnummer uit de derde mail. Beide modellen laten het staan. Als je daarmee een klant kunt opzoeken, moet je daar zelf een regel voor maken.</p>
+
+    <h2>Wat kan ik nog meer met een model zonder chat?</h2>
+    <p>Ik wil bijvoorbeeld alle mails vinden die over het verzetten van een afspraak gaan. Een klant schrijft ‘Kan de monteur een dag later komen?’ Geen van de woorden ‘afspraak’ of ‘verzetten’ komt erin voor. Toch wil ik die mail bovenaan zien.</p>
+    <p>Daarvoor kan ik een <strong>embeddingmodel</strong> gebruiken. Dat zet een tekst om in een lijst getallen, een vector. Ik laat hetzelfde model de mails en mijn zoekvraag omzetten. Vervolgens kan ik met een berekening bepalen welke vector het meest op die van mijn vraag lijkt. Die berekening kan ik gewoon in mijn eigen applicatie uitvoeren.</p>
+    <p>Op de <a href="zelf.html#zoeken">praktijkpagina</a> kun je dit proberen met drie mails. Je kunt daar ook een heel bericht laten beoordelen door een sentimentmodel. Wat gebeurt er met een neutrale vraag als de maker maar twee uitgangen heeft gemaakt, positief en negatief?</p>
+
+    <h2>En de rest van Hugging Face?</h2>
+    <p>Ik herken inmiddels drie plekken waar ik als developer iets aan heb.</p>
+    <ul>
+      <li><a href="https://huggingface.co/models">Models</a> bevat de gewichten, configuratie en voorbeeldcode. Bij <strong>Files</strong> kun je net als in Git een specifieke revisie kiezen. In mijn proef leg ik die vast zodat ik later dezelfde modellen kan laden.</li>
+      <li><a href="https://huggingface.co/datasets">Datasets</a> bevat verzamelingen voorbeelden. Via de link op de modelkaart kun je vaak achterhalen welke data de maker gebruikte. Bekijk in de <a href="https://huggingface.co/docs/hub/datasets-viewer">Dataset Viewer</a> enkele rijen. Lijken de teksten op jouw klantmails? Welke gegevens zijn als één geheel gemarkeerd?</li>
+      <li><a href="https://huggingface.co/spaces">Spaces</a> bevat apps en demo’s. Zoek bijvoorbeeld op <a href="https://huggingface.co/spaces?search=ner">NER</a> om te zien hoe anderen de resultaten op het scherm tonen. Voor zo’n online demo gebruik ik verzonnen gegevens.</li>
+    </ul>
+    <h3>Kan ik dit ook in Ollama draaien?</h3>
+    <p>Als ik een chatmodel in Ollama wil proberen, kan ik bij <strong>Apps → Ollama</strong> zoeken. Bij een geschikt GGUF-model geeft <strong>Use this model → Ollama</strong> het commando. De twee modellen uit mijn proef roep ik rechtstreeks in Python aan met Transformers. Ik krijg dan de posities en labels als gegevens terug. <a href="https://huggingface.co/docs/hub/ollama">Uitleg van Hugging Face over Ollama</a>.</p>
+    <p>Ik begin nu met het opschrijven van het antwoord dat mijn code nodig heeft. Een afdeling, twee tekstposities of een rij getallen? Bij de eerste mail bleek zelfs één getal verschil genoeg om een letter van iemands naam te laten staan.</p>
+    <a class="cta" href="zelf.html">Probeer de drie voorbeelden zelf →</a>
+  </article>
+</main>
+<footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">Finetunen</a></footer>
+</body>
+</html>
