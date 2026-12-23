@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
-  <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters en diensten van Hugging Face kennen en vergelijk hosting in de VS en Europa.">
+  <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=381ab0a149">
 </head>
@@ -131,8 +131,16 @@
     <p>De selectie op de website verandert je code niet. Stuur je alleen <code>Qwen/Qwen4-35B-A3B</code>, dan kiest de router een aanbieder. Met <code>Qwen/Qwen4-35B-A3B:featherless-ai</code> kies je in de <a href="https://huggingface.co/docs/inference-providers/en/routing">API-aanroep</a> expliciet voor Featherless. Als die het model niet meer aanbiedt, krijg je een foutmelding.</p>
     <h3>Wat betekenen de andere filters?</h3>
     <dl class="filters">
-      <dt>One-click Deployment · Zelf een server starten</dt>
-      <dd>Heb je een specifiek model nodig waarvoor geen gedeelde API beschikbaar is? Dit filter toont modellen waarvoor je vanuit de Hub een eigen deployment kunt instellen via Inference Endpoints, Microsoft Foundry of Amazon SageMaker AI. Je kiest onder meer hardware en regio. Alleen filteren kost niets. Na het starten kan de server ook geld kosten als je geen verzoeken doet.</dd>
+      <dt>One-click Deployment · Waar staat die optie?</dt>
+      <dd>Open <a href="https://huggingface.co/models">Models</a>, kies boven de filters het tabblad <strong>Other</strong> en scrol langs Inference Providers. Vlak boven Misc staat het kopje <strong>One-click Deployment</strong>. Je klikt op een van de opties eronder, bijvoorbeeld <a href="https://huggingface.co/models?other=endpoints_compatible">Inference Endpoints</a>. Zo vind je modellen waarvoor je zelf een betaalde server kunt starten. Wil je alleen een bestaande API aanroepen? Gebruik dan <strong>Inference Available</strong>.
+        <details>
+          <summary>Bekijk waar One-click Deployment staat</summary>
+          <figure class="scherm providers">
+            <a href="other-deployment.png"><img src="other-deployment.png" alt="De filterkolom op de pagina Models. Bovenaan is Other gemarkeerd en onder Inference Providers staat One-click Deployment." loading="lazy"></a>
+            <figcaption>Onder de gemarkeerde kop staan Inference Endpoints, Microsoft Foundry en Amazon SageMaker AI.</figcaption>
+          </figure>
+        </details>
+      </dd>
       <dt>Libraries · Welke software kan de bestanden lezen?</dt>
       <dd>Gebruik je Python zoals in de BERTje-proef, kies dan <a href="https://huggingface.co/models?library=transformers">Transformers</a>. Voor een model in de browser kun je zoeken op <a href="https://huggingface.co/models?library=transformers.js">Transformers.js</a>. Hier staan ook bestandsformaten zoals GGUF en Safetensors. Roep je alleen een externe API aan, laat dit filter dan leeg.</dd>
       <dt>Apps · Waar wil je het model openen?</dt>
@@ -150,21 +158,6 @@
       <li><strong>Lokaal via Ollama.</strong> Zoek in de <a href="https://ollama.com/library/qwen3:14b">Ollama-bibliotheek</a> naar de juiste modelgrootte. Met Ollama geïnstalleerd start je dit model vanuit Terminal met <code>ollama run qwen3:14b</code>. Controleer vooraf de downloadgrootte en houd extra geheugen vrij voor het gesprek. Zoek je op de Hub, combineer dan <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;apps=ollama">Text Generation en Apps → Ollama</a>. Bij geschikte GGUF-bestanden vind je het commando onder <a href="https://huggingface.co/docs/hub/ollama">Use this model → Ollama</a>.</li>
     </ol>
     <p>Een gespecialiseerd model zoals BERTje kun je ook rechtstreeks met de bibliotheek Transformers laden. Voor het <a href="fill-mask.html">invullen van een ontbrekend woord op je Mac</a> heb je dan geen externe server nodig.</p>
-    <details>
-      <summary>Voorbeeld van een HTTP-verzoek via OpenRouter</summary>
-      <p>Deze optionele aanroep stuurt fictieve tekst naar OpenRouter en kan kosten maken. Zet je <a href="https://openrouter.ai/docs/quickstart">API-sleutel</a> in de omgevingsvariabele <code>OPENROUTER_API_KEY</code>.</p>
-  <pre><code>curl --fail-with-body https://openrouter.ai/api/v1/chat/completions \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "qwen/qwen3-14b",
-    "messages": [
-      {"role": "system", "content": "Schrijf een kort conceptantwoord. Vraag bij verplaatsen naar twee mogelijke dagen. Bevestig geen afspraak."},
-      {"role": "user", "content": "Kan de monteur een dag later komen?"}
-    ]
-  }'</code></pre>
-  <p>Het concept staat in <code>choices[0].message.content</code>. Controleer of het model twee dagen uitvraagt en of het geen tijdstip toezegt. De modelnaam komt uit de <a href="https://openrouter.ai/models">catalogus van OpenRouter</a>. Hugging Face gebruikt de namen van de repositories.</p>
-    </details>
     <h3>Hoe filter je op Nederlands?</h3>
     <p>Kies <strong>Languages → Dutch</strong>. Op de peildatum bleven van de 460.167 resultaten voor Text Generation nog <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl">1.763 met de tag Dutch</a> over. Met het filter <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl&amp;inference_provider=all">Inference Providers</a> erbij bleven er drie over. De filters werken samen.</p>
     <p>Het taalfilter kijkt naar de metadata. Een meertalig model kan prima Nederlands schrijven terwijl de tag ontbreekt. Probeer daarom ook een zoekopdracht zonder taalfilter. Geef kandidaten dezelfde Nederlandse klantmail en controleer of ze bijvoorbeeld een gevraagde datum bewaren en geen afspraak toezeggen.</p>
@@ -189,46 +182,25 @@
     <p>Bekijk ook de licentie en de testresultaten. Een model dat sterren voorspelt voor productreviews kan een neutrale klantvraag toch één ster geven. <a href="sentiment.html">Test zelf wat er gebeurt met de vraag ‘Kan de monteur vrijdag komen?’</a></p>
     <a class="cta" href="taken.html">Bekijk alle lokale voorbeelden →</a>
     <h2 id="diensten">Wat biedt Hugging Face nog meer?</h2>
-    <p>Bij de reparatiedienst wil je kunnen terugvinden met welke mails een model is getraind en hoe het op nieuwe berichten presteert. Daarvoor kun je verschillende onderdelen van de Hub combineren.</p>
-    <h3>Modellen en trainingsdata beheren</h3>
-    <p>In <a href="https://huggingface.co/models">Models</a> zet je de gewichten, tokenizer en configuratie van de mailrouter. In de modelkaart beschrijf je de zes afdelingen, de volgorde van de scores en de testresultaten. Met het revisienummer kan een collega precies dezelfde versie laden.</p>
-    <p>In <a href="https://huggingface.co/datasets">Datasets</a> zet je de fictieve mails met hun labels. Met de <a href="https://huggingface.co/docs/hub/datasets-viewer">Dataset Viewer</a> kan een collega in de browser door de rijen bladeren. Controleer eerst of een mail over een mislukte reparatie bij Nazorg staat en of dezelfde voorbeelden ook in de eindtest voorkomen.</p>
-    <p>Voor alle tijdelijke bestanden die een training oplevert, zoals een tussenstand na elke honderd stappen, zijn er <a href="https://huggingface.co/docs/hub/storage-buckets">Storage Buckets</a>. Je kunt die synchroniseren met een lokale map. Alleen de gekozen tussenstand gaat als nieuwe modelversie naar de Hub.</p>
-    <h3>Trainen en testen met Jobs</h3>
-    <p>Met <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a> kun je een trainingsscript op een machine met een GPU laten uitvoeren. Kies de hardware, geef het startcommando mee en laat het script de uitkomst opslaan. Een tweede job kan beide routers dezelfde duizend testmails voorleggen. Bewaar per versie de verkeerd ingedeelde mails. Dan zie je of het model bijvoorbeeld vaker een klacht aanziet voor een nieuwe reparatie.</p>
-    <h3>Een demo maken met Spaces</h3>
-    <p>Voor een collega van Planning maak je een <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Space</a>. De collega plakt een fictieve mail in een tekstvak en krijgt de zes scores te zien. Onderstaande functie gebruikt de eerder geladen classifier. In een Space zet je ook de code die het model laadt in <code>app.py</code> en de benodigde libraries in <code>requirements.txt</code>.</p>
-    <pre><code>import gradio as gr
-
-def afdelingen(mail):
-    scores = routeer(mail, top_k=None)
-    return {item["label"]: item["score"] for item in scores}
-
-gr.Interface(fn=afdelingen, inputs="text", outputs="label").launch()</code></pre>
-    <h3>Onderzoek verzamelen en samenwerken</h3>
-    <p>Via <a href="https://huggingface.co/papers">Papers</a> vind je bij een onderzoek de bijbehorende modellen en datasets. Met <a href="https://huggingface.co/docs/hub/collections">Collections</a> zet je de publicatie, het basismodel, de dataset en de demo op één pagina. Onder de naam van een <a href="https://huggingface.co/docs/hub/organizations">organisatie</a> kunnen collega’s samen repositories beheren. In de Community-tab kun je een verkeerd ingedeelde voorbeeldmail bespreken.</p>
-    <p>Voor gebruik vanuit een applicatie biedt Hugging Face twee routes. Bij <strong>Inference Providers</strong> kies je een model dat een aanbieder al draait. Met <strong>Inference Endpoints</strong> kun je een eigen versie als API laten draaien.</p>
-    <h2 id="onafhankelijk">Zijn er Europese alternatieven?</h2>
-    <p>Een Europese catalogus helpt je bij het zoeken. Om een model later zelfstandig te kunnen starten, heb je ook de bestanden en de bijbehorende code nodig.</p>
-    <table>
-      <thead><tr><th>Hugging Face</th><th>Europees alternatief</th><th>Toepassing</th></tr></thead>
-      <tbody>
-        <tr><td>Models</td><td><a href="https://www.aiodp.ai/">AI-on-Demand</a> en eigen opslag</td><td>Modellen zoeken in de Europese catalogus. Per versie de gewichten, tokenizer, licentie en modelkaart bewaren.</td></tr>
-        <tr><td>Datasets en Dataset Viewer</td><td><a href="https://zenodo.org/">Zenodo bij CERN</a> en een eigen viewer</td><td>Een openbare onderzoeksdataset met een vaste identificatie publiceren. Voor het filteren van de mails bouw je zelf een tabel.</td></tr>
-        <tr><td>Storage Buckets</td><td><a href="https://www.scaleway.com/en/docs/object-storage/faq/">Scaleway Object Storage</a></td><td>Tussenstanden en testuitkomsten in een eigen bucket zetten.</td></tr>
-        <tr><td>Jobs en training</td><td><a href="https://www.scaleway.com/en/developers/api/serverless-jobs">Scaleway Jobs</a> of <a href="https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-training-build-use-custom-image">OVHcloud AI Training</a></td><td>’s Nachts archiefpassages verwerken of een trainingscontainer op een GPU starten.</td></tr>
-        <tr><td>Spaces</td><td><a href="https://www.scaleway.com/en/developers/api/serverless-containers">Scaleway Serverless Containers</a></td><td>Dezelfde Gradio-app als container uitrollen. Je regelt zelf wie de demo mag openen.</td></tr>
-        <tr><td>Papers en Collections</td><td><a href="https://explore.openaire.eu/">OpenAIRE Explore</a> en een eigen projectpagina</td><td>Publicaties en data zoeken, de geselecteerde bronnen met toelichting bij elkaar zetten.</td></tr>
-        <tr><td>Organisaties en Community</td><td><a href="https://forgejo.org/">Forgejo op Europese infrastructuur</a></td><td>Teamrechten, broncode, documentatie en discussies over testgevallen beheren.</td></tr>
-        <tr><td>Inference Providers</td><td><a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a></td><td>Een aangeboden model via een API aanroepen en per gebruik betalen.</td></tr>
-        <tr><td>Inference Endpoints</td><td><a href="https://www.scaleway.com/en/docs/generative-apis/faq/">Scaleway Dedicated Deployment</a> of een eigen container</td><td>Controleer welke modellen ondersteund worden. Voor een eigen mailfilter kun je ook zelf een HTTP-route maken.</td></tr>
-      </tbody>
-    </table>
-    <p>Bij Europese hosting controleer je ook waar logs en back-ups terechtkomen en van welke diensten de installatie afhangt.</p>
-
-    <h2 id="hosting">Modellen hosten in de VS en Europa</h2>
-    <p>Voor een chatmodel kun je via de Amerikaanse aanbieder <a href="https://openrouter.ai/terms-of-service-enterprise">OpenRouter</a> met één API verschillende modellen aanroepen. OpenRouter stuurt een verzoek door naar een aanbieder van het gekozen model. Waar de berekening plaatsvindt hangt dus ook van die aanbieder af.</p>
-    <p>In Europa kun je voor een vergelijkbare aanroep rechtstreeks terecht bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. Controleer eerst of de gewenste modelversie in de catalogus staat.</p>
+    <p>Hoe weet je of een model de juiste categorie kiest voor een klantvraag? Bij sommige modellen kun je op Hugging Face precies terugvinden met welke vragen de makers dat hebben getest.</p>
+    <h3>Van modelkaart naar testdata</h3>
+    <p>Open de <a href="https://huggingface.co/optimum/distilbert-base-uncased-finetuned-banking77">modelkaart van DistilBERT voor BANKING77</a>. Dit model is gefinetuned om Engelstalige vragen aan een bank in te delen in 77 categorieën. Op de modelkaart staat een <em>accuracy</em> van 0,925. Dat betekent dat het model bij 92,5% van de testvragen dezelfde categorie koos als de makers van de dataset.</p>
+    <p>Open vervolgens <a href="https://huggingface.co/datasets/PolyAI/banking77">de dataset van PolyAI</a>. In de <a href="https://huggingface.co/datasets/PolyAI/banking77/viewer/default/test">Dataset Viewer met de testset</a> zie je per rij de vraag en het verwachte antwoord. De eerste vraag is ‘How do I locate my card?’ Het label <code>card_arrival</code> gaat over de bezorging van een bankpas. Dat is iets anders dan een pas die je na ontvangst bent kwijtgeraakt.</p>
+    <h3>Download de vragen en de labels</h3>
+    <p>De dataset is opgesplitst in <strong>train</strong> en <strong>test</strong>. De eerste set gebruik je om te trainen. De tweede houd je apart om te meten hoe goed het model nieuwe vragen indeelt.</p>
+    <ul>
+      <li><strong>Testset · 3.080 vragen.</strong> Download als <a href="https://huggingface.co/datasets/PolyAI/banking77/resolve/main/data/test-00000-of-00001.parquet?download=true">Parquet van Hugging Face</a> of open <a href="https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv">test.csv van PolyAI</a>.</li>
+      <li><strong>Trainingsset · 10.003 vragen.</strong> Download als <a href="https://huggingface.co/datasets/PolyAI/banking77/resolve/main/data/train-00000-of-00001.parquet?download=true">Parquet van Hugging Face</a> of open <a href="https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv">train.csv van PolyAI</a>.</li>
+    </ul>
+    <p>Wil je gewoon even kijken? In de CSV staan de categorienamen voluit. In het Parquet-bestand staat een nummer. De <a href="https://huggingface.co/datasets/PolyAI/banking77/blob/main/README.md">datasetkaart</a> laat zien dat nummer 11 voor <code>card_arrival</code> staat.</p>
+    <p>Met deze commando’s download je de testset in een tijdelijke map op je Mac en bekijk je de eerste vijf vragen met hun categorie.</p>
+    <pre><code>cd "$(mktemp -d)" &amp;&amp;
+curl -fsSL https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv -o test.csv &amp;&amp;
+head -n 6 test.csv</code></pre>
+    <p>De eerste vijf vragen horen allemaal bij dezelfde categorie. Open <code>test.csv</code> in een spreadsheet, filter op <code>card_arrival</code> en <code>lost_or_stolen_card</code>, sorteer de vragen alfabetisch en verberg de kolom <code>category</code>. Welke vragen gaan over een pas die nog moet aankomen en welke over een verloren pas? Maak de kolom weer zichtbaar en vergelijk je keuzes met de labels. Zo zie je welke verschillen het model moet leren herkennen.</p>
+    <h3>Wat kun je nog meer met deze data?</h3>
+    <p>Met <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a> kun je een script alle testvragen laten verwerken en de voorspellingen vergelijken met de labels. Bewaar bijvoorbeeld de fouten per categorie. Dan kun je zien welke soorten vragen het model vaak door elkaar haalt. In <a href="https://huggingface.co/docs/hub/storage-buckets">Storage Buckets</a> kun je de uitvoer van verschillende testrondes bewaren.</p>
+    <p>Met <a href="https://huggingface.co/spaces">Spaces</a> kun je een demo maken waarin bezoekers zelf een vraag typen en de drie waarschijnlijkste categorieën zien. Via <a href="https://huggingface.co/docs/hub/collections">Collections</a> kun je het model, de dataset, de demo en het <a href="https://huggingface.co/papers/2003.04807">onderzoek achter BANKING77</a> bij elkaar zetten.</p>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">Finetunen</a></footer>
