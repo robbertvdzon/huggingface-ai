@@ -19,45 +19,57 @@
 <main>
 <article>
 <h1>Namen in een archieftekst vinden</h1>
-<p class="soort">Token Classification</p>
-    <p>Wie opende in de jaren twintig een winkel in Heemskerk? Om die vraag te beantwoorden kun je de artikelen van de Historische Kring Heemskerk doorzoeken. Een lijst van alle mensen en alle winkels zou een begin zijn. Maar wie opende welke winkel?</p>
-    <p>Neem deze fictieve archiefzin.</p>
-    <blockquote>In 1924 opende Anna Visser een bakkerij in Heemskerk.</blockquote>
-
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
-<pre class="terminal"><code>brew install uv</code></pre>
-
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="archief.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/archief.py 'In 1924 opende Anna Visser een bakkerij in Heemskerk.'</code></pre>
-<h3>Wat komt eruit?</h3>
-    <p>Met <a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> kies je zelf welke gegevens je zoekt. In <a href="archief.py">archief.py</a> geef je de tekst en vier labels mee.</p>
-    <pre><code>model.predict_entities(tekst, ["person", "location", "year", "business"])</code></pre>
-    <p>Dit geeft het model terug, inclusief de begin- en eindposities.</p>
-    <pre><code>year      1924         3   7
-person    Anna Visser 15  26
-business  bakkerij    31  39
-location  Heemskerk   43  52</code></pre>
-    <p>Het woord ‘opende’ ontbreekt. Juist dat werkwoord vertelt welke relatie er tussen Anna en de bakkerij bestaat. Leg de opening als gebeurtenis vast in een kennisgraaf. Zo kun je later een tweede bron of een afwijkend jaartal toevoegen.</p>
-    <pre><code>Anna Visser ── verrichtte ──► opening #1
+<p class="soort">Relaties uit tekst halen · Ollama en REST</p>
+<p>Wie opende welke winkel in Heemskerk? Voor een kennisgraaf van de Historische Kring Heemskerk heb je zowel namen als relaties nodig. Probeer het met deze fictieve zin.</p>
+<blockquote>In 1924 opende Anna Visser een bakkerij in Heemskerk.</blockquote>
+<p><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> genereert een beschrijving van de gebeurtenis in JSON. Voor losse namen en hun posities kun je onderaan de proef met GLiNER vergelijken.</p><h3>Eenmalig op je Mac</h3>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
+<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<h3>De lokale REST-aanroep</h3>
+<pre class="terminal"><code>curl -fsS http://localhost:11434/api/generate \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen3.5:9b",
+    "stream": false,
+    "think": false,
+    "options": {"temperature": 0},
+    "format": "json",
+    "prompt": "Geef een JSON-object met de exacte sleutel opening. Geef per bevestigde opening de persoon, zaak, plaats en het jaar. Gebruik een lege lijst bij een ontkenning. Bron: In 1924 opende Anna Visser een bakkerij in Heemskerk."
+  }' | jq '.response | fromjson'</code></pre>
+<h3>Welke relatie vindt het model?</h3><pre><code>{
+  "opening": [
+    {
+      "persoon": "Anna Visser",
+      "zaak": "bakkerij",
+      "plaats": "Heemskerk",
+      "jaar": 1924
+    }
+  ]
+}</code></pre>
+<p>Vervang ‘een bakkerij’ door ‘geen bakkerij’. Bij de test gaf het model toen <code>{"opening": []}</code>. De namen staan nog steeds in de zin, maar er is geen opening om op te slaan. Controleer bij elke uitkomst of de bron de bewering ondersteunt.</p><details><summary>Alleen de namen en posities met GLiNER</summary>
+<p>Voor deze vergelijking gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.51.0 --with gliner==0.2.22 --with sentencepiece python - &lt;&lt;'PYTHON'
+from gliner import GLiNER
+tekst = "In 1924 opende Anna Visser een bakkerij in Heemskerk."
+model = GLiNER.from_pretrained("urchade/gliner_multi-v2.1")
+for groep in model.predict_entities(tekst, ["person", "location", "year", "business"]):
+    print(groep["label"], groep["text"], groep["start"], groep["end"])
+PYTHON</code></pre>
+<p><a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> geeft per gevonden vermelding een label en twee posities. Deze gespecialiseerde proef draait buiten Ollama.</p></details>
+<h3>Van gebeurtenis naar kennisgraaf</h3><p>Leg de opening vast als een eigen gebeurtenis. Zo kan er later een tweede bron bij.</p><pre><code>Anna Visser ── verrichtte ──► opening #1
 opening #1  ── van ─────────► bakkerij #1
 opening #1  ── plaats ──────► Heemskerk
 opening #1  ── jaar ────────► 1924</code></pre>
-<p>Dit schema is met de hand uit de zin afgeleid. Voor een vervolgstap kun je de originele alinea en de gevonden namen aan een instructiemodel geven. Probeer bijvoorbeeld deze opdracht.</p>    <pre><code>Zoek expliciet genoemde openingen van winkels.
-Geef een JSON-lijst met per opening de velden
-wie, zaak, plaats, jaar en letterlijk_bewijs.
-Vul onbekende velden met null. Neem de bewijszin exact over.
-Sla ontkende of alleen geplande openingen over.
-Geef [] als de tekst geen opening bevestigt.</code></pre>
-    <p>Probeer nu ‘Anna Visser opende in 1924 geen bakkerij in Heemskerk.’ Dezelfde namen zijn aanwezig. Het gewenste antwoord is nu <code>[]</code>. Dit ene woordje is een mooie test voor de stap die relaties uit tekst haalt.</p>
-    <h3>Hoe pas je dat toe op het hele archief?</h3>
+<h3>Hoe pas je dat toe op het hele archief?</h3>
     <ol>
       <li>Loop elk artikel langs en splits het op in passages met het artikelnummer, de versie, pagina en tekstpositie. Bewaar ook het originele fragment. Een zoekopdracht naar ‘bakkerij’ zou bijvoorbeeld een artikel met alleen het woord ‘broodwinkel’ kunnen missen.</li>
       <li>Leg per passage de gevonden namen en gebeurtenissen als voorlopige beweringen vast. Controleer in code of de bewijszin letterlijk voorkomt. Controleer ook of die zin de bewering ondersteunt. Een krant uit 1970 kan over een opening in 1924 schrijven.</li>
       <li>Vergelijk vermeldingen op naam, adres en periode. Laat twijfelgevallen door een archiefkenner beoordelen. Twee mensen met dezelfde naam kunnen verschillende personen zijn. Bewaar tegenstrijdige dateringen met hun eigen bronnen.</li>
       <li>Test op nagekeken artikelen, inclusief OCR-fouten en herdrukken. Tel hoeveel openingen ontbreken en hoeveel koppelingen fout zijn. Laat elke link terugwijzen naar een vindplaats die de lezer mag zien. Werk bij bronwijzigingen ook de afgeleide gegevens bij.</li>
     </ol>
-    <p>Begin met die ene relatie en een kleine selectie artikelen. Voor de eerste versie volstaan tabellen met gebeurtenissen, betrokkenen en vindplaatsen in PostgreSQL. Alleen de herkenning van de vier vermeldingen hierboven is in deze proef uitgevoerd.</p>
+    <p>Begin met die ene relatie en een kleine selectie artikelen. Voor de eerste versie volstaan tabellen met gebeurtenissen, betrokkenen en vindplaatsen in PostgreSQL. Het volledige archief is in deze proef niet verwerkt.</p>
+
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

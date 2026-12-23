@@ -18,7 +18,7 @@
 <main>
 <article>
 <h1>AI-modellen <em>zelf proberen</em></h1>
-<p>Probeer een model in Terminal op je Mac. Je hebt geen account of API-sleutel nodig.</p>
+<p>Alle negen voorbeelden draaien lokaal op je Mac. Je stuurt vanuit Terminal een REST-verzoek met <code>curl</code>. Zeven voorbeelden gebruiken Ollama. Voor Fill-Mask en verkeersdrukte start je een andere lokale server. Je hebt geen account of API-sleutel nodig.</p>
 <ul class="proeven">
   <li>
     <div class="taaknaam">
@@ -26,15 +26,15 @@
       Fill-Mask
     </div>
     <h2><a href="fill-mask.html">Een woord invullen</a></h2>
-    <p>Welke vijf aanvullingen geeft BERTje voor ‘De monteur komt … langs’?</p>
+    <p><b>Transformers · REST</b><br>Welke vijf aanvullingen geeft BERTje voor ‘De monteur komt … langs’?</p>
   </li>
   <li>
     <div class="taaknaam">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 7l10 7L22 7"/></svg>
-      Token Classification
+      Gegevens uit tekst
     </div>
     <h2><a href="mail.html">Contactgegevens vinden</a></h2>
-    <p>Haal een e-mailadres, telefoonnummer en adres uit één klantmail.</p>
+    <p><b>Ollama · REST</b><br>Laat Qwen contactgegevens omzetten naar JSON. Vergelijk met Token Classification voor de exacte posities.</p>
   </li>
   <li>
     <div class="taaknaam">
@@ -42,7 +42,7 @@
       Text Classification
     </div>
     <h2><a href="sentiment.html">Sentiment bepalen</a></h2>
-    <p>Beoordeel drie klantberichten via de lokale REST-API van Ollama en vergelijk de uitkomst met een sterrenclassifier.</p>
+    <p><b>Ollama · REST</b><br>Laat Nimble dezelfde mail indelen op sentiment en op afdeling. Je kiest zelf de labels.</p>
   </li>
   <li>
     <div class="taaknaam">
@@ -50,15 +50,15 @@
       Sentence Similarity
     </div>
     <h2><a href="zoeken.html">Zoeken op betekenis</a></h2>
-    <p>Zoek op ‘afspraak verzetten’ en vind ook ‘Kan de monteur een dag later komen?’</p>
+    <p><b>Ollama · REST</b><br>Zoek de best passende mail met embeddings en bereken de overeenkomst met je zoekvraag.</p>
   </li>
   <li>
     <div class="taaknaam">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M7 8h10v8H7Z"/></svg>
-      Object Detection
+      Beeldherkenning
     </div>
     <h2><a href="beeld.html">Katten op een foto vinden</a></h2>
-    <p>Laat een model de coördinaten van beide katten op een foto aanwijzen.</p>
+    <p><b>Ollama · REST</b><br>Laat Qwen twee katten aanwijzen. Vergelijk de kaders met die van een Object Detection-model.</p>
   </li>
   <li>
     <div class="taaknaam">
@@ -66,23 +66,23 @@
       Text Generation
     </div>
     <h2><a href="code.html">Code aanvullen</a></h2>
-    <p>Laat Qwen het volgende stukje Python voorspellen en meet hoe lang dat duurt.</p>
+    <p><b>Ollama · REST</b><br>Laat Qwen Coder precies één token voorspellen en meet hoe lang dat duurt.</p>
   </li>
   <li>
     <div class="taaknaam">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4"/></svg>
-      Summarization
+      Samenvatten
     </div>
     <h2><a href="samenvatten.html">Een werkbon inkorten</a></h2>
-    <p>Laat Qwen een samenvatting maken. Klopt de terugbelafspraak nog?</p>
+    <p><b>Ollama · REST</b><br>Haal met een instructie aan Qwen de terugbelafspraak uit een werkbon.</p>
   </li>
   <li>
     <div class="taaknaam">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6.5 15M13.5 8l4 7M8 18h8"/></svg>
-      Token Classification
+      Relaties herkennen
     </div>
     <h2><a href="archief.html">Een archief doorzoeken</a></h2>
-    <p>Herken namen, plaatsen en jaartallen als eerste stap naar een kennisgraaf.</p>
+    <p><b>Ollama · REST</b><br>Maak van een archiefzin een gebeurtenis in JSON. Vergelijk met de namen die GLiNER herkent.</p>
   </li>
   <li>
     <div class="taaknaam">
@@ -90,7 +90,7 @@
       Tabular Regression
     </div>
     <h2><a href="verkeer.html">Verkeersdrukte voorspellen</a></h2>
-    <p>Hoeveel auto’s passeren er om acht uur op een werkdag en in het weekend?</p>
+    <p><b>FastAPI · REST</b><br>Voorspel de verkeersdrukte voor een werkdag en een weekenddag met een regressiemodel.</p>
   </li>
 </ul>
 </article>

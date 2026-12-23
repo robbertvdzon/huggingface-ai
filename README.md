@@ -2,20 +2,14 @@
 
 [Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Lokale voorbeelden](https://robbertvdzon.github.io/huggingface-ai/taken.html)
 
-Voor [sentimentanalyse via REST](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) gebruik je Ollama. Voor de overige voorbeelden open je Terminal op je Mac. Installeer [uv](https://docs.astral.sh/uv/) zo nodig met `brew install uv`. Kies een voorbeeld en voer het commando uit vanuit een willekeurige map.
+Alle negen voorbeelden gebruiken lokale REST-aanroepen met curl. Open de pagina van je keuze voor de volledige commando’s. Zeven voorbeelden gebruiken Ollama en jq. Voor Fill-Mask start je Transformers via uvx en voor de verkeersproef start je FastAPI via uv. Er is geen checkout nodig.
 
-```sh
-uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is [MASK].'
-```
-
-De scripts draaien lokaal. Bij de eerste start downloadt uv de benodigde bibliotheken en halen de voorbeelden hun modelbestanden op. De verkeersproef traint zelf op fictieve tellingen.
-
-- [Een ontbrekend woord invullen](https://robbertvdzon.github.io/huggingface-ai/fill-mask.html) · Fill-Mask
-- [Contactgegevens uit een mail halen](https://robbertvdzon.github.io/huggingface-ai/mail.html) · Token Classification
-- [Het sentiment van een bericht bepalen](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) · Text Classification
-- [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity
-- [Katten op een foto aanwijzen](https://robbertvdzon.github.io/huggingface-ai/beeld.html) · Object Detection
-- [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation
-- [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Summarization
-- [Namen in een archieftekst vinden](https://robbertvdzon.github.io/huggingface-ai/archief.html) · Token Classification
-- [Verkeersdrukte voorspellen](https://robbertvdzon.github.io/huggingface-ai/verkeer.html) · Tabular Regression
+- [Een ontbrekend woord invullen](https://robbertvdzon.github.io/huggingface-ai/fill-mask.html) · Fill-Mask via Transformers
+- [Contactgegevens uit een mail halen](https://robbertvdzon.github.io/huggingface-ai/mail.html) · Gegevens uit tekst via Ollama
+- [Het sentiment van een bericht bepalen](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) · Text Classification via Ollama
+- [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity via Ollama
+- [Katten op een foto aanwijzen](https://robbertvdzon.github.io/huggingface-ai/beeld.html) · Beeldherkenning via Ollama
+- [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation via Ollama
+- [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Samenvatten via Ollama
+- [Namen in een archieftekst vinden](https://robbertvdzon.github.io/huggingface-ai/archief.html) · Relaties herkennen via Ollama
+- [Verkeersdrukte voorspellen](https://robbertvdzon.github.io/huggingface-ai/verkeer.html) · Tabular Regression via FastAPI

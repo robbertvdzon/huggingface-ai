@@ -19,29 +19,46 @@
 <main>
 <article>
 <h1>Zoeken op betekenis</h1>
-<p class="soort">Sentence Similarity</p>
-  <p>In <a href="zoeken.py">zoeken.py</a> staan drie mails. Het <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">meertalige MiniLM-model</a> maakt van iedere mail en de vraag een vector met 384 getallen. Start het script met de standaardvraag.</p>
-
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
-<pre class="terminal"><code>brew install uv</code></pre>
-
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="zoeken.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Ik wil mijn afspraak verzetten.'</code></pre>
-<h3>Wat komt eruit?</h3>
-  <p>Dit zijn de zoekopdracht en de drie scores.</p>
-  <pre><code>Ik wil mijn afspraak verzetten.
-
-0.299  Kan de monteur een dag later komen?
-0.192  Het bedrag op de rekening klopt volgens mij niet.
-0.127  Mijn vaatwasser lekt alweer na de reparatie.</code></pre>
-  <p>Hoe komt die volgorde tot stand? Deze twee regels doen het werk.</p>
-  <pre><code>vectoren = model.encode([vraag, *mails], normalize_embeddings=True)
-scores = vectoren[1:] @ vectoren[0]</code></pre>
-  <p>De eerste rij bevat de vector van de vraag. Iedere volgende rij hoort bij een mail. De <code>@</code> vermenigvuldigt per mail de overeenkomstige getallen met elkaar en telt de 384 producten op. Omdat alle vectoren vooraf lengte één hebben gekregen, is dat de <em>cosinusgelijkenis</em>. Hoe hoger de score, hoe meer de twee vectoren dezelfde kant op wijzen. 0,299 is dus geen percentage correct.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Ik heb te veel betaald.'</code></pre>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/zoeken.py 'Mijn fiets is gestolen.'</code></pre>
-  <p>Bij de vraag over de gestolen fiets zie je een nadeel van altijd het bovenste resultaat tonen. Ook bij een vraag die nergens bij past, eindigt er een mail bovenaan. In een echte zoekfunctie kun je de vectoren van de mails vooraf opslaan en per zoekopdracht alleen de nieuwe vraag omzetten.</p>
+<p class="soort">Sentence Similarity · Ollama en REST</p>
+<p>Welke mail gaat over het verzetten van een afspraak? <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen3 Embedding</a> zet iedere tekst om in een vector. Hugging Face noemt die stap <strong>Feature Extraction</strong>. Door de vectoren te vergelijken bepaal je zelf de gelijkenis.</p>
+<h3>Eenmalig op je Mac</h3>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3-embedding:0.6b">qwen3-embedding:0.6b</a> op (639 MB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull qwen3-embedding:0.6b</code></pre>
+<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<h3>De lokale REST-aanroep</h3>
+<p>Stuur de zoekvraag en drie mails samen naar <a href="https://docs.ollama.com/api/embed">/api/embed</a>. De eerste tekst is de zoekvraag. De drie volgende teksten zijn mail 1, 2 en 3.</p>
+<pre class="terminal"><code>curl -fsS http://localhost:11434/api/embed \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen3-embedding:0.6b",
+    "input": [
+      "De afspraak met de monteur verzetten naar een andere dag.",
+      "Kan de monteur een dag later komen?",
+      "Mijn vaatwasser lekt alweer na de reparatie.",
+      "Het bedrag op de rekening klopt volgens mij niet."
+    ]
+  }' | jq '
+  .embeddings as $v |
+  [range(1; 4) as $i |
+    {mail: $i, score: ([$v[0], $v[$i]] | transpose | map(.[0] * .[1]) | add)}
+  ] | sort_by(-.score)'</code></pre>
+<h3>Hoe ontstaat de ranglijst?</h3>
+<p>Ollama geeft <a href="https://docs.ollama.com/capabilities/embeddings">vectoren met lengte één</a> terug. Voor elke mail zet <code>transpose</code> de getallen van de vraag en de mail in paren naast elkaar. Vermenigvuldig elk paar en tel de producten op. Dat geeft de cosinusgelijkenis. Met <code>sort_by</code> zet je de hoogste score bovenaan.</p>
+<pre><code>[
+  {
+    "mail": 1,
+    "score": 0.6461406419030504
+  },
+  {
+    "mail": 3,
+    "score": 0.30558520920334437
+  },
+  {
+    "mail": 2,
+    "score": 0.2959378857873656
+  }
+]</code></pre>
+<p>Mail 1 staat bovenaan, ook al staat daarin het woord ‘verzetten’ nergens. Een score van 0,646 is geen kans van 64,6%. Probeer als zoekvraag ‘Ik wil mijn afspraak verzetten.’ Tijdens de test kwam daarmee juist de rekening bovenaan. Test dus meerdere formuleringen voordat je een zoekfunctie op deze scores baseert.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

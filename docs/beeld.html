@@ -19,21 +19,59 @@
 <main>
 <article>
 <h1>Katten op een foto aanwijzen</h1>
-<p class="soort">Object Detection</p>
-    <p>Met Image Classification herken je het dier op de foto. Voor een kader rond ieder dier gebruik je Object Detection. Test <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> met <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">de voorbeeldfoto van Hugging Face</a>. Het commando downloadt de foto in een tijdelijke map.</p>
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
-<pre class="terminal"><code>brew install uv</code></pre>
+<p class="soort">Beeld en tekst · Ollama en REST</p>
+<p>Waar staan de twee katten op <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>? Via Ollama kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> de kaders laten beschrijven. De taak op Hugging Face heet Image-Text-to-Text. Voor een gespecialiseerd Object Detection-model kun je de proef met DETR onderaan gebruiken.</p><h3>Eenmalig op je Mac</h3>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
+<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<h3>De lokale REST-aanroep</h3>
+<p>Het commando haalt de foto op en zet die met <code>base64</code> om in tekst voor het veld <code>images</code>. De vraag gebruikt een schaal van 0 tot 1.000 voor beide assen.</p><pre class="terminal"><code>foto=$(mktemp)
+curl -fsSL https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png -o "$foto" &amp;&amp;
+base64 &lt; "$foto" | tr -d '\n' | jq -Rs '{
+  model: "qwen3.5:9b",
+  images: [.],
+  stream: false,
+  think: false,
+  options: {temperature: 0},
+  format: "json",
+  prompt: "Locate each cat. Return JSON with key cats, an array of bounding boxes [xmin,ymin,xmax,ymax] normalized to 0-1000."
+}' | curl -fsS http://localhost:11434/api/generate \
+  -H 'Content-Type: application/json' --data-binary @- |
+  jq '.response | fromjson'</code></pre>
+<h3>Waar staan de katten?</h3><pre><code>{
+  "cats": [
+    {
+      "bbox_2d": [
+        543,
+        56,
+        998,
+        775
+      ],
+      "label": "cat"
+    },
+    {
+      "bbox_2d": [
+        10,
+        123,
+        495,
+        985
+      ],
+      "label": "cat"
+    }
+  ]
+}</code></pre>
+<p>Per kader zie je links, boven, rechts en onder. Het eerste kader begint bij 543, dus op ongeveer 54% van de breedte. Dat is de rechterkat. Qwen genereert deze getallen. Controleer de kaders op de foto.</p><details><summary>Object Detection met DETR in pixels</summary>
+<p>Voor deze vergelijking gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
+from transformers import pipeline
+detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
+    model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
+url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png"
+for item in detecteer(url, threshold=0.8):
+    print(item["label"], item["box"])
+PYTHON</code></pre>
+<p><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> levert rechtstreeks objecten en kaders in pixels. Dit draait via Transformers. De drempel van 0,8 bepaalt welke objecten je te zien krijgt.</p></details>
 
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="beeld.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>cd "$(mktemp -d)" &amp;&amp;
-curl -fsSL https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png -o katten.png &amp;&amp;
-uv run https://robbertvdzon.github.io/huggingface-ai/beeld.py katten.png</code></pre>
-<h3>Wat komt eruit?</h3>
-    <p>In <a href="beeld.py">beeld.py</a> geef je een afbeelding aan de functie. Dit zijn de twee regels voor de katten uit de uitvoer. Het model vond ook een bank en afstandsbedieningen.</p>
-    <pre><code>cat 0.999 {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
-cat 0.999 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
-    <p>Het eerste kader begint 13 pixels van links en 52 van boven. De rechteronderhoek ligt op (314, 470). Het model heeft een vaste lijst objectsoorten. Voor de vraag welke Heemskerkse winkel op een oude foto staat heb je ook informatie nodig zoals een leesbaar uithangbord of bekende referentiefoto’s.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

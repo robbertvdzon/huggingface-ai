@@ -19,20 +19,25 @@
 <main>
 <article>
 <h1>Een regel code aanvullen</h1>
-<p class="soort">Text Generation</p>
-    <p>Stel dat je in je editor <code>def add(a, b): return a +</code> hebt getypt. Je wilt één suggestie op de cursorpositie. Gebruik daarvoor de basisversie van <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">Qwen2.5-Coder 0.5B</a>. Geef het model de code tot aan de cursor. Een chattemplate zou er extra tekst omheen zetten.</p>
-
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
-<pre class="terminal"><code>brew install uv</code></pre>
-
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="aanvullen.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>printf '%s\n' 'def add(a, b): return a +' | uv run https://robbertvdzon.github.io/huggingface-ai/aanvullen.py</code></pre>
+<p class="soort">Text Generation · Ollama en REST</p>
+<p>Een editor heeft soms genoeg aan één volgend token. Gebruik de basisversie van <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">Qwen2.5 Coder</a> en geef alleen de code vóór de cursor mee.</p>
+<h3>Eenmalig op je Mac</h3>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen2.5-coder:0.5b-base">qwen2.5-coder:0.5b-base</a> op (531 MB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull qwen2.5-coder:0.5b-base</code></pre>
+<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<h3>De lokale REST-aanroep</h3>
+<p>Met <code>raw</code> sla je het chatsjabloon over. Met <code>num_predict</code> beperk je de uitvoer van <a href="https://docs.ollama.com/api/generate">/api/generate</a> tot één token.</p><pre class="terminal"><code>curl -fsS http://localhost:11434/api/generate \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen2.5-coder:0.5b-base",
+    "prompt": "def add(a, b): return a +",
+    "raw": true,
+    "stream": false,
+    "options": {"num_predict": 1, "temperature": 0}
+  }' | jq '{token: .response, aantal: .eval_count, ms: (.total_duration / 1000000)}'</code></pre>
 <h3>Wat komt eruit?</h3>
-<p>De uitvoer bevat <code>' b'</code>, inclusief de spatie, en de tijd in milliseconden. Het laden van het model valt buiten de meting.</p>
-<h3>Probeer je eigen code</h3><p>Start het model interactief. Typ een regel, druk op Enter en herhaal dit met een andere regel. Een lege regel stopt het programma.</p><pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/aanvullen.py</code></pre>
-    <p>In <a href="aanvullen.py">aanvullen.py</a> kiest <code>argmax</code> het token met de hoogste score. Dat is hetzelfde principe als in <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a>, maar hier is er een uitgang per token in het vocabulaire. Een variabelenaam kan uit meerdere tokens bestaan. Voor een heel woord moet je dus soms doorvoorspellen.</p>
-    <p>Houd in een editor het model geladen, hergebruik eerder berekende context en breek langzame verzoeken af zodra iemand verder typt. Meet ook bij een lang bestand. Als de tekst ná de cursor meetelt, zoek dan op <em>fill in the middle</em> of <em>FIM</em>.</p>
+<p>Het antwoord was <code>" b"</code>, inclusief de spatie. <code>eval_count</code> was 1. De variabele <code>ms</code> toont de totale duur die Ollama rapporteert, omgerekend van nanoseconden naar milliseconden. Voer het commando twee keer uit om het verschil te zien tussen laden en hergebruik.</p>
+<p>Een token is soms maar een deel van een variabelenaam. Zoek voor aanvullen tussen twee bestaande stukken code naar <em>fill in the middle</em> (FIM).</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

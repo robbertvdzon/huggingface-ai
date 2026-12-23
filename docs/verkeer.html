@@ -19,20 +19,43 @@
 <main>
 <article>
 <h1>Verkeersdrukte voorspellen</h1>
-<p class="soort">Tabular Regression</p>
-    <p>De voorspelling gaat over het aantal voertuigen dat in een kwartier één meetpunt passeert. Elke rij bevat het uur, of het weekend is en of er regen verwacht wordt. Het gewenste antwoord is een getal. Dat heet <strong>regressie</strong>.</p>
+<p class="soort">Tabular Regression · REST via FastAPI</p>
+<p>Hoeveel voertuigen passeren er in een kwartier? Het model leert van fictieve tellingen met het uur, het soort dag en de regen als invoer. Hiervoor gebruik je <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">RandomForestRegressor</a>.</p><p>Ollama heeft hiervoor geen passende ingebouwde REST-route. Je kunt wel lokaal een andere server starten. Open twee Terminal-vensters op je Mac. Installeer <a href="https://docs.astral.sh/uv/">uv</a> zo nodig met <code>brew install uv</code>. Stop de server na afloop in het eerste venster met Ctrl+C.</p><h3>Venster 1 · Train het model en start de API</h3>
+<p>Plak dit blok in één keer. De Python-code staat volledig tussen de twee markeringen. Het script maakt acht weken fictieve gegevens, traint op de eerste zeven weken en start FastAPI op je eigen computer.</p><pre class="terminal"><code>uv run --python 3.12 --with scikit-learn==1.7.2 --with fastapi --with uvicorn python - &lt;&lt;'PYTHON'
+from fastapi import FastAPI
+import uvicorn
+from random import Random
+from sklearn.ensemble import RandomForestRegressor
 
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
-<pre class="terminal"><code>brew install uv</code></pre>
+loting = Random(42)
+invoer, tellingen = [], []
+for kwartier in range(56 * 96):
+    uur = kwartier % 96 // 4
+    weekend = kwartier // 96 % 7 &gt;= 5
+    regen = loting.random() &lt; 0.25
+    spits = not weekend and uur in (7, 8, 16, 17)
+    gemiddeld = 35 + 55 * (7 &lt;= uur &lt; 20) + 90 * spits - 14 * regen
+    invoer.append([uur, weekend, regen])
+    tellingen.append(round(loting.gauss(gemiddeld, 8)))
 
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="verkeer.py">het Python-script</a> en de benodigde bibliotheken op. Het script traint het model lokaal met fictieve gegevens.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/verkeer.py --uur 8 --regen</code></pre>
-<h3>Wat komt eruit?</h3>
-    <p>In <a href="verkeer.py">verkeer.py</a> genereer je acht weken fictieve tellingen met een ochtend- en avondspits. Met <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">RandomForestRegressor</a> train je lokaal een verzameling beslisbomen op de eerste zeven weken. De bomen schatten ieder een aantal. Het gemiddelde is de voorspelling.</p>
-    <p>Voor een regenachtige werkdag om acht uur voorspelde het model 166 voertuigen per kwartier. In de laatste week zat het model er gemiddeld 6,5 voertuigen naast. Gewoon de telling van een week eerder overnemen gaf een gemiddelde afwijking van 11,7. Die cijfers gelden alleen voor deze fictieve weg.</p>
-<p>Verander nu alleen het type dag. Het uur en de regen blijven gelijk.</p><pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/verkeer.py --uur 8 --regen --weekend</code></pre>
-    <p>Wil je met de laatste reeks tellingen de volgende vier kwartieren voorspellen? Probeer dan <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a>. Dat tijdreeksmodel kan extra kenmerken meenemen. Geef voor morgen alleen gegevens mee die je vandaag al kent, zoals de weersverwachting. Beoordeel beide aanpakken op dezelfde latere weken en bekijk apart hoe vaak je een drukke spits onderschat.</p>
+grens = 49 * 96
+model = RandomForestRegressor(n_estimators=50, random_state=42)
+model.fit(invoer[:grens], tellingen[:grens])
+
+app = FastAPI()
+
+@app.get("/verkeer")
+def voorspel(uur: int, weekend: bool, regen: bool):
+    aantal = model.predict([[uur, weekend, regen]])[0]
+    return {"voertuigen_per_kwartier": round(aantal)}
+
+uvicorn.run(app, host="127.0.0.1", port=8771)
+PYTHON</code></pre>
+<h3>Venster 2 · Vergelijk twee ochtenden</h3>
+<p>Wacht tot de server ‘Uvicorn running’ meldt. Houd het tijdstip en de regen gelijk en verander alleen <code>weekend</code>.</p><pre class="terminal"><code>curl -fsS 'http://127.0.0.1:8771/verkeer?uur=8&amp;regen=true&amp;weekend=false'
+curl -fsS 'http://127.0.0.1:8771/verkeer?uur=8&amp;regen=true&amp;weekend=true'</code></pre>
+<p>De test gaf 166 voertuigen voor de werkdag en 74 voor de weekenddag. De ochtendspits zit in de fictieve trainingsdata. Voor voorspellingen op een echte weg heb je de tellingen van die weg nodig.</p>    <p>Wil je met de laatste reeks tellingen de volgende vier kwartieren voorspellen? Probeer dan <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a>. Dat tijdreeksmodel kan extra kenmerken meenemen. Geef voor morgen alleen gegevens mee die je vandaag al kent, zoals de weersverwachting. Beoordeel beide aanpakken op dezelfde latere weken en bekijk apart hoe vaak je een drukke spits onderschat.</p>
+
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>
