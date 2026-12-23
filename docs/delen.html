@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Een eigen model delen en hosten · Hugging Face</title>
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
+  <nav aria-label="Blog"><a href="./">Artikel</a><a href="taken.html">Welke taak?</a><a href="zelf.html">Zelf aan de slag</a><a href="delen.html" aria-current="page">Delen en hosten</a></nav>
+</header>
+<main>
+<article>
+  <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
+  <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
+  <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
+  <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Versie</th><th>Waar berekent de uitvoerlaag scores voor?</th><th>Taak op de Hub</th></tr></thead>
+    <tbody>
+      <tr><td>RobBERT-2023 Base</td><td>Tokens die op de afgedekte plek passen</td><td>Fill-Mask</td></tr>
+      <tr><td>Mijn router</td><td>Zes afdelingen voor de hele mail</td><td>Text Classification</td></tr>
+      <tr><td>nl-lokaal-middel</td><td>47 mogelijke labels per token</td><td>Token Classification</td></tr>
+    </tbody>
+  </table></div>
+  <p>Toen ik RobBERT laadde met <code>AutoModelForSequenceClassification</code>, maakte Transformers een nieuwe classificatielaag. In het begin kan die laag nog geen zinnig onderscheid maken tussen Planning en Nazorg. In <a href="https://github.com/robbertvdzon/reparatiedienst-ai/blob/main/docs/robbert/router.py">mijn trainingscode</a> leert hij dat uit gelabelde mails. Ook de LoRA-adapter wordt getraind. Met <code>modules_to_save=["classifier"]</code> bewaar ik de geleerde classificatielaag bij de adapter.</p>
+  <h2>Wat moet er in de repository?</h2>
+  <p>Ik kan de adapter apart aanbieden. De gebruiker moet dan ook de juiste revisie van RobBERT laden en de zes uitgangen in dezelfde volgorde aanmaken. Voor een eerste proef met een collega zou ik een complete versie exporteren. In de map met mijn getrainde RobBERT-adapter en <code>router.py</code> kan dat met dit Python-fragment.</p>
+  <pre><code>from router import laad_router
+
+model, tokenizer = laad_router()
+compleet = model.merge_and_unload()
+compleet.save_pretrained("export", safe_serialization=True)
+tokenizer.save_pretrained("export")</code></pre>
+  <p>Dit voorbeeld hoort bij de PEFT-versie van de RobBERT-router. De <a href="https://robbertvdzon.github.io/reparatiedienst-ai/zelf-aan-de-slag.html">Qwen-proef</a> gebruikt MLX LM. Daar kan ik de MLX-adapter delen met de bijbehorende basisversie, laadcode, instructie en eventuele drempel. Bij die proef genereert het model een afdelingswoord. De bijpassende taak is Text Generation. <a href="https://huggingface.co/docs/peft/developer_guides/checkpoint">Hoe PEFT een adapter opslaat</a>.</p>
+  <h3>Eerst testen vanaf schijf</h3>
+  <p>In een tweede Python-proces laad ik alleen de export. Ik houd dezelfde opmaak en maximale lengte aan als bij de training.</p>
+  <pre><code>from transformers import pipeline
+
+routeer = pipeline("text-classification", model="./export")
+mail = "Onderwerp: Afspraak\n\nKan de monteur vrijdag komen?"
+print(routeer(mail, truncation=True, max_length=256, top_k=None))</code></pre>
+  <p>Ik vergelijk op de testmails de labels en scores met de oorspronkelijke router. Controleer vooral de volgorde van de afdelingen. Als de eerste score voor Klantenservice staat en de gebruiker denkt dat dit Planning is, gaat het ook met perfecte gewichten mis.</p>
+  <h3>Een eigen modelkaart maken</h3>
+  <p>Maak in de exportmap een <code>README.md</code>. Dit is een begin voor de RobBERT-variant. De regels tussen de streepjes gebruikt de Hub voor de filters en de koppeling met het basismodel.</p>
+  <pre><code>---
+language: nl
+library_name: transformers
+pipeline_tag: text-classification
+base_model: DTAI-KULeuven/robbert-2023-dutch-base
+base_model_relation: finetune
+---
+
+# Mailrouter voor een fictieve reparatiedienst
+
+Invoer is een onderwerp en een Nederlandse mail.
+Het model kiest een van zes afdelingen.
+Ook een bericht buiten het domein krijgt een score.</code></pre>
+  <p>Voeg de zes labels, een aanroep, de gebruikte revisie, trainingsdata, testopzet, fouten en licentievoorwaarden toe. Gebruik meetresultaten van precies deze export. De cijfers uit de Qwen-proef horen bij een ander model.</p>
+  <h2>Uploaden naar de Hub</h2>
+  <ol>
+    <li>Log in en kies <a href="https://huggingface.co/new">New model</a>. Kies je eigen account, geef de repository de naam <code>mailrouter-nl</code> en zet de zichtbaarheid voor je eerste proef op <strong>Private</strong>.</li>
+    <li>Open <strong>Files and versions → Add file → Upload files</strong>. Upload de inhoud van <code>export</code> in de hoofdmap. Controleer de bestanden en sla de wijziging op. Laat trainingsmails, sleutels en lokale logs buiten de export.</li>
+    <li>Test met een account dat de repository mag lezen. Na inloggen met <code>hf auth login</code> vervang je in het voorbeeld <code>./export</code> door <code>jouw-account/mailrouter-nl</code>. Vergelijk dezelfde testmail opnieuw.</li>
+  </ol>
+  <p>Wie liever vanuit een build werkt, kan de bestanden ook met <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">hf upload</a> publiceren. Zie ook de <a href="https://huggingface.co/docs/hub/models-uploading">uploadhandleiding</a> en <a href="https://huggingface.co/docs/hub/model-cards">documentatie over modelkaarten</a>.</p>
+  <h2>Waar draait het model dan?</h2>
+  <dl>
+    <dt>In mijn eigen applicatie</dt><dd>De Hub levert de bestanden. Mijn Python-proces laadt het model één keer bij het starten en roept daarna voor iedere mail dezelfde functie aan. De berekening gebeurt op mijn eigen machine.</dd>
+    <dt>In een Space</dt><dd>Voor een collega die een mail wil plakken en de zes scores wil bekijken, kan ik een <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Space</a> maken. Die draait een kleine webapp. Een privémodel vraagt om toegangsrechten voor de app.</dd>
+    <dt>Via Inference Providers</dt><dd>Bij <a href="https://huggingface.co/docs/inference-providers">Inference Providers</a> zie ik welke modellen al door een aanbieder worden uitgevoerd. Kijk naar vak 4 op de <a href="./#modelkaart">screenshot van de modelkaart</a>. Ook een downloadbaar model kan daar zonder aanbieder staan.</dd>
+    <dt>Op een eigen Inference Endpoint</dt><dd>Voor een API onder eigen beheer kan ik via <a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a> een model, regio, hardware, schaalinstellingen en toegangsbeleid kiezen. Dit kan geld kosten. Voor een afwijkende voorbewerking of eigen beslisregel kan een <a href="https://huggingface.co/docs/inference-endpoints/guides/custom_handler">custom handler</a> nodig zijn.</dd>
+  </dl>
+  <p>Voor mijn zes afdelingen zou ik eerst lokaal testen en daarna pas beslissen of ik een webdemo of een API nodig heb. De export en publicatie hierboven zijn een stappenplan. Voor deze blog heb ik geen mailrouter online gezet.</p>
+  <a class="cta" href="taken.html">Bekijk de andere taken →</a>
+</article>
+</main>
+<footer><a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="./">Terug naar de blog</a></footer>
+</body>
+</html>

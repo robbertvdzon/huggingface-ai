@@ -12,9 +12,10 @@
 <header>
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
   <nav aria-label="In dit artikel">
+    <a href="taken.html">Welke taak?</a>
     <a href="#zoeken">Zoeken</a>
     <a href="#modelkaart">Modelkaart</a>
-    <a href="#proef">Mijn proef</a>
+    <a href="delen.html">Delen en hosten</a>
     <a href="zelf.html">Zelf aan de slag ↗</a>
   </nav>
 </header>
@@ -57,20 +58,29 @@
         </tbody>
       </table>
     </div>
+    <p>Dit zijn vier mogelijkheden voor één mail. Wat kies je voor een historische foto, een code-editor of een voorspelling van het verkeer? <a href="taken.html">Bekijk het overzicht van taken met invoer, uitvoer en werkende voorbeelden</a>.</p>
     <p>Bij <strong>Token Classification</strong> krijgt elk stukje tekst, een token, een label. Zo kan het model aangeven dat ‘Sam’ het begin van een naam is en ‘Jansen’ bij diezelfde naam hoort. Het herkennen van zulke namen, plaatsen en andere gegevens heet <em>Named Entity Recognition</em>. Vandaar dat je bij veel modellen de afkorting <strong>NER</strong> ziet.</p>
 
     <h2 id="zoeken">Hoe kom ik bij een Nederlands model?</h2>
     <p>Open <a href="https://huggingface.co/models">Models</a>. Boven de resultaten zit het zoekveld <strong>Filter by name</strong>. Daar heb ik weinig aan zolang ik nog geen modelnaam ken. Ik begin bij de filters.</p>
     <ol>
-      <li>Open <strong>Add filters → Tasks</strong>. Typ in het zoekveld voor taken <code>token</code> en kies <strong>Token Classification</strong>. Je vindt die taak ook onder Natural Language Processing. <a href="https://huggingface.co/models?pipeline_tag=token-classification">Bekijk de modellen voor deze taak</a>.</li>
+      <li>Kies <strong>Tasks</strong>, eventueel via <strong>Add filters</strong>. Typ in het zoekveld voor taken <code>token</code> en kies <strong>Token Classification</strong>. Je vindt die taak ook onder Natural Language Processing. <a href="https://huggingface.co/models?pipeline_tag=token-classification">Bekijk de modellen voor deze taak</a>.</li>
       <li>Kies bij <strong>Languages</strong> de taal <strong>Dutch</strong> en pas de filters toe. Ook meertalige modellen kunnen in de resultaten staan. Het taalfilter werkt met de tags op een modelkaart. Een ontbrekende tag kan dus ook een geschikt model verbergen. <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl">Bekijk de Nederlandse selectie</a>.</li>
       <li>Open een paar modellen en kijk welke gegevens ze herkennen. Ik zoek naar <code>EMAIL</code> en <code>PERSON</code>. De Engelse zoekterm voor persoonsgegevens is <em>personally identifiable information</em>. Dat verklaart weer zo’n afkorting die ik overal tegenkwam, <strong>PII</strong>.</li>
     </ol>
+    <figure class="scherm">
+      <a href="filters.png"><img src="filters.png" alt="Taakfilter en taal links, modelnaam en zoekresultaten rechts." loading="lazy"></a>
+      <figcaption>Hugging Face Models. Kies de taak (1) en de taal (2). Met een deel van de modelnaam (3) beperk je de resultaten (4). Klik voor de volledige grootte.</figcaption>
+    </figure>
     <p>Neem bijvoorbeeld <a href="https://huggingface.co/Davlan/xlm-roberta-base-ner-hrl">dit meertalige model van Davlan</a>. Het kent Nederlands en herkent personen, organisaties en locaties. In de lijst met labels ontbreekt een e-mailadres. Voor mijn bugreport valt het daarmee af.</p>
     <p>Bij LokaalHub vond ik twee kandidaten die wél een label voor e-mailadressen hebben. Vul bij <strong>Filter by name</strong> eens <code>nl-lokaal</code> in. <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl&amp;search=nl-lokaal">Open de zoekopdracht met beide modellen</a>.</p>
 
     <h2 id="modelkaart">Wat staat er allemaal op zo’n modelkaart?</h2>
     <p>Open <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub/nl-lokaal-middel</a>. Dat lijkt wel wat op een GitHub-repository. Voor de schuine streep staat de eigenaar, erachter de naam van de repository. Die hele combinatie gebruik ik straks in mijn code. De <em>Model card</em> is de README van het model.</p>
+    <figure class="scherm">
+      <a href="modelkaart.png"><img src="modelkaart.png" alt="De taak, het tabblad met bestanden, de voorbeeldcode en de beschikbaarheid bij providers." loading="lazy"></a>
+      <figcaption>Op de modelkaart zie je de taak (1), bestanden (2), voorbeeldcode (3) en providers (4). Bij deze opname bood geen provider het model direct aan. Klik voor de volledige grootte.</figcaption>
+    </figure>
     <dl>
       <dt>Token Classification</dt><dd>De taak waarvoor deze versie getraind is. Onder <strong>Use this model</strong> vind je de bijbehorende voorbeeldcode.</dd>
       <dt>Transformers</dt><dd>De bibliotheek van Hugging Face die ik in Python kan gebruiken om het model te laden en uit te voeren.</dd>
@@ -82,10 +92,20 @@
     <p>RobBERT leest een zin en berekent voor ieder token een reeks getallen. De woorden eromheen tellen mee. Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. In de eerste zin gaat het waarschijnlijk om een persoon. Welke vraag je aan die getallen stelt, hangt af van de laatste laag van het netwerk.</p>
     <p>In mijn <a href="https://robbertvdzon.github.io/fizzbuzz-ai/berekening.html">FizzBuzz-model</a> had die laag vier uitgangen. Bij de reparatiedienst waren dat zes scores voor de hele mail, één per afdeling. LokaalHub heeft RobBERT verder getraind met een laag die <strong>voor elk token opnieuw</strong> scores berekent. Dat is precies wat ik nodig heb om iets in de mail aan te wijzen.</p>
     <p>Kijk eens in <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel/blob/main/config.json">Files → config.json</a> bij <code>id2label</code>. Daar staat welke betekenis de programmeur aan ieder uitgangsnummer moet geven.</p>
-    <pre><code>"0": "O",
-"1": "B-PERSON",
-"2": "I-PERSON"</code></pre>
+    <figure class="scherm">
+      <a href="labels.png"><img src="labels.png" alt="RobertaForTokenClassification en id2label in de configuratie van nl-lokaal-middel." loading="lazy"></a>
+      <figcaption>In config.json staan de herkomst en modelklasse (1) en de betekenis van de uitgangen (2). Klik voor de volledige grootte.</figcaption>
+    </figure>
+
     <p><code>B</code> staat voor het begin van een naam, <code>I</code> voor het vervolg en <code>O</code> voor tekst buiten de herkende groepen. Met 23 soorten gegevens kom je zo op 2 × 23 + 1 = 47 uitgangen. De voorbeeldcode voegt de stukjes weer samen tot bijvoorbeeld ‘Sam Jansen’.</p>
+    <h3>Wat zet ik in de prompt als ik alleen e-mailadressen wil?</h3>
+    <p>Bij dit model laat ik de prompt helemaal weg. Ik geef de letterlijke mail als invoer. Het model heeft tijdens het trainen al geleerd welke soorten gegevens het kan aanwijzen. Mijn code kiest achteraf wat ik wil gebruiken.</p>
+    <pre><code>tekst = "Mail me op sam@example.org."
+for groep in herken(tekst):
+    if groep["entity_group"] == "EMAIL":
+        print(tekst[groep["start"]:groep["end"]])</code></pre>
+    <p>Met de tokenizerinstelling uit de proef hieronder kreeg ik <code>sam@example.org</code> terug. Voor een nieuw label als WERKBON heeft het geen zin om alleen de tekst in de <code>if</code> te veranderen. Daarvoor moet het model die uitgang hebben. Bij <a href="taken.html#archief">GLiNER</a> kun je juist bij iedere aanroep een lijst met gezochte begrippen meegeven.</p>
+    <p><a href="zelf.html#email">Voer het volledige voorbeeld uit</a> of bekijk <a href="delen.html">hoe je een eigen mailfilter op de Hub zet</a>.</p>
     <details>
       <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
       <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
@@ -128,7 +148,7 @@ mail[7:18]  →  'Sam Jansen.'</code></pre>
     <h3>Kan ik dit ook in Ollama draaien?</h3>
     <p>Als ik een chatmodel in Ollama wil proberen, kan ik bij <strong>Apps → Ollama</strong> zoeken. Bij een geschikt GGUF-model geeft <strong>Use this model → Ollama</strong> het commando. De twee modellen uit mijn proef roep ik rechtstreeks in Python aan met Transformers. Ik krijg dan de posities en labels als gegevens terug. <a href="https://huggingface.co/docs/hub/ollama">Uitleg van Hugging Face over Ollama</a>.</p>
     <p>Ik begin nu met het opschrijven van het antwoord dat mijn code nodig heeft. Een afdeling, twee tekstposities of een rij getallen? Bij de eerste mail bleek zelfs één getal verschil genoeg om een letter van iemands naam te laten staan.</p>
-    <a class="cta" href="zelf.html">Probeer de drie voorbeelden zelf →</a>
+    <a class="cta" href="zelf.html">Probeer de voorbeelden zelf →</a>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">Finetunen</a></footer>

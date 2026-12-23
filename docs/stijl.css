@@ -105,3 +105,15 @@ select { display: block; max-width: 100%; padding: .4rem; margin-top: .5rem; bac
   th, td { padding: .55rem .34rem; font-size: .8rem; }
   table { min-width: 440px; }
 }
+.scherm { margin: 2rem auto; }
+.scherm img { max-width: 100%; display: block; margin: auto; border: 1px solid var(--line); cursor: zoom-in; }
+.scherm figcaption { max-width: 620px; margin-inline: auto; }
+.route { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; padding: 1rem 0; }
+.route a { font-weight: 650; }
+article section[id] { scroll-margin-top: 1rem; }
+blockquote { margin: 1.5rem 0; border-left: 4px solid #d69535; padding: 1rem 1.4rem; background: var(--white); font: 1.2rem/1.5 Georgia, serif; }
+nav a[aria-current] { text-decoration: underline; }
+@media (max-width: 520px) {
+  table { min-width: 0; table-layout: fixed; }
+  th, td { padding-inline: .23rem; hyphens: auto; }
+}

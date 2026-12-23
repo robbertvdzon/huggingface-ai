@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zelf aan de slag met Hugging Face · Drie lokale proeven</title>
+  <title>Zelf aan de slag met Hugging Face · Lokale proeven</title>
   <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
 <header>
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
-  <nav aria-label="Praktijk"><a href="./">← Artikel</a><a href="#namen">Namen</a><a href="#sentiment">Sentiment</a><a href="#zoeken">Zoeken</a></nav>
+  <nav aria-label="Praktijk"><a href="./">← Artikel</a><a href="taken.html">Welke taak?</a><a href="#sentiment">Sentiment</a><a href="#zoeken">Zoeken</a></nav>
 </header>
 <main>
 <article>
-  <h1>Drie AI-proeven <em>op je eigen laptop</em></h1>
+  <h1>AI-modellen gebruiken <em>op je eigen laptop</em></h1>
   <p>Wat krijg je terug als je een AI-model als gewone functie aanroept? We gaan in Python tekst markeren, een bericht classificeren en zoeken op betekenis. Je kunt elke proef los uitvoeren en de invoer veranderen.</p>
   <h2>Eenmalig voorbereiden</h2>
   <p>Je hebt Git en <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nodig. Open een terminal en haal de voorbeelden op.</p>
   <pre><code>git clone https://github.com/robbertvdzon/huggingface-ai.git
 cd huggingface-ai/docs</code></pre>
   <p>Bij ieder script staat bovenaan welke Python-versie en libraries nodig zijn. <code>uv run</code> regelt de omgeving. De eerste keer downloadt de code ook de modelbestanden van Hugging Face. Reken voor alle proeven samen op een paar GB vrije ruimte. De berekeningen draaien op je CPU. Voor deze drie proeven heb je geen API-key nodig.</p>
+  <p>De voorbeelden hieronder gaan over tekst. Voor <a href="taken.html#archief">het archief</a>, <a href="taken.html#code">code aanvullen</a>, <a href="taken.html#samenvatten">samenvatten</a>, <a href="taken.html#beeld">foto’s</a> en <a href="taken.html#verkeer">verkeer</a> gebruik je dezelfde map en dezelfde manier van starten. Je downloadt alleen de modellen die je probeert.</p>
+  <h2 id="email">Alleen het e-mailadres ophalen</h2>
+  <pre><code>uv run mail.py "Mail me op sam@example.org."</code></pre>
+  <p>Bij mijn test kreeg ik <code>sam@example.org</code>. Open <a href="mail.py">mail.py</a>. Daar maakt <code>pipeline</code> een functie die tekst accepteert. Bij <code>herken(tekst)</code> gaat de hele zin naar het model. De lus houdt de groepen met het label EMAIL over. Bij nul treffers print het script niets. Probeer eens twee adressen in één zin.</p>
+  <p>Met een chatmodel zou ik bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet mijn code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
   <h2 id="namen">Waar staat de naam?</h2>
   <p>Start met de vier mails uit het artikel. Met het tweede commando gebruik je je eigen invoer en pas je de tokenizer van het middelgrote model aan.</p>
   <pre><code>uv run proef.py
@@ -69,7 +74,7 @@ scores = vectoren[1:] @ vectoren[0]</code></pre>
   <pre><code>uv run zoeken.py "Ik heb te veel betaald."
 uv run zoeken.py "Mijn fiets is gestolen."</code></pre>
   <p>Bij de tweede vraag zie je een nadeel van altijd het bovenste resultaat tonen. Ook bij een vraag die nergens bij past, eindigt er een mail bovenaan. Voeg zelf een vierde mail toe en kijk wanneer die wint. In een echte zoekfunctie kun je de vectoren van de mails vooraf opslaan en per zoekopdracht alleen de nieuwe vraag omzetten.</p>
-  <h2>Optioneel · Een conceptantwoord via OpenRouter</h2>
+  <h2 id="openrouter">Optioneel · Een conceptantwoord via OpenRouter</h2>
   <p>Je kunt de lokale zoekfunctie combineren met een chatmodel. Stel dat je een vroegere, goedgekeurde werkwijze hebt gevonden bij het verzetten van een afspraak. Gebruik die als context voor een conceptantwoord. Hieronder staat een los voorbeeld met verzonnen tekst. Dit stuurt de tekst naar een externe dienst en kan kosten maken. Gebruik een <a href="https://openrouter.ai/docs/quickstart">OpenRouter-key</a> in de omgevingsvariabele <code>OPENROUTER_API_KEY</code>.</p>
   <pre><code>curl --fail-with-body https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
