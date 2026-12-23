@@ -20,37 +20,36 @@
 </header>
 <main>
 <article>
-  <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
-  <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
-  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Hosting in de VS en Europa</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#onafhankelijk">Zonder Amerikaanse diensten</a><a href="#batch">HKH als batch</a></nav>
+  <h1>Kan je eigen mailfilter <em>op Hugging Face?</em></h1>
+  <p>Je kunt de bestanden van je model bewaren en versies beheren, een demo maken of een server starten die voor elke binnenkomende mail een REST-aanroep afhandelt. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
   <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
-  <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
+  <p>Vergelijk de RobBERT-router met het oorspronkelijke model op de Hub. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
   <div class="scroll"><table>
     <thead><tr><th>Versie</th><th>Waar berekent de uitvoerlaag scores voor?</th><th>Taak op de Hub</th></tr></thead>
     <tbody>
       <tr><td>RobBERT-2023 Base</td><td>Tokens die op de afgedekte plek passen</td><td>Fill-Mask</td></tr>
-      <tr><td>Mijn router</td><td>Zes afdelingen voor de hele mail</td><td>Text Classification</td></tr>
+      <tr><td>Mailrouter</td><td>Zes afdelingen voor de hele mail</td><td>Text Classification</td></tr>
       <tr><td>nl-lokaal-middel</td><td>47 mogelijke labels per token</td><td>Token Classification</td></tr>
     </tbody>
   </table></div>
-  <p>Toen ik RobBERT laadde met <code>AutoModelForSequenceClassification</code>, maakte Transformers een nieuwe classificatielaag. In het begin kan die laag nog geen zinnig onderscheid maken tussen Planning en Nazorg. In <a href="https://github.com/robbertvdzon/reparatiedienst-ai/blob/main/docs/robbert/router.py">mijn trainingscode</a> leert hij dat uit gelabelde mails. Ook de LoRA-adapter wordt getraind. Met <code>modules_to_save=["classifier"]</code> bewaar ik de geleerde classificatielaag bij de adapter.</p>
+  <p>Bij het laden van RobBERT met <code>AutoModelForSequenceClassification</code> maakt Transformers een nieuwe classificatielaag. In het begin kan die laag nog geen zinnig onderscheid maken tussen Planning en Nazorg. In <a href="https://github.com/robbertvdzon/reparatiedienst-ai/blob/main/docs/robbert/router.py">de trainingscode</a> leert hij dat uit gelabelde mails. Ook de LoRA-adapter wordt getraind. Met <code>modules_to_save=["classifier"]</code> bewaar je de geleerde classificatielaag bij de adapter.</p>
   <h2>Wat moet er in de repository?</h2>
-  <p>Ik kan de adapter apart aanbieden. De gebruiker moet dan ook de juiste revisie van RobBERT laden en de zes uitgangen in dezelfde volgorde aanmaken. Voor een eerste proef met een collega zou ik een complete versie exporteren. In de map met mijn getrainde RobBERT-adapter en <code>router.py</code> kan dat met dit Python-fragment.</p>
+  <p>Je kunt de adapter apart aanbieden. De gebruiker moet dan ook de juiste revisie van RobBERT laden en de zes uitgangen in dezelfde volgorde aanmaken. Voor een eerste proef met een collega kun je een complete versie exporteren. In de map met de getrainde RobBERT-adapter en <code>router.py</code> kan dat met dit Python-fragment.</p>
   <pre><code>from router import laad_router
 
 model, tokenizer = laad_router()
 compleet = model.merge_and_unload()
 compleet.save_pretrained("export", safe_serialization=True)
 tokenizer.save_pretrained("export")</code></pre>
-  <p>Dit voorbeeld hoort bij de PEFT-versie van de RobBERT-router. De <a href="https://robbertvdzon.github.io/reparatiedienst-ai/zelf-aan-de-slag.html">Qwen-proef</a> gebruikt MLX LM. Daar kan ik de MLX-adapter delen met de bijbehorende basisversie, laadcode, instructie en eventuele drempel. Bij die proef genereert het model een afdelingswoord. De bijpassende taak is Text Generation. <a href="https://huggingface.co/docs/peft/developer_guides/checkpoint">Hoe PEFT een adapter opslaat</a>.</p>
+  <p>Dit voorbeeld hoort bij de PEFT-versie van de RobBERT-router. De <a href="https://robbertvdzon.github.io/reparatiedienst-ai/zelf-aan-de-slag.html">Qwen-proef</a> gebruikt MLX LM. Daar kun je de MLX-adapter delen met de bijbehorende basisversie, laadcode, instructie en eventuele drempel. Bij die proef genereert het model een afdelingswoord. De bijpassende taak is Text Generation. <a href="https://huggingface.co/docs/peft/developer_guides/checkpoint">Hoe PEFT een adapter opslaat</a>.</p>
   <h3>Eerst testen vanaf schijf</h3>
-  <p>In een tweede Python-proces laad ik alleen de export. Ik houd dezelfde opmaak en maximale lengte aan als bij de training.</p>
+  <p>In een tweede Python-proces laad je alleen de export. Houd dezelfde opmaak en maximale lengte aan als bij de training.</p>
   <pre><code>from transformers import pipeline
 
 routeer = pipeline("text-classification", model="./export")
 mail = "Onderwerp: Afspraak\n\nKan de monteur vrijdag komen?"
 print(routeer(mail, truncation=True, max_length=256, top_k=None))</code></pre>
-  <p>Ik vergelijk op de testmails de labels en scores met de oorspronkelijke router. Controleer vooral de volgorde van de afdelingen. Als de eerste score voor Klantenservice staat en de gebruiker denkt dat dit Planning is, gaat het ook met perfecte gewichten mis.</p>
+  <p>Vergelijk op de testmails de labels en scores met de oorspronkelijke router. Controleer vooral de volgorde van de afdelingen. Als de eerste score voor Klantenservice staat en de gebruiker denkt dat dit Planning is, gaat het ook met perfecte gewichten mis.</p>
   <h3>Een eigen modelkaart maken</h3>
   <p>Maak in de exportmap een <code>README.md</code>. Dit is een begin voor de RobBERT-variant. De regels tussen de streepjes gebruikt de Hub voor de filters en de koppeling met het basismodel.</p>
   <pre><code>---
@@ -75,36 +74,36 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
   </ol>
   <p>Wie liever vanuit een build werkt, kan de bestanden ook met <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">hf upload</a> publiceren. Zie ook de <a href="https://huggingface.co/docs/hub/models-uploading">uploadhandleiding</a> en <a href="https://huggingface.co/docs/hub/model-cards">documentatie over modelkaarten</a>.</p>
   <h2 id="hosting">Modellen hosten in de VS en Europa</h2>
-  <p>Voor een model dat al bij een aanbieder draait heb ik genoeg aan een API-sleutel, een modelnaam en een URL. Voor mijn eigen RobBERT-router moet ik ook bepalen wie de gewichten laadt en welke code de zes scores teruggeeft.</p>
+  <p>Voor een model dat al bij een aanbieder draait heb je genoeg aan een API-sleutel, een modelnaam en een URL. Voor je eigen RobBERT-router moet je ook bepalen wie de gewichten laadt en welke code de zes scores teruggeeft.</p>
   <h3>Een Amerikaanse API of een Europese aanbieder?</h3>
-  <p>Bij <a href="https://openrouter.ai/docs/faq">OpenRouter</a> kies ik uit een catalogus van modellen. De Amerikaanse dienst verdeelt aanvragen over providers. Voor de locatie van de verwerking moet ik dus nagaan welke provider mijn gekozen model uitvoert. Bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud</a> kan ik voor een model uit hun Europese aanbod rechtstreeks een verzoek indienen.</p>
-  <p>Voor een eigen export kan ik bij <a href="https://huggingface.co/docs/inference-endpoints/support/faq">Hugging Face Inference Endpoints</a> een regio in Noord-Amerika of Europa kiezen. Voor mijn mailrouter wil ik die keuze expliciet maken. Een andere mogelijkheid is een container bij Scaleway in Amsterdam. <a href="./#onafhankelijk">Bekijk de Europese alternatieven per dienst</a>.</p>
+  <p>Bij <a href="https://openrouter.ai/docs/faq">OpenRouter</a> kies je uit een catalogus van modellen. De Amerikaanse dienst verdeelt aanvragen over providers. Voor de locatie van de verwerking moet je dus nagaan welke provider het gekozen model uitvoert. Bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud</a> kun je voor een model uit hun Europese aanbod rechtstreeks een verzoek indienen.</p>
+  <p>Voor een eigen export kun je bij <a href="https://huggingface.co/docs/inference-endpoints/support/faq">Hugging Face Inference Endpoints</a> een regio in Noord-Amerika of Europa kiezen. Een andere mogelijkheid is een container bij Scaleway in Amsterdam. <a href="./#onafhankelijk">Bekijk de Europese alternatieven per dienst</a>.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Wat wil ik doen?</th><th>Waar kijk ik?</th><th>Wat betaal ik?</th></tr></thead>
+    <thead><tr><th>Wat wil je doen?</th><th>Waar kijk je?</th><th>Wat betaal je?</th></tr></thead>
     <tbody>
       <tr><td>Een conceptantwoord laten schrijven met een bestaand chatmodel</td><td><a href="https://openrouter.ai/models">OpenRouter</a></td><td>Bij veel modellen per invoer- en uitvoertoken</td></tr>
       <tr><td>Een beschikbaar model direct via een API gebruiken</td><td><a href="https://huggingface.co/docs/inference-providers">Inference Providers</a></td><td>Per gebruik, afhankelijk van model en aanbieder</td></tr>
-      <tr><td>Mijn eigen mailrouter vanuit Kotlin aanroepen</td><td><a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a></td><td>Per minuut voor de gekozen rekenkracht</td></tr>
+      <tr><td>Je eigen mailrouter vanuit Kotlin aanroepen</td><td><a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a></td><td>Per minuut voor de gekozen rekenkracht</td></tr>
       <tr><td>Een collega een testmail laten plakken en de zes scores tonen</td><td><a href="https://huggingface.co/docs/hub/spaces-overview">Spaces</a></td><td>Gratis CPU mogelijk. De demo kan na inactiviteit in slaap vallen.</td></tr>
       <tr><td>Duizenden archiefstukken in één keer verwerken</td><td><a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a></td><td>Per minuut tijdens <a href="https://huggingface.co/docs/hub/en/jobs-pricing">opstarten en uitvoeren</a></td></tr>
     </tbody>
   </table></div>
-  <h3>Hoe zie ik of iemand mijn model al draait?</h3>
-  <p>Op de kaart van <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> zag ik rechts onder <strong>Inference Providers</strong> de melding ‘This model isn’t deployed’. Ik kon het dus wel downloaden. Voor een directe API-aanroep ontbrak op dat moment een aanbieder.</p>
+  <h3>Hoe zie je of iemand je model al draait?</h3>
+  <p>Op de kaart van <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> stond bij de controle rechts onder <strong>Inference Providers</strong> de melding ‘This model isn’t deployed’. Het model was wel te downloaden. Voor een directe API-aanroep ontbrak op dat moment een aanbieder.</p>
   <figure class="scherm">
     <a href="modelkaart.png"><img src="modelkaart.png" alt="Bij vak 4 rechtsonder staat dat er geen actieve provider is voor nl-lokaal-middel." loading="lazy"></a>
     <figcaption>In vak 4 zie je de beschikbaarheid. Bovenaan, naast Use this model, staat de knop Deploy.</figcaption>
   </figure>
-  <p>Bij een ondersteund model kan ik via <strong>Use this model</strong> de aanroep voor de aanbieder bekijken. Bij OpenRouter kies ik een model uit hun eigen catalogus. Je kunt in het <a href="zelf.html#openrouter">voorbeeld met een conceptantwoord</a> zien hoe de modelnaam in de aanvraag terechtkomt.</p>
-  <h2 id="api">Mijn eigen mailrouter via een API</h2>
-  <p>Voor mijn zes afdelingen wil ik precies de RobBERT-versie gebruiken die ik zelf heb getraind. Zo zou ik de complete export van hierboven als API beschikbaar maken.</p>
+  <p>Bij een ondersteund model kun je via <strong>Use this model</strong> de aanroep voor de aanbieder bekijken. Bij OpenRouter kies je een model uit hun eigen catalogus. Je kunt in het <a href="zelf.html#openrouter">voorbeeld met een conceptantwoord</a> zien hoe de modelnaam in de aanvraag terechtkomt.</p>
+  <h2 id="api">Je eigen mailrouter via een API</h2>
+  <p>Maak de volledige export van de getrainde RobBERT-versie beschikbaar via een API. Zo blijven de zes afdelingen en hun volgorde behouden.</p>
   <ol>
     <li>Open de modelpagina van de export en kies <strong>Deploy → Inference Endpoints</strong>. Selecteer <strong>Text Classification</strong> voor deze router.</li>
     <li>Kies een regio en begin met een CPU waarop het model en de bijbehorende software in het geheugen passen. Test de responstijd met een paar representatieve mails.</li>
     <li>Kies toegang met een token en stel in of het model bij inactiviteit mag stoppen. Controleer het tarief voordat je de betaalde server start.</li>
     <li>Kopieer de URL zodra het endpoint klaar is. Zet die in <code>HF_ENDPOINT</code> en een token met toegangsrechten in <code>HF_TOKEN</code> in je terminal.</li>
   </ol>
-  <p>Dezelfde invoer als bij de lokale test kan ik nu als HTTP-verzoek versturen. Met <code>top_k</code> vraag ik alle zes scores op.</p>
+  <p>Dezelfde invoer als bij de lokale test kun je nu als HTTP-verzoek versturen. Met <code>top_k</code> vraag je alle zes scores op.</p>
   <pre><code>curl --fail-with-body "$HF_ENDPOINT" \
   -H "Authorization: Bearer $HF_TOKEN" \
   -H "Content-Type: application/json" \
@@ -112,12 +111,12 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
     "inputs": "Onderwerp: Afspraak\n\nKan de monteur vrijdag komen?",
     "parameters": {"top_k": 6}
   }'</code></pre>
-  <p>Ik verwacht per afdeling een label en een score. Ik zou eerst controleren of dezelfde mail lokaal en via de API dezelfde rangorde oplevert. Daarna kan mijn Kotlin-code beslissen of de mail automatisch door mag. Voor eigen voorbewerking op de server ondersteunt Hugging Face ook een <a href="https://huggingface.co/docs/inference-endpoints/guides/custom_handler">custom handler</a>.</p>
+  <p>Verwacht per afdeling een label en een score. Controleer eerst of dezelfde mail lokaal en via de API dezelfde rangorde oplevert. Daarna kan jeKotlin-code beslissen of de mail automatisch door mag. Voor eigen voorbewerking op de server ondersteunt Hugging Face ook een <a href="https://huggingface.co/docs/inference-endpoints/guides/custom_handler">custom handler</a>.</p>
   <h2 id="kosten">Wat kost een maand draaien?</h2>
-  <p>Ik heb vier AWS CPU-opties uit de <a href="https://huggingface.co/docs/inference-endpoints/pricing">prijslijst van Hugging Face</a> genomen. Dit rekenvoorbeeld geldt voor één instantie. De tarieven zijn in Amerikaanse dollars en kunnen veranderen.</p>
+  <p>Hieronder staan vier AWS CPU-opties uit de <a href="https://huggingface.co/docs/inference-endpoints/pricing">prijslijst van Hugging Face</a>. Dit rekenvoorbeeld geldt voor één instantie. De tarieven zijn in Amerikaanse dollars en kunnen veranderen.</p>
   <label for="uren">Aantal betaalde uren per maand</label>
   <input id="uren" type="number" min="0" max="744" step="any" value="730" aria-describedby="uren-hulp">
-  <p id="uren-hulp">Probeer bijvoorbeeld 44 uur voor twee uur per werkdag op 22 werkdagen. Met 730 uur reken ik een gemiddelde volle maand.</p>
+  <p id="uren-hulp">Probeer bijvoorbeeld 44 uur voor twee uur per werkdag op 22 werkdagen. Met 730 uur reken je een gemiddelde volle maand.</p>
   <table>
     <thead><tr><th>CPU en geheugen</th><th>Per uur</th><th id="periode">Bij 730 uur</th></tr></thead>
     <tbody>
@@ -141,48 +140,48 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
     });
   </script>
   <p>Ook opstarttijd en de tijd dat de server klaarstaat tussen twee mails tellen mee. Met <a href="https://huggingface.co/docs/inference-endpoints/guides/autoscaling">Scale to Zero</a> kan de laatste instantie na een ingestelde periode zonder aanvragen stoppen. De eerste mail daarna kan enkele minuten moeten wachten. Tijdens het opstarten kan de API tijdelijk HTTP 503 teruggeven.</p>
-  <p>Voor de mailrouter zou ik de mail dan in de wachtrij laten staan en het later opnieuw proberen. Een gebruiker die in zijn editor op het volgende woord wacht, merkt zelfs een korte vertraging. Voor die toepassing zou ik eerst <a href="taken.html#code">lokale code completion</a> proberen.</p>
-  <h2 id="europa">Kan ik in Europa per seconde betalen?</h2>
-  <p>Stel dat mijn mailrouter in één seconde een afdeling kiest. Betaal ik dan ook voor één seconde? Dat hangt ervan af hoelang de aanbieder de rekenkracht in rekening brengt. Het model moet eerst in het geheugen staan. Daarna kan de server nog een tijdje op de volgende mail wachten.</p>
-  <p>Ik heb twee opties met een Europese uitvoerregio opgezocht. Bij beide verpak ik mijn Python-code en model in een Docker-image. De aanbieder beheert de machines. Bij het kiezen van een regio kijk ik ook waar mijn bestanden, logs en back-ups terechtkomen.</p>
+  <p>Laat de mail dan in de wachtrij staan en probeer het later opnieuw. Een gebruiker die in zijn editor op het volgende woord wacht, merkt zelfs een korte vertraging. Voor die toepassing kun je eerst <a href="taken.html#code">lokale code completion</a> proberen.</p>
+  <h2 id="europa">Kun je in Europa per seconde betalen?</h2>
+  <p>Stel dat je mailrouter in één seconde een afdeling kiest. Betaal je dan ook voor één seconde? Dat hangt ervan af hoelang de aanbieder de rekenkracht in rekening brengt. Het model moet eerst in het geheugen staan. Daarna kan de server nog een tijdje op de volgende mail wachten.</p>
+  <p>Hieronder staan twee Europese opties. Bij beide verpak je de Python-code en model in een Docker-image. De aanbieder beheert de machines. Bij het kiezen van een regio kijk je ook waar je bestanden, logs en back-ups terechtkomen.</p>
   <h3>Scaleway in Amsterdam</h3>
-  <p>Voor de mailrouter zou ik <a href="https://www.scaleway.com/en/developers/api/serverless-containers">Serverless Containers</a> proberen. Ik kies Amsterdam (<code>nl-ams</code>), zet het minimum op nul en laat mijn Python-app bij het opstarten één keer de tokenizer en de gewichten laden. Daarna kan mijn Kotlin-applicatie mails naar de HTTP-route van de container sturen. Voor een build op mijn Mac kies ik <code>linux/amd64</code>. <a href="https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/">Bekijk de containervereisten</a>.</p>
-  <p>Voor de kennisgraaf zou ik in dezelfde regio <a href="https://www.scaleway.com/en/developers/api/serverless-jobs">Serverless Jobs</a> kiezen. Het script leest de nieuwe passages, schrijft de resultaten weg en stopt. Met een tijdschema kan ik dat elke nacht herhalen. Ik hoef daarvoor geen webserver in de container te starten.</p>
-  <p>In de <a href="https://www.scaleway.com/en/pricing/serverless/">Scaleway-prijslijst</a> staat voor beide diensten €0,000010 per vCPU-seconde en €0,000002 per GB-seconde. Als rekenvoorbeeld neem ik 2 vCPU’s en 4 GB geheugen. Controleer bij het aanmaken het tarief voor je regio.</p>
+  <p>Voor de mailrouter kun je <a href="https://www.scaleway.com/en/developers/api/serverless-containers">Serverless Containers</a> proberen. Kies Amsterdam (<code>nl-ams</code>), zet het minimum op nul en laat je Python-app bij het opstarten één keer de tokenizer en de gewichten laden. Daarna kan jeKotlin-applicatie mails naar de HTTP-route van de container sturen. Voor een build op een Mac kies je <code>linux/amd64</code>. <a href="https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/">Bekijk de containervereisten</a>.</p>
+  <p>Voor de kennisgraaf kun je in dezelfde regio <a href="https://www.scaleway.com/en/developers/api/serverless-jobs">Serverless Jobs</a> kiezen. Het script leest de nieuwe passages, schrijft de resultaten weg en stopt. Met een tijdschema kun je dat elke nacht herhalen. Je hoeft daarvoor geen webserver in de container te starten.</p>
+  <p>In de <a href="https://www.scaleway.com/en/pricing/serverless/">Scaleway-prijslijst</a> staat voor beide diensten €0,000010 per vCPU-seconde en €0,000002 per GB-seconde. Als rekenvoorbeeld neem je 2 vCPU’s en 4 GB geheugen. Controleer bij het aanmaken het tarief voor je regio.</p>
   <pre><code>2 × €0,000010 + 4 × €0,000002 = €0,000028 per seconde
 3.600 seconden × €0,000028 = €0,1008 per uur</code></pre>
   <p>Een nachttaak van tien minuten per dag komt in dertig dagen op 18.000 seconden. Dat is ongeveer <strong>€0,50 per maand</strong> aan rekenkracht vóór de gratis bundel. De prijslijst vermeldt maandelijks 200.000 vCPU-seconden en 400.000 GB-seconden gratis. Als die bundel nog helemaal beschikbaar is, past dit voorbeeld erin. Opslag en dataverkeer vallen buiten deze berekening.</p>
   <h3>Koyeb in Frankfurt</h3>
-  <p>Bij Koyeb kan ik de mailrouter als webservice in <a href="https://www.koyeb.com/docs/reference/regions">Frankfurt</a> draaien. Voor een Standard <code>large</code> met 4 vCPU’s en 4 GB staat in de <a href="https://www.koyeb.com/docs/reference/instances">prijslijst</a> $0,000016 per seconde, oftewel $0,0576 per draaiuur. Het gaat hier om de prijs van de instantie. Eventuele abonnementskosten en dataverkeer komen daar nog bij.</p>
-  <p>Als ik <a href="https://www.koyeb.com/docs/run-and-scale/scale-to-zero">Scale-to-Zero</a> aanzet, is de standaardwachttijd voor deze instantie vijf minuten. Stel dat er om de vier minuten één mail binnenkomt. Dan blijft de instantie tussendoor draaien, ook als het indelen van elke mail één seconde kost. Daarom zou ik bij een proef zowel de responstijd als het aantal gefactureerde seconden bijhouden.</p>
-  <p>Het verschil met de calculator hierboven zit ook in de rekeneenheid. Hugging Face rekent bij Inference Endpoints en Jobs per minuut. Voor een vergelijking zou ik dezelfde reeks mails bij alle aanbieders afspelen. De uurprijzen hierboven horen bij verschillende machines. Het zijn rekenvoorbeelden, geen snelheidsmetingen.</p>
+  <p>Bij Koyeb kun je de mailrouter als webservice in <a href="https://www.koyeb.com/docs/reference/regions">Frankfurt</a> draaien. Voor een Standard <code>large</code> met 4 vCPU’s en 4 GB staat in de <a href="https://www.koyeb.com/docs/reference/instances">prijslijst</a> $0,000016 per seconde, oftewel $0,0576 per draaiuur. Het gaat hier om de prijs van de instantie. Eventuele abonnementskosten en dataverkeer komen daar nog bij.</p>
+  <p>Als je <a href="https://www.koyeb.com/docs/run-and-scale/scale-to-zero">Scale-to-Zero</a> aanzet, is de standaardwachttijd voor deze instantie vijf minuten. Stel dat er om de vier minuten één mail binnenkomt. Dan blijft de instantie tussendoor draaien, ook als het indelen van elke mail één seconde kost. Houd bij een proef daarom zowel de responstijd als het aantal gefactureerde seconden bij.</p>
+  <p>Het verschil met de calculator hierboven zit ook in de rekeneenheid. Hugging Face rekent bij Inference Endpoints en Jobs per minuut. Voor een vergelijking kun je dezelfde reeks mails bij alle aanbieders afspelen. De uurprijzen hierboven horen bij verschillende machines. Het zijn rekenvoorbeelden, geen snelheidsmetingen.</p>
   <h2 id="onafhankelijk">Zijn er Europese alternatieven?</h2>
-  <p>Een server in Amsterdam vertelt me waar de berekening draait. Voor een uitwijkplan wil ik ook weten of ik morgen nog kan inloggen, een nieuwe versie kan uitrollen en mijn model kan laden als een Amerikaanse dienst wegvalt.</p>
-  <h3>Voor een chatmodel zou ik de aanbieder rechtstreeks aanroepen</h3>
-  <p>Voor het HKH-archief wil ik bijvoorbeeld uit een passage halen wie een winkel heeft geopend. Daarvoor kan ik een instructiemodel rechtstreeks aanroepen via <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. OVHcloud vermeldt uitvoering in de EU. Scaleway vermeldt voor zijn <a href="https://www.scaleway.com/en/generative-apis-signup/">generatieve API’s</a> Parijs. Deze route is geschikt voor modellen die de aanbieder al heeft draaien.</p>
-  <p>Ik zou de basis-URL, sleutel en modelnaam per aanbieder instelbaar maken. Een OpenAI-compatibele API beschrijft de vorm van het verzoek. De URL bepaalt naar welke dienst mijn code het stuurt. Ik zou de <a href="taken.html#archief">twee zinnen over de bakkerij</a> opnieuw testen, ook de zin met ‘geen’. Kan mijn code de JSON nog lezen? Blijft de ontkende opening uit de kennisgraaf?</p>
-  <h3>Voor mijn eigen mailfilter zou ik de bestanden zelf bewaren</h3>
-  <p>Mijn getrainde RobBERT-router heeft eigen gewichten en zes specifieke uitgangen. Ik zou de complete export met tokenizer en configuratie in een container zetten en die vooraf opslaan in het <a href="https://www.scaleway.com/en/container-registry/">Scaleway Container Registry in Amsterdam</a>. Scaleway is onderdeel van de <a href="https://www.scaleway.com/en/about-us/">iliad-groep</a>. Bij het starten leest mijn applicatie de bestanden uit de container.</p>
+  <p>Een server in Amsterdam vertelt je waar de berekening draait. Kun je ook nog inloggen, een nieuwe versie uitrollen en het model laden als een Amerikaanse dienst wegvalt?</p>
+  <h3>Een chatmodel rechtstreeks aanroepen</h3>
+  <p>Voor het HKH-archief kun je bijvoorbeeld uit een passage halen wie een winkel heeft geopend. Daarvoor kun je een instructiemodel rechtstreeks aanroepen via <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. OVHcloud vermeldt uitvoering in de EU. Scaleway vermeldt voor zijn <a href="https://www.scaleway.com/en/generative-apis-signup/">generatieve API’s</a> Parijs. Deze route is geschikt voor modellen die de aanbieder al heeft draaien.</p>
+  <p>Maak de basis-URL, sleutel en modelnaam per aanbieder instelbaar. Een OpenAI-compatibele API beschrijft de vorm van het verzoek. De URL bepaalt naar welke dienst jecode het stuurt. Test de <a href="taken.html#archief">twee zinnen over de bakkerij</a> opnieuw, ook de zin met ‘geen’. Kan jecode de JSON nog lezen? Blijft de ontkende opening uit de kennisgraaf?</p>
+  <h3>De bestanden van je mailfilter zelf bewaren</h3>
+  <p>De getrainde RobBERT-router heeft eigen gewichten en zes specifieke uitgangen. Zet de complete export met tokenizer en configuratie in een container en sla die vooraf op in het <a href="https://www.scaleway.com/en/container-registry/">Scaleway Container Registry in Amsterdam</a>. Scaleway is onderdeel van de <a href="https://www.scaleway.com/en/about-us/">iliad-groep</a>. Bij het starten leest jeapplicatie de bestanden uit de container.</p>
   <pre><code>from transformers import pipeline
 
 routeer = pipeline("text-classification", model="/app/export")</code></pre>
-  <p>Hier is <code>/app/export</code> de map uit het exportvoorbeeld. Voor een nieuwe build heb ik ook een onafhankelijke kopie nodig van de broncode, het basisimage en de Python-pakketten. Anders kan een storing bij GitHub, Docker Hub of een pakketregister alsnog een reparatie blokkeren.</p>
-  <h3>De proef die ik zou doen</h3>
+  <p>Hier is <code>/app/export</code> de map uit het exportvoorbeeld. Voor een nieuwe build heb je ook een onafhankelijke kopie nodig van de broncode, het basisimage en de Python-pakketten. Anders kan een storing bij GitHub, Docker Hub of een pakketregister alsnog een reparatie blokkeren.</p>
+  <h3>Een uitvaltest</h3>
   <ol>
     <li>Start in een lege testomgeving met alleen toegang tot de gekozen Europese diensten. Controleer of inloggen, bouwen en uitrollen lukt zonder een bestaande sessie of downloadcache.</li>
     <li>Laat de container naar nul terugschalen en stuur een fictieve mail. Controleer of de router opnieuw start, dezelfde afdeling kiest en geen externe modelbestanden ophaalt.</li>
     <li>Schakel voor HKH de generatieve API uit. Kunnen bezoekers nog steeds via trefwoorden zoeken en de oorspronkelijke bronnen openen?</li>
   </ol>
-  <p>Bij een formele eis om Amerikaanse diensten uit te sluiten zou ik bovendien per product de contractpartij, onderaannemers, beheer op afstand, logging, back-ups en authenticatie controleren. Een geslaagde uitvaltest laat zien wat technisch blijft werken. De afspraken over gegevensverwerking vragen een aparte beoordeling.</p>
+  <p>Bij een formele eis om Amerikaanse diensten uit te sluiten moet je bovendien per product de contractpartij, onderaannemers, beheer op afstand, logging, back-ups en authenticatie controleren. Een geslaagde uitvaltest laat zien wat technisch blijft werken. De afspraken over gegevensverwerking vragen een aparte beoordeling.</p>
   <h2 id="batch">Een nacht door het HKH-archief</h2>
-  <p>Voor de <a href="taken.html#archief">knowledge graph van de Historische Kring Heemskerk</a> wil ik dat een bezoeker direct naar een bron kan doorklikken. De namen en verbanden kan ik al verzamelen voordat iemand de site opent.</p>
+  <p>Voor de <a href="taken.html#archief">knowledge graph van de Historische Kring Heemskerk</a> is het belangrijk dat bezoekers direct naar een bron kunnen doorklikken. De namen en verbanden kun je al verzamelen voordat iemand de site opent.</p>
   <ol>
-    <li>Ik maak een selectie van de artikelen die ik extern mag verwerken. Elke passage krijgt een bronnummer, versie en vindplaats.</li>
+    <li>Selecteer de artikelen die je extern mag verwerken. Elke passage krijgt een bronnummer, versie en vindplaats.</li>
     <li>Een Hugging Face Job laadt het model één keer, verwerkt de passages en schrijft de gevonden vermeldingen met de bewijszinnen naar een bestand dat na afloop bewaard blijft.</li>
-    <li>Mijn applicatie importeert de uitkomst in PostgreSQL. Na controle van de relaties kan de site de kennisgraaf raadplegen. De job is dan al afgelopen.</li>
+    <li>Je applicatie importeert de uitkomst in PostgreSQL. Na controle van de relaties kan de site de kennisgraaf raadplegen. De job is dan al afgelopen.</li>
   </ol>
-  <p>Een geplande vervolgtaak kan alleen nieuwe en gewijzigde artikelen ophalen. Bij een correctie vervang ik de oude beweringen voor die bron. Bij een verwijdering moeten ook de bijbehorende verwijzingen uit de graaf verdwijnen.</p>
-  <p>Dit zijn ontwerpvoorbeelden. Voor deze blog heb ik de modellen lokaal getest. De maandbedragen zijn berekend met de gepubliceerde tarieven.</p>
+  <p>Een geplande vervolgtaak kan alleen nieuwe en gewijzigde artikelen ophalen. Bij een correctie vervang je de oude beweringen voor die bron. Bij een verwijdering moeten ook de bijbehorende verwijzingen uit de graaf verdwijnen.</p>
+  <p>Dit zijn ontwerpvoorbeelden. De modellen zijn voor deze blog lokaal getest. De maandbedragen zijn berekend met de gepubliceerde tarieven.</p>
   <a class="cta" href="taken.html">Bekijk de andere taken →</a>
 </article>
 </main>

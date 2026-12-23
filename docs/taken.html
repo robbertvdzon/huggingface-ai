@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welke taak kies ik op Hugging Face? · Robbert van der Zon</title>
+  <title>AI-modellen in de praktijk · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css">
 </head>
@@ -20,31 +20,84 @@
 </header>
 <main>
 <article>
-  <h1>Vijf taken <em>in de praktijk</em></h1>
-  <p>Hoe geef ik een model een foto, een regel code of een archieftekst? Hieronder kun je vijf voorbeelden op je eigen laptop uitvoeren. Voor de andere toepassingen vind je op de startpagina het <a href="./#taken">overzicht van alle 52 taken</a>.</p>
-  <nav class="route" aria-label="Proeven"><a href="#archief">Archief</a><a href="#code">Code</a><a href="#samenvatten">Samenvatten</a><a href="#beeld">Beeld</a><a href="#verkeer">Verkeer</a></nav>
+  <h1>AI-modellen <em>in de praktijk</em></h1>
+  <p>Wat geef je een model mee als het geen chatvenster heeft? Begin met een zin waarin één woord ontbreekt. Daarna kun je onder meer een foto doorzoeken, code aanvullen en verbanden uit een archieftekst halen.</p>
+  <section id="fill-mask">
+    <h2>Fill-Mask op je Mac</h2>
+    <p>Zoek op <a href="https://huggingface.co/models?pipeline_tag=fill-mask&amp;language=nl">Fill-Mask en Dutch</a>. Daar staat <a href="https://huggingface.co/DTAI-KULeuven/robbert-2023-dutch-base">RobBERT-2023</a>. Als Robbert vind ik het natuurlijk leuk dat een van de sterke Nederlandstalige BERT-modellen mijn voornaam draagt.</p>
+    <p>Dit model krijgt een zin met één ontbrekend token. Een token kan een woord of een stukje van een woord zijn. RobBERT gebruikt de tekst aan beide kanten van <code>&lt;mask&gt;</code> om het gat op te vullen.</p>
+    <h3>Open Terminal</h3>
+    <p>De proef gebruikt <a href="fill_mask.py">fill_mask.py</a> en Hugging Face Transformers. De berekening draait op de CPU van je Mac. Je hebt geen API-sleutel, OpenRouter-tegoed of Ollama nodig. De commando’s zijn getest op een Mac met Apple Silicon.</p>
+    <p>Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Met Homebrew installeer je het eenmalig.</p>
+    <pre><code>brew install uv</code></pre>
+    <p>Download het script in een tijdelijke map en voer het uit. De eerste keer haalt uv Python en de benodigde bibliotheken op als die ontbreken. Transformers downloadt de modelbestanden van Hugging Face en bewaart ze voor volgende aanroepen.</p>
+    <pre><code>cd "$(mktemp -d)"
+curl -fLO https://robbertvdzon.github.io/huggingface-ai/fill_mask.py
+uv run fill_mask.py 'De hoofdstad van Nederland is &lt;mask&gt;.'</code></pre>
+    <p>Dit waren de vijf hoogst scorende aanvullingen op de testmachine.</p>
+    <pre><code> 32.98%   De hoofdstad van Nederland is Amsterdam.
+ 16.43%   De hoofdstad van Nederland is Rotterdam.
+  5.32%   De hoofdstad van Nederland is Utrecht.
+  4.04%   De hoofdstad van Nederland is Leeuwarden.
+  3.75%   De hoofdstad van Nederland is Groningen.</code></pre>
+    <p>Rotterdam staat op de tweede plaats. De score geeft aan hoe waarschijnlijk het model dat token op die plek vindt. Voor een feitencontrole heb je een andere bron nodig. De vijf scores tellen samen op tot minder dan 100% omdat het script alleen de beste vijf opties toont.</p>
+    <p>Probeer nu in hetzelfde Terminal-venster een zin met tekst ná het gat. Laat de aanhalingstekens staan zodat de shell de tekens &lt; en &gt; letterlijk doorgeeft.</p>
+    <pre><code>uv run fill_mask.py 'De monteur komt &lt;mask&gt; langs.'</code></pre>
+    <p>De eerste drie suggesties waren ‘graag’, ‘dan’ en ‘ook’. Verander ‘langs’ eens in ‘te laat’. Wat verandert er aan de voorspellingen?</p>
+    <h3>Van ontbrekend woord naar persoonsgegevens</h3>
+    <p>RobBERT leest een zin en berekent voor ieder token een reeks getallen. De woorden eromheen tellen mee. Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. In de eerste zin gaat het waarschijnlijk om een persoon. Welke vraag je aan die getallen stelt, hangt af van de laatste laag van het netwerk.</p>
+    <p>In het <a href="https://robbertvdzon.github.io/fizzbuzz-ai/berekening.html">FizzBuzz-model</a> had die laag vier uitgangen. Bij de reparatiedienst waren dat zes scores voor de hele mail, één per afdeling. LokaalHub heeft RobBERT verder getraind met een laag die <strong>voor elk token opnieuw</strong> scores berekent. Zo kun je de naam in de mail aanwijzen.</p>
+    <p>Kijk eens in <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel/blob/main/config.json">Files → config.json</a> bij <code>id2label</code>. Daar staat welke betekenis de programmeur aan ieder uitgangsnummer moet geven.</p>
+    <figure class="scherm">
+      <a href="labels.png"><img src="labels.png" alt="RobertaForTokenClassification en id2label in de configuratie van nl-lokaal-middel." loading="lazy"></a>
+      <figcaption>In config.json staan de herkomst en modelklasse (1) en de betekenis van de uitgangen (2). Klik voor de volledige grootte.</figcaption>
+    </figure>
+
+    <p><code>B</code> staat voor het begin van een naam, <code>I</code> voor het vervolg en <code>O</code> voor tekst buiten de herkende groepen. Met 23 soorten gegevens kom je zo op 2 × 23 + 1 = 47 uitgangen. De voorbeeldcode voegt de stukjes weer samen tot bijvoorbeeld ‘Sam Jansen’.</p>
+
+  </section>
+  <h2>De overige voorbeelden uitvoeren</h2>
   <p><a href="zelf.html">Installeer uv en haal de voorbeelden op</a>. De commando’s hieronder voer je uit vanuit de map <code>docs</code>. Een model kan bij de eerste start enkele GB downloaden. De voorbeelden draaien lokaal op de CPU.</p>
 
 
+  <section id="proef">
+    <h2>Token Classification · Contactgegevens uit een mail</h2>
+    <p>Welke prompt geef je mee? Bij dit model laat je de opdracht weg. Geef de tekst rechtstreeks aan de functie die <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> aanroept.</p>
+    <blockquote>Mail naar <mark>sam@example.org</mark> of bel <mark>06-12345678</mark> voor een afspraak op <mark>Kerkstraat 12</mark> in <mark>Haarlem</mark></blockquote>
+    <p>Het model wijst de stukjes aan. De bibliotheek voegt de tokens samen en geeft per groep het label en de posities terug. Met die posities haal je de originele tekst op.</p>
+    <pre><code>for groep in herken(tekst):
+    waarde = tekst[groep["start"]:groep["end"]]
+    print(groep["entity_group"], waarde)</code></pre>
+    <pre><code>EMAIL sam@example.org
+PHONE 06-12345678
+ADDRESS Kerkstraat 12
+CITY Haarlem</code></pre>
+    <p>Voor alleen e-mailadressen selecteer je de groepen waarvoor <code>groep["entity_group"] == "EMAIL"</code>. <a href="zelf.html#email">Probeer dit met je eigen tekst</a>.</p>
+    <details>
+      <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
+      <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
+      <p>Je kunt Qwen ook vragen een afdeling te schrijven. Dan los je met tekstgeneratie een classificatieprobleem op. Dat verklaart waarom het taakfilter maar een deel van de mogelijke oplossingen laat zien. <a href="https://huggingface.co/learn/llm-course/chapter1/6">Meer over de drie bouwvormen</a>.</p>
+    </details>
+  </section>
   <section id="archief">
-    <h2>Hoe maak ik een knowledge graph van een archief?</h2>
-    <p>Bij de Historische Kring Heemskerk wil ik door archiefartikelen heen kunnen zoeken. Stel dat ik wil weten wie er in een bepaalde periode een winkel opende. Een lijst van alle mensen en alle winkels zou een begin zijn. Maar wie opende welke winkel?</p>
-    <p>Ik heb een zin verzonnen om dat onderscheid te testen.</p>
+    <h2>Hoe maak je een knowledge graph van een archief?</h2>
+    <p>Wie opende in de jaren twintig een winkel in Heemskerk? Om die vraag te beantwoorden kun je de artikelen van de Historische Kring Heemskerk doorzoeken. Een lijst van alle mensen en alle winkels zou een begin zijn. Maar wie opende welke winkel?</p>
+    <p>Neem deze fictieve archiefzin.</p>
     <blockquote>In 1924 opende Anna Visser een bakkerij in Heemskerk.</blockquote>
-    <p>Met <a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> kan ik bij de aanroep zelf zeggen welke soorten gegevens me interesseren. In <a href="archief.py">archief.py</a> geef ik de tekst en vier labels mee.</p>
+    <p>Met <a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> kies je zelf welke gegevens je zoekt. In <a href="archief.py">archief.py</a> geef je de tekst en vier labels mee.</p>
     <pre><code>model.predict_entities(tekst, ["person", "location", "year", "business"])</code></pre>
     <pre><code>uv run archief.py</code></pre>
-    <p>Dit kreeg ik terug, inclusief de begin- en eindposities.</p>
+    <p>Dit geeft het model terug, inclusief de begin- en eindposities.</p>
     <pre><code>year      1924         3   7
 person    Anna Visser 15  26
 business  bakkerij    31  39
 location  Heemskerk   43  52</code></pre>
-    <p>Het belangrijkste woord voor mijn vraag ontbreekt nog. Dat is ‘opende’. Nu weet ik welke dingen genoemd worden. In een knowledge graph wil ik ook de relaties vastleggen. Ik zou de opening zelf als gebeurtenis opslaan. Zo kan ik er later een tweede bron of een afwijkend jaartal aan koppelen.</p>
+    <p>Het woord ‘opende’ ontbreekt. Juist dat werkwoord vertelt welke relatie er tussen Anna en de bakkerij bestaat. Leg de opening als gebeurtenis vast in een kennisgraaf. Zo kun je later een tweede bron of een afwijkend jaartal toevoegen.</p>
     <pre><code>Anna Visser ── verrichtte ──► opening #1
 opening #1  ── van ─────────► bakkerij #1
 opening #1  ── plaats ──────► Heemskerk
 opening #1  ── jaar ────────► 1924</code></pre>
-    <p>Dit schema heb ik zelf uit de zin afgeleid. Voor de volgende stap zou ik de gevonden namen en de originele alinea aan een instructiemodel geven. Bijvoorbeeld via de <a href="zelf.html#openrouter">OpenRouter-aanroep</a> met deze opdracht en de passage als apart bericht.</p>
+    <p>Dit schema is met de hand uit de zin afgeleid. Voor de volgende stap kun je de gevonden namen en de originele alinea aan een instructiemodel geven. Bijvoorbeeld via de <a href="zelf.html#openrouter">OpenRouter-aanroep</a> met deze opdracht en de passage als apart bericht.</p>
     <pre><code>Zoek expliciet genoemde openingen van winkels.
 Geef een JSON-lijst met per opening de velden
 wie, zaak, plaats, jaar en letterlijk_bewijs.
@@ -52,41 +105,41 @@ Vul onbekende velden met null. Neem de bewijszin exact over.
 Sla ontkende of alleen geplande openingen over.
 Geef [] als de tekst geen opening bevestigt.</code></pre>
     <p>Probeer nu ‘Anna Visser opende in 1924 geen bakkerij in Heemskerk.’ Dezelfde namen zijn aanwezig. Het gewenste antwoord is nu <code>[]</code>. Dit ene woordje is een mooie test voor de stap die relaties uit tekst haalt.</p>
-    <h3>Hoe zou ik dat op het hele archief toepassen?</h3>
+    <h3>Hoe pas je dat toe op het hele archief?</h3>
     <ol>
       <li>Loop elk artikel langs en splits het op in passages met het artikelnummer, de versie, pagina en tekstpositie. Bewaar ook het originele fragment. Een zoekopdracht naar ‘bakkerij’ zou bijvoorbeeld een artikel met alleen het woord ‘broodwinkel’ kunnen missen.</li>
       <li>Leg per passage de gevonden namen en gebeurtenissen als voorlopige beweringen vast. Controleer in code of de bewijszin letterlijk voorkomt. Controleer ook of die zin de bewering ondersteunt. Een krant uit 1970 kan over een opening in 1924 schrijven.</li>
       <li>Vergelijk vermeldingen op naam, adres en periode. Laat twijfelgevallen door een archiefkenner beoordelen. Twee mensen met dezelfde naam kunnen verschillende personen zijn. Bewaar tegenstrijdige dateringen met hun eigen bronnen.</li>
       <li>Test op nagekeken artikelen, inclusief OCR-fouten en herdrukken. Tel hoeveel openingen ontbreken en hoeveel koppelingen fout zijn. Laat elke link terugwijzen naar een vindplaats die de lezer mag zien. Werk bij bronwijzigingen ook de afgeleide gegevens bij.</li>
     </ol>
-    <p>Ik zou beginnen met die ene relatie en een kleine selectie artikelen. Voor de eerste versie volstaan tabellen met gebeurtenissen, betrokkenen en vindplaatsen in PostgreSQL. Alleen het herkennen van de vier vermeldingen hierboven heb ik in deze proef uitgevoerd.</p>
+    <p>Begin met die ene relatie en een kleine selectie artikelen. Voor de eerste versie volstaan tabellen met gebeurtenissen, betrokkenen en vindplaatsen in PostgreSQL. Alleen de herkenning van de vier vermeldingen hierboven is in deze proef uitgevoerd.</p>
   </section>
 
   <section id="code">
-    <h2>Kan een lokaal model mijn code snel aanvullen?</h2>
-    <p>Stel dat ik in mijn editor <code>def add(a, b): return a +</code> heb getypt. Ik wil één suggestie op de cursorpositie. Hiervoor gebruik ik de basisversie van <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">Qwen2.5-Coder 0.5B</a>. Ik geef het model de code tot aan de cursor. Een chattemplate zou er extra tekst omheen zetten.</p>
+    <h2>Kan een lokaal model je code snel aanvullen?</h2>
+    <p>Stel dat je in je editor <code>def add(a, b): return a +</code> hebt getypt. Je wilt één suggestie op de cursorpositie. Gebruik daarvoor de basisversie van <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">Qwen2.5-Coder 0.5B</a>. Geef het model de code tot aan de cursor. Een chattemplate zou er extra tekst omheen zetten.</p>
     <pre><code>uv run aanvullen.py</code></pre>
     <p>Plak de volgende regel, druk op Enter en herhaal dat een keer. Met een lege regel stop je het programma.</p>
     <pre><code>def add(a, b): return a +</code></pre>
-    <p>Ik kreeg twee keer <code>' b'</code>, inclusief de spatie. Op de CPU duurde dat bij deze twee aanroepen 129 en 106 milliseconden, inclusief het omzetten van de invoer in tokens. Het laden van het model viel buiten de meting.</p>
+    <p>Beide keren was het resultaat <code>' b'</code>, inclusief de spatie. Op de CPU duurde dat bij deze twee aanroepen 129 en 106 milliseconden, inclusief het omzetten van de invoer in tokens. Het laden van het model viel buiten de meting.</p>
     <p>In <a href="aanvullen.py">aanvullen.py</a> kiest <code>argmax</code> het token met de hoogste score. Dat is hetzelfde principe als in <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a>, maar hier is er een uitgang per token in het vocabulaire. Een variabelenaam kan uit meerdere tokens bestaan. Voor een heel woord moet je dus soms doorvoorspellen.</p>
-    <p>Voor een editor zou ik het model geladen houden, eerder berekende context hergebruiken en langzame verzoeken afbreken zodra iemand verder typt. Meet ook bij een lang bestand. Als de tekst ná de cursor meetelt, zoek dan op <em>fill in the middle</em> of <em>FIM</em>.</p>
+    <p>Houd in een editor het model geladen, hergebruik eerder berekende context en breek langzame verzoeken af zodra iemand verder typt. Meet ook bij een lang bestand. Als de tekst ná de cursor meetelt, zoek dan op <em>fill in the middle</em> of <em>FIM</em>.</p>
   </section>
 
   <section id="samenvatten">
-    <h2>Kan ik een werkbon samenvatten?</h2>
-    <p>Je kunt zoeken op <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a> en bij elke kandidaat kijken in welke taal en op welk soort teksten hij is getraind. Je kunt ook een instructiemodel gebruiken. Ik probeerde <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5 1.5B Instruct</a>.</p>
+    <h2>Hoe kun je een werkbon samenvatten?</h2>
+    <p>Je kunt zoeken op <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a> en bij elke kandidaat kijken in welke taal en op welk soort teksten hij is getraind. Je kunt ook een instructiemodel gebruiken. Deze proef gebruikt <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5 1.5B Instruct</a>.</p>
     <pre><code>uv run samenvatten.py</code></pre>
     <p>In <a href="samenvatten.py">het script</a> staat de opdracht ‘Vat de tekst samen in één Nederlandse zin. Behoud de terugbelafspraak.’ Dit is de invoer.</p>
     <blockquote>De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. De klant wil donderdag teruggebeld worden. Een nieuwe afspraak is nog niet gemaakt.</blockquote>
-    <p>In mijn run maakte Qwen daar onder andere ‘dinsdag om 14:00 uur’ en ‘donderdag om 15:30 uur’ van. Die tijden had ik nergens opgegeven. Ook de instructie om één zin te schrijven ging mis. Voor ik zo’n model werkbonnen laat inkorten zou ik op een reeks voorbeelden controleren of de afspraak behouden blijft en of er data, tijden of toezeggingen bij komen.</p>
+    <p>Tijdens de test maakte Qwen daar onder andere ‘dinsdag om 14:00 uur’ en ‘donderdag om 15:30 uur’ van. Die tijden staan nergens in de invoer. Ook de instructie om één zin te schrijven ging mis. Controleer op een reeks werkbonnen of de afspraak behouden blijft en of er data, tijden of toezeggingen bij komen.</p>
   </section>
 
   <section id="beeld">
     <h2>Waar staan de katten op de foto?</h2>
-    <p>Als ik alleen wil weten wat voor dier op een foto staat, kan ik beginnen met Image Classification. Wil ik er een kader omheen tekenen, dan zoek ik op Object Detection. Ik heb <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> geprobeerd met <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">de voorbeeldfoto van Hugging Face</a>. Sla die op als <code>katten.png</code> in de map met de scripts of gebruik een eigen foto.</p>
+    <p>Met Image Classification herken je het dier op de foto. Voor een kader rond ieder dier gebruik je Object Detection. Test <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> met <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">de voorbeeldfoto van Hugging Face</a>. Sla die op als <code>katten.png</code> in de map met de scripts of gebruik een eigen foto.</p>
     <pre><code>uv run beeld.py katten.png</code></pre>
-    <p>In <a href="beeld.py">beeld.py</a> geef ik een afbeelding aan de functie. Dit zijn de twee regels voor de katten uit de uitvoer. Het model vond ook een bank en afstandsbedieningen.</p>
+    <p>In <a href="beeld.py">beeld.py</a> geef je een afbeelding aan de functie. Dit zijn de twee regels voor de katten uit de uitvoer. Het model vond ook een bank en afstandsbedieningen.</p>
     <pre><code>cat 0.999 {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
 cat 0.999 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
     <p>Het eerste kader begint 13 pixels van links en 52 van boven. De rechteronderhoek ligt op (314, 470). Het model heeft een vaste lijst objectsoorten. Voor de vraag welke Heemskerkse winkel op een oude foto staat heb je ook informatie nodig zoals een leesbaar uithangbord of bekende referentiefoto’s.</p>
@@ -94,14 +147,14 @@ cat 0.999 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
 
   <section id="verkeer">
     <h2>Hoe druk wordt het om acht uur?</h2>
-    <p>Ik maak ‘druk’ hier concreet als het aantal voertuigen dat in een kwartier één meetpunt passeert. Elke rij bevat het uur, of het weekend is en of er regen verwacht wordt. Het gewenste antwoord is een getal. Dat heet <strong>regressie</strong>.</p>
+    <p>De voorspelling gaat over het aantal voertuigen dat in een kwartier één meetpunt passeert. Elke rij bevat het uur, of het weekend is en of er regen verwacht wordt. Het gewenste antwoord is een getal. Dat heet <strong>regressie</strong>.</p>
     <pre><code>uv run verkeer.py --uur 8 --regen
 uv run verkeer.py --uur 8 --weekend</code></pre>
-    <p>In <a href="verkeer.py">verkeer.py</a> maak ik acht weken fictieve tellingen. Ik heb er zelf een ochtend- en avondspits in geprogrammeerd. Met <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">RandomForestRegressor</a> train ik lokaal een verzameling beslisbomen op de eerste zeven weken. De bomen schatten ieder een aantal. Het gemiddelde is mijn voorspelling.</p>
-    <p>Voor een regenachtige werkdag om acht uur kreeg ik 166 voertuigen per kwartier. In de laatste week zat het model er gemiddeld 6,5 voertuigen naast. Gewoon de telling van een week eerder overnemen gaf een gemiddelde afwijking van 11,7. Die cijfers gelden alleen voor mijn verzonnen weg.</p>
-    <p>Als ik ook de laatste reeks kwartiertellingen wil meegeven om de volgende vier kwartieren te voorspellen, zou ik op de Hub <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a> proberen. Dat tijdreeksmodel kan extra kenmerken meenemen. Geef voor morgen alleen gegevens mee die je vandaag al kent, zoals de weersverwachting. Beoordeel beide aanpakken op dezelfde latere weken en bekijk apart hoe vaak je een drukke spits onderschat.</p>
+    <p>In <a href="verkeer.py">verkeer.py</a> genereer je acht weken fictieve tellingen met een ochtend- en avondspits. Met <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html">RandomForestRegressor</a> train je lokaal een verzameling beslisbomen op de eerste zeven weken. De bomen schatten ieder een aantal. Het gemiddelde is de voorspelling.</p>
+    <p>Voor een regenachtige werkdag om acht uur voorspelde het model 166 voertuigen per kwartier. In de laatste week zat het model er gemiddeld 6,5 voertuigen naast. Gewoon de telling van een week eerder overnemen gaf een gemiddelde afwijking van 11,7. Die cijfers gelden alleen voor deze fictieve weg.</p>
+    <p>Wil je met de laatste reeks tellingen de volgende vier kwartieren voorspellen? Probeer dan <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a>. Dat tijdreeksmodel kan extra kenmerken meenemen. Geef voor morgen alleen gegevens mee die je vandaag al kent, zoals de weersverwachting. Beoordeel beide aanpakken op dezelfde latere weken en bekijk apart hoe vaak je een drukke spits onderschat.</p>
   </section>
-  <a class="cta" href="delen.html">Hoe deel en host ik mijn eigen model? →</a>
+  <a class="cta" href="delen.html">Een eigen model delen en hosten →</a>
 </article>
 </main>
 <footer><a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="./">Terug naar de blog</a></footer>

@@ -21,7 +21,7 @@
 <main>
 <article>
   <h1>AI-modellen gebruiken <em>op je eigen laptop</em></h1>
-  <p>Wat krijg je terug als je een AI-model als gewone functie aanroept? We gaan in Python tekst markeren, een bericht classificeren en zoeken op betekenis. Je kunt elke proef los uitvoeren en de invoer veranderen.</p>
+  <p>Wat krijg je terug als je een AI-model als gewone functie aanroept? Met Python kun je tekst markeren, een bericht classificeren en zoeken op betekenis. Je kunt elke proef los uitvoeren en de invoer veranderen.</p>
   <h2>Eenmalig voorbereiden</h2>
   <p>Je hebt Git en <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nodig. Open een terminal en haal de voorbeelden op.</p>
   <pre><code>git clone https://github.com/robbertvdzon/huggingface-ai.git
@@ -30,20 +30,20 @@ cd huggingface-ai/docs</code></pre>
   <p>De voorbeelden hieronder gaan over tekst. Voor <a href="taken.html#archief">het archief</a>, <a href="taken.html#code">code aanvullen</a>, <a href="taken.html#samenvatten">samenvatten</a>, <a href="taken.html#beeld">foto’s</a> en <a href="taken.html#verkeer">verkeer</a> gebruik je dezelfde map en dezelfde manier van starten. Je downloadt alleen de modellen die je probeert.</p>
   <h2 id="email">Alleen het e-mailadres ophalen</h2>
   <pre><code>uv run mail.py "Mail me op sam@example.org."</code></pre>
-  <p>Bij mijn test kreeg ik <code>sam@example.org</code>. Open <a href="mail.py">mail.py</a>. Daar maakt <code>pipeline</code> een functie die tekst accepteert. Bij <code>herken(tekst)</code> gaat de hele zin naar het model. De lus houdt de groepen met het label EMAIL over. Bij nul treffers print het script niets. Probeer eens twee adressen in één zin.</p>
-  <p>Met een chatmodel zou ik bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet mijn code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
+  <p>De uitvoer van deze test was <code>sam@example.org</code>. Open <a href="mail.py">mail.py</a>. Daar maakt <code>pipeline</code> een functie die tekst accepteert. Bij <code>herken(tekst)</code> gaat de hele zin naar het model. De lus houdt de groepen met het label EMAIL over. Bij nul treffers print het script niets. Probeer eens twee adressen in één zin.</p>
+  <p>Aan een chatmodel kun je bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet je code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
   <h2 id="namen">Telefoonnummers en adressen ophalen</h2>
-  <p>Met <a href="mail.py">mail.py</a> kan ik ook alle herkende velden opvragen. De optie <code>--alle</code> bepaalt welke resultaten mijn Python-code toont. Het model krijgt alleen de zin te zien.</p>
+  <p>Met <a href="mail.py">mail.py</a> kun je ook alle herkende velden opvragen. De optie <code>--alle</code> bepaalt welke resultaten de Python-code toont. Het model krijgt alleen de zin te zien.</p>
   <pre><code>uv run mail.py --alle "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"</code></pre>
   <pre><code>EMAIL sam@example.org
 PHONE 06-12345678
 ADDRESS Kerkstraat 12
 CITY Haarlem</code></pre>
-  <p>Wil je alleen telefoonnummers? Vervang in de lus <code>"EMAIL"</code> door <code>"PHONE"</code> en draai het commando zonder <code>--alle</code>. Met <code>aggregation_strategy="simple"</code> voegt de bibliotheek bij elkaar horende tokens samen. Met de twee posities kan ik de gevonden waarde letterlijk uit het oorspronkelijke bericht knippen.</p>
-  <h2 id="sentiment">Wat als mijn mail neutraal is?</h2>
-  <p>In <a href="sentiment.py">sentiment.py</a> gebruik ik <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment">RobBERT voor sentimentanalyse</a>. Voorspel eerst eens wat je bij de derde zin verwacht.</p>
+  <p>Wil je alleen telefoonnummers? Vervang in de lus <code>"EMAIL"</code> door <code>"PHONE"</code> en draai het commando zonder <code>--alle</code>. Met <code>aggregation_strategy="simple"</code> voegt de bibliotheek bij elkaar horende tokens samen. Met de twee posities kun je de gevonden waarde letterlijk uit het oorspronkelijke bericht knippen.</p>
+  <h2 id="sentiment">Wat als de mail neutraal is?</h2>
+  <p>In <a href="sentiment.py">sentiment.py</a> gebruik je <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment">RobBERT voor sentimentanalyse</a>. Voorspel eerst eens wat je bij de derde zin verwacht.</p>
   <pre><code>uv run sentiment.py</code></pre>
-  <p>Dit kwam er bij mij uit. Met <code>top_k=None</code> vraag ik alle scores op.</p>
+  <p>Dit zijn de testresultaten. Met <code>top_k=None</code> vraag je alle scores op.</p>
   <pre><code>De monteur was vriendelijk en alles werkt weer prima!
 Positive: 0.999
 Negative: 0.001
@@ -55,13 +55,13 @@ Positive: 0.016
 Kan de monteur vrijdag komen?
 Negative: 0.933
 Positive: 0.067</code></pre>
-  <p>Ik zou de laatste zin zelf neutraal noemen. Kijk in <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment/blob/main/config.json">id2label</a>. Het model heeft maar twee uitgangen. De score 0,933 vertelt hoe sterk het model voor negatief kiest binnen die twee mogelijkheden. Ik zou er dus geen automatische klachtenprocedure aan koppelen.</p>
+  <p>De laatste zin klinkt neutraal. Kijk in <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment/blob/main/config.json">id2label</a>. Het model heeft maar twee uitgangen. De score 0,933 vertelt hoe sterk het model voor negatief kiest binnen die twee mogelijkheden. Koppel daar dus geen automatische klachtenprocedure aan.</p>
   <pre><code>uv run sentiment.py "Bedankt, maar de oven lekt nog steeds."</code></pre>
   <p>Laat ‘Bedankt’ eens weg. Hoe veranderen de scores? Voor een toepassing kun je dit soort twijfelgevallen bewaren als testset.</p>
-  <h2 id="zoeken">Welke mail lijkt op mijn zoekvraag?</h2>
+  <h2 id="zoeken">Welke mail lijkt op je zoekvraag?</h2>
   <p>Open <a href="zoeken.py">zoeken.py</a>. Bovenaan staan drie mails. Het <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">meertalige MiniLM-model</a> maakt van iedere mail en de vraag een vector met 384 getallen. Start het script met de standaardvraag.</p>
   <pre><code>uv run zoeken.py</code></pre>
-  <p>Mijn zoekopdracht en de drie scores waren als volgt.</p>
+  <p>Dit zijn de zoekopdracht en de drie scores.</p>
   <pre><code>Ik wil mijn afspraak verzetten.
 
 0.299  Kan de monteur een dag later komen?
@@ -70,7 +70,7 @@ Positive: 0.067</code></pre>
   <p>Hoe komt die volgorde tot stand? Deze twee regels doen het werk.</p>
   <pre><code>vectoren = model.encode([vraag, *mails], normalize_embeddings=True)
 scores = vectoren[1:] @ vectoren[0]</code></pre>
-  <p>De eerste rij bevat de vector van mijn vraag. Iedere volgende rij hoort bij een mail. De <code>@</code> vermenigvuldigt per mail de overeenkomstige getallen met elkaar en telt de 384 producten op. Omdat alle vectoren vooraf lengte één hebben gekregen, is dat de <em>cosinusgelijkenis</em>. Hoe hoger de score, hoe meer de twee vectoren dezelfde kant op wijzen. 0,299 is dus geen percentage correct.</p>
+  <p>De eerste rij bevat de vector van de vraag. Iedere volgende rij hoort bij een mail. De <code>@</code> vermenigvuldigt per mail de overeenkomstige getallen met elkaar en telt de 384 producten op. Omdat alle vectoren vooraf lengte één hebben gekregen, is dat de <em>cosinusgelijkenis</em>. Hoe hoger de score, hoe meer de twee vectoren dezelfde kant op wijzen. 0,299 is dus geen percentage correct.</p>
   <pre><code>uv run zoeken.py "Ik heb te veel betaald."
 uv run zoeken.py "Mijn fiets is gestolen."</code></pre>
   <p>Bij de tweede vraag zie je een nadeel van altijd het bovenste resultaat tonen. Ook bij een vraag die nergens bij past, eindigt er een mail bovenaan. Voeg zelf een vierde mail toe en kijk wanneer die wint. In een echte zoekfunctie kun je de vectoren van de mails vooraf opslaan en per zoekopdracht alleen de nieuwe vraag omzetten.</p>
@@ -80,13 +80,13 @@ uv run zoeken.py "Mijn fiets is gestolen."</code></pre>
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "qwen/qwen3.8-flash",
+    "model": "qwen/qwen3-14b",
     "messages": [
       {"role": "system", "content": "Schrijf een kort conceptantwoord. Vraag bij verplaatsen naar twee mogelijke dagen. Bevestig geen afspraak."},
       {"role": "user", "content": "Kan de monteur een dag later komen?"}
     ]
   }'</code></pre>
-  <p>Het concept staat in <code>choices[0].message.content</code>. Controleer of het model twee dagen uitvraagt en of het geen tijdstip toezegt. De modelnaam komt uit de <a href="https://openrouter.ai/models">catalogus van OpenRouter</a>. Op Hugging Face gebruikten we de namen van de repositories.</p>
+  <p>Het concept staat in <code>choices[0].message.content</code>. Controleer of het model twee dagen uitvraagt en of het geen tijdstip toezegt. De modelnaam komt uit de <a href="https://openrouter.ai/models">catalogus van OpenRouter</a>. Hugging Face gebruikt de namen van de repositories.</p>
   <a class="cta" href="./">← Terug naar de blog</a>
 </article>
 </main>

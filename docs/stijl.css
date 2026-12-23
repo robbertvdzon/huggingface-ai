@@ -101,8 +101,6 @@ select { display: block; max-width: 100%; padding: .4rem; margin-top: .5rem; bac
 .scherm { margin: 2rem auto; }
 .scherm img { max-width: 100%; display: block; border: 1px solid var(--line); cursor: zoom-in; }
 
-.route { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; padding: 1rem 0; }
-.route a { font-weight: 650; }
 article section[id] { scroll-margin-top: 1rem; }
 blockquote { margin: 1.5rem 0; border-left: 4px solid #d69535; padding: 1rem 1.4rem; background: var(--white); font: 1.2rem/1.5 Georgia, serif; }
 nav a[aria-current] { text-decoration: underline; }
@@ -116,11 +114,19 @@ nav a[aria-current] { text-decoration: underline; }
 .taakzoeker output { font-size: .9rem; }
 #taaktabel th[scope="rowgroup"] { background: var(--green); color: white; }
 #taaktabel th[scope="row"] { background: transparent; font-weight: 600; width: 25%; }
-#taaktabel td:first-of-type { width: 32%; }
+#taaktabel .aantal { width: 11%; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#taaktabel .aantal span { display: none; }
+#taaktabel td:nth-child(3) { width: 27%; }
+.filters dt { margin-top: 1.3rem; }
+.filters dd { max-width: 90ch; }
+.providers { max-width: 457px; margin-inline: 0; }
+.providers img { border-radius: .4rem; }
 @media (max-width: 650px) {
   #taaktabel, #taaktabel tbody:not([hidden]), #taaktabel tbody tr:not([hidden]) { display: block; }
   #taaktabel thead { position: absolute; clip-path: inset(100%); }
   #taaktabel tbody tr > * { display: block; border: 0; padding: .25rem .55rem; font-size: .95rem; }
-  #taaktabel th[scope="row"], #taaktabel td:first-of-type { width: 100%; }
+  #taaktabel th[scope="row"], #taaktabel td:nth-child(3), #taaktabel .aantal { width: 100%; text-align: left; }
+  #taaktabel .aantal span { display: inline; }
+  #taaktabel .aantal { color: #435960; font-size: .86rem; }
   #taaktabel tbody tr { padding-block: .5rem; border-bottom: 1px solid var(--line); }
 }

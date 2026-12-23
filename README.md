@@ -1,10 +1,11 @@
-# Hoe vind ik een AI-model op Hugging Face?
+# Hoe vind je een AI-model op Hugging Face?
 
 [Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Zelf aan de slag](https://robbertvdzon.github.io/huggingface-ai/zelf.html)
 
 Lokale Python-proeven voor softwareontwikkelaars. Gebruik [uv](https://docs.astral.sh/uv/) om de scripts vanaf de root van deze repo uit te voeren.
 
 ```sh
+uv run docs/fill_mask.py 'De hoofdstad van Nederland is <mask>.'
 uv run docs/mail.py --alle "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"
 uv run docs/sentiment.py
 uv run docs/zoeken.py "Ik wil mijn afspraak verzetten."
