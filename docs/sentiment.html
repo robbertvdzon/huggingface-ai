@@ -22,37 +22,39 @@
 <p class="soort">Text Classification</p>
   <p>Het <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment">meertalige BERT-model van NLP Town</a> is getraind op productreviews in zes talen, waaronder Nederlands. Het voorspelt een beoordeling van één tot vijf sterren. Hoeveel sterren zou je verwachten bij een neutrale vraag?</p>
 
-<h3>Op je Mac</h3>
-<p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
+<h3>Wat doet uv?</h3>
+<p><a href="https://docs.astral.sh/uv/">uv</a> is een tool van Astral die Python en Python-pakketten beheert. Het meegeleverde <a href="https://docs.astral.sh/uv/guides/tools/">uvx</a> start een programma in een aparte omgeving. Zo kun je de opdrachtregelversie van Hugging Face Transformers gebruiken zonder zelf een Python-project aan te maken.</p>
+<p>Open Terminal op je Mac. Heb je uv nog niet en gebruik je Homebrew? Installeer uv dan eenmalig.</p>
 <pre class="terminal"><code>brew install uv</code></pre>
+<h3>Drie berichten beoordelen</h3>
+<p>Plak dit hele blok in Terminal. Het werkt in Bash en in zsh, de standaardshell op de Mac. Je ziet hier alle opdrachten. Er wordt geen los Python-script van deze blog gedownload.</p>
+<pre class="terminal"><code>beoordeel_tekst() {
+  printf '%s\n' "$@" |
+    uvx --python 3.12 --with torch==2.8.0 --from transformers==4.57.3 \
+      transformers run --task text-classification --format pipe \
+      --model nlptown/bert-base-multilingual-uncased-sentiment
+}
 
-<p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="sentiment.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/sentiment.py</code></pre>
+beoordeel_tekst 'De monteur was vriendelijk en alles werkt weer prima!' \
+          'Wat een ellende, mijn oven is alweer kapot.' \
+          'Kan de monteur vrijdag komen?'</code></pre>
+<p>De functie <code>beoordeel_tekst</code> blijft beschikbaar in dit Terminal-venster. Dit gebeurt er als je de functie aanroept.</p>
+<ol>
+  <li><code>printf</code> zet elk bericht op een eigen regel. Het teken <code>|</code> geeft die regels door aan de volgende opdracht.</li>
+  <li><code>uvx</code> zorgt dat Python 3.12, PyTorch en Transformers beschikbaar zijn. De versienummers leggen vast met welke versies dit voorbeeld is getest.</li>
+  <li><code>transformers run</code> leest de regels via <code>--format pipe</code>. Met <code>--task</code> kies je de taak en met <code>--model</code> het model op Hugging Face.</li>
+</ol>
+<p>De eerste keer worden de benodigde software en modelbestanden opgehaald. Dat kan enkele minuten duren. De berekening draait op de CPU van je Mac. Je berichten blijven lokaal.</p>
 <h3>Wat komt eruit?</h3>
-  <p>Dit zijn de testresultaten. Met <code>top_k=None</code> vraag je alle scores op.</p>
-  <pre><code>De monteur was vriendelijk en alles werkt weer prima!
-5 stars: 0.495
-4 stars: 0.407
-3 stars: 0.086
-1 star: 0.006
-2 stars: 0.006
-
-Wat een ellende, mijn oven is alweer kapot.
-1 star: 0.841
-2 stars: 0.133
-3 stars: 0.021
-5 stars: 0.002
-4 stars: 0.002
-
-Kan de monteur vrijdag komen?
-1 star: 0.367
-3 stars: 0.244
-2 stars: 0.233
-4 stars: 0.093
-5 stars: 0.063</code></pre>
-  <p>Bij de vraag over vrijdag krijgt één ster de hoogste score (0,367). In <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment/blob/main/config.json">config.json</a> zie je onder <code>id2label</code> de vijf mogelijke antwoorden. De optie ‘geen beoordeling’ ontbreekt. Gebruik deze uitkomst dus niet om automatisch een klacht te registreren.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/sentiment.py 'Bedankt, maar de oven lekt nog steeds.'</code></pre>
-  <p>Laat ‘Bedankt’ eens weg. Hoe veranderen de scores? Voor een toepassing kun je dit soort twijfelgevallen bewaren als testset.</p>
+<p>Per bericht krijg je de beoordeling met de hoogste score. Dit was de uitvoer op de testmachine, afgerond en met één resultaat per regel.</p>
+<pre><code>[{'label': '5 stars', 'score': 0.495},
+ {'label': '1 star',  'score': 0.841},
+ {'label': '1 star',  'score': 0.367}]</code></pre>
+<p>De klacht over de oven en de vraag over vrijdag krijgen allebei één ster. Bij de vraag is de score veel lager. In <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment/blob/main/config.json">config.json</a> zie je onder <code>id2label</code> waarom ook een neutrale vraag sterren krijgt. Het model kan alleen kiezen uit één tot vijf sterren.</p>
+<h3>Maakt ‘bedankt’ verschil?</h3>
+<p>Probeer deze twee zinnen in hetzelfde Terminal-venster.</p>
+<pre class="terminal"><code>beoordeel_tekst 'Bedankt, maar de oven lekt nog steeds.' 'De oven lekt nog steeds.'</code></pre>
+<p>Met ‘Bedankt’ kreeg de eerste zin twee sterren, de tweede één. De oven lekt in beide gevallen nog steeds. Voor een reparatiedienst is dit een goede reden om een klacht ook op de inhoud te beoordelen.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>
