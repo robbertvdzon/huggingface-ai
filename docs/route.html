@@ -29,18 +29,18 @@
 <p>Kies een voorbeeld. Het commando hieronder verandert mee. Kopieer het naar hetzelfde Terminal-venster en druk op Enter om één aanvraag te doen.</p>
 <label for="invoer">Voorbeeld van een vraag</label>
 <select id="invoer">
-  <option value="Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.">1. Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.</option>
-  <option value="Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.">2. Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</option>
-  <option value="Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.">3. Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</option>
-  <option value="Maak een illustratie van een monteur die een kassa repareert.">4. Maak een illustratie van een monteur die een kassa repareert.</option>
-  <option value="Schrijf een vriendelijke mail aan een klant om een afspraak te verzetten.">5. Schrijf een vriendelijke mail aan een klant om een afspraak te verzetten.</option>
+  <option value="Zoek in mijn mail naar klachten die lijken op deze en zet de belangrijkste op een rij.">1. Zoek in mijn mail naar klachten die lijken op deze en zet de belangrijkste op een rij.</option>
+  <option value="Geef de kern van deze mail in één zin en bedenk een onderwerpregel. De monteur is ziek en komt morgen terug.">2. Geef de kern van deze mail in één zin en bedenk een onderwerpregel. De monteur is ziek en komt morgen terug.</option>
+  <option value="Leg met een Java-voorbeeld uit hoe je dubbele ordernummers verwijdert.">3. Leg met een Java-voorbeeld uit hoe je dubbele ordernummers verwijdert.</option>
+  <option value="Maak een ontwerp voor een poster over de nieuwe openingstijden van onze winkel.">4. Maak een ontwerp voor een poster over de nieuwe openingstijden van onze winkel.</option>
+  <option value="Maak van deze werkbon een korte bevestiging voor de klant. Oven gerepareerd, factuur volgt.">5. Maak van deze werkbon een korte bevestiging voor de klant. Oven gerepareerd, factuur volgt.</option>
 </select>
 <pre class="terminal"><code id="opdracht">curl -sS https://openrouter.ai/api/v1/decisions \
   -H "Authorization: Bearer ${OPENROUTER_TOKEN:-${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}}" \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "typesafe/jev-1.16",
-    "state": "Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.",
+    "state": "Zoek in mijn mail naar klachten die lijken op deze en zet de belangrijkste op een rij.",
     "questions": {
       "route": {
         "type": "choice",
@@ -72,7 +72,7 @@
 </script>
 <h3>Hoe lees je de uitkomst?</h3>
 <p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
-<p>Vergelijk de eerste en de vijfde vraag. Voor zoeken in bestaande mails koos Jev tijdens de proef BGE-M3. Voor het schrijven van een nieuwe mail koos het Qwen3.5 9B. Dat is de algemene tekstgenerator voor opdrachten die buiten de vier specialisaties vallen.</p>
+<p>Vergelijk de tweede en de vijfde vraag. Bij de tweede kiest Jev voor ScaleDown Summarize (70%). Bij de vijfde vraagt de gebruiker om een bevestiging voor de klant. Daar kiest Jev de algemene tekstgenerator Qwen3.5 9B (73%). Probeer eens wat er gebeurt als je ‘Maak van deze werkbon een korte bevestiging voor de klant’ vervangt door ‘Vat deze werkbon samen’.</p>
 <p>Dit commando roept alleen Jev aan. Om het verzoek uit te voeren moet je applicatie de keuze koppelen aan het juiste model en de bijbehorende API.</p>
 <dl>
   <dt>BGE-M3</dt><dd><a href="https://openrouter.ai/baai/bge-m3"><code>baai/bge-m3</code></a></dd>

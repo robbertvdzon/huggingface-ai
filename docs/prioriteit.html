@@ -28,13 +28,13 @@
 <h3>Hoe urgent is de mail?</h3>
 <p>Kies een voorbeeld. Het commando hieronder verandert mee. Kopieer het naar hetzelfde Terminal-venster en druk op Enter om één aanvraag te doen.</p>
 <label for="invoer">Voorbeeld van een mail</label>
-<select id="invoer"><option value="Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?">1. Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?</option><option value="Drie van de vier kassa’s zijn uitgevallen. De rij groeit. Kunnen jullie vandaag langskomen?">2. Drie van de vier kassa’s zijn uitgevallen. De rij groeit. Kunnen jullie vandaag langskomen?</option><option value="De bonprinter bij kassa 2 hapert. We printen voorlopig bij kassa 3. Kunnen jullie ernaar kijken?">3. De bonprinter bij kassa 2 hapert. We printen voorlopig bij kassa 3. Kunnen jullie ernaar kijken?</option><option value="Kunnen jullie volgende maand een extra kassa installeren?">4. Kunnen jullie volgende maand een extra kassa installeren?</option><option value="De kassa valt telkens uit. Kunnen jullie helpen?">5. De kassa valt telkens uit. Kunnen jullie helpen?</option></select>
+<select id="invoer"><option value="Sinds de update valt de enige kassa om de vijf minuten uit. Na een herstart doet hij het weer even.">1. Sinds de update valt de enige kassa om de vijf minuten uit. Na een herstart doet hij het weer even.</option><option value="Alleen contant betalen lukt nog. Er staat een flinke rij. Kunnen jullie snel komen?">2. Alleen contant betalen lukt nog. Er staat een flinke rij. Kunnen jullie snel komen?</option><option value="De bonprinter hapert. We kunnen nog wel digitale bonnen sturen. Kunnen jullie morgen langskomen?">3. De bonprinter hapert. We kunnen nog wel digitale bonnen sturen. Kunnen jullie morgen langskomen?</option><option value="De kassa is de laatste tijd traag. Kunnen jullie er bij het volgende onderhoud naar kijken?">4. De kassa is de laatste tijd traag. Kunnen jullie er bij het volgende onderhoud naar kijken?</option><option value="De kassa valt telkens uit. Kunnen jullie helpen?">5. De kassa valt telkens uit. Kunnen jullie helpen?</option></select>
 <pre class="terminal"><code id="opdracht">curl -sS https://openrouter.ai/api/v1/decisions \
   -H "Authorization: Bearer ${OPENROUTER_TOKEN:-${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}}" \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "typesafe/jev-1.16",
-    "state": "Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?",
+    "state": "Sinds de update valt de enige kassa om de vijf minuten uit. Na een herstart doet hij het weer even.",
     "questions": {
       "prioriteit": {
         "type": "choice",
