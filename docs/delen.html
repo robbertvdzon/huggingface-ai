@@ -15,6 +15,7 @@
 <article>
   <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
   <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
+  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#batch">HKH als batch</a></nav>
   <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
   <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
   <div class="scroll"><table>
@@ -66,14 +67,80 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
     <li>Test met een account dat de repository mag lezen. Na inloggen met <code>hf auth login</code> vervang je in het voorbeeld <code>./export</code> door <code>jouw-account/mailrouter-nl</code>. Vergelijk dezelfde testmail opnieuw.</li>
   </ol>
   <p>Wie liever vanuit een build werkt, kan de bestanden ook met <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">hf upload</a> publiceren. Zie ook de <a href="https://huggingface.co/docs/hub/models-uploading">uploadhandleiding</a> en <a href="https://huggingface.co/docs/hub/model-cards">documentatie over modelkaarten</a>.</p>
-  <h2>Waar draait het model dan?</h2>
-  <dl>
-    <dt>In mijn eigen applicatie</dt><dd>De Hub levert de bestanden. Mijn Python-proces laadt het model één keer bij het starten en roept daarna voor iedere mail dezelfde functie aan. De berekening gebeurt op mijn eigen machine.</dd>
-    <dt>In een Space</dt><dd>Voor een collega die een mail wil plakken en de zes scores wil bekijken, kan ik een <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Space</a> maken. Die draait een kleine webapp. Een privémodel vraagt om toegangsrechten voor de app.</dd>
-    <dt>Via Inference Providers</dt><dd>Bij <a href="https://huggingface.co/docs/inference-providers">Inference Providers</a> zie ik welke modellen al door een aanbieder worden uitgevoerd. Kijk naar vak 4 op de <a href="./#modelkaart">screenshot van de modelkaart</a>. Ook een downloadbaar model kan daar zonder aanbieder staan.</dd>
-    <dt>Op een eigen Inference Endpoint</dt><dd>Voor een API onder eigen beheer kan ik via <a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a> een model, regio, hardware, schaalinstellingen en toegangsbeleid kiezen. Dit kan geld kosten. Voor een afwijkende voorbewerking of eigen beslisregel kan een <a href="https://huggingface.co/docs/inference-endpoints/guides/custom_handler">custom handler</a> nodig zijn.</dd>
-  </dl>
-  <p>Voor mijn zes afdelingen zou ik eerst lokaal testen en daarna pas beslissen of ik een webdemo of een API nodig heb. De export en publicatie hierboven zijn een stappenplan. Voor deze blog heb ik geen mailrouter online gezet.</p>
+  <h2 id="hosting">Wat als ik zelf geen server heb?</h2>
+  <p>Als ik mijn mailrouter op de Hub zet, kan een collega de bestanden downloaden. Maar wie voert de berekening uit als mijn Kotlin-applicatie straks een mail wil laten indelen? Dat hangt af van wat ik wil gebruiken en hoe snel ik antwoord nodig heb.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Wat wil ik doen?</th><th>Waar kijk ik?</th><th>Wat betaal ik?</th></tr></thead>
+    <tbody>
+      <tr><td>Een conceptantwoord laten schrijven met een bestaand chatmodel</td><td><a href="https://openrouter.ai/models">OpenRouter</a></td><td>Bij veel modellen per invoer- en uitvoertoken</td></tr>
+      <tr><td>Een beschikbaar model direct via een API gebruiken</td><td><a href="https://huggingface.co/docs/inference-providers">Inference Providers</a></td><td>Per gebruik, afhankelijk van model en aanbieder</td></tr>
+      <tr><td>Mijn eigen mailrouter vanuit Kotlin aanroepen</td><td><a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a></td><td>Per minuut voor de gekozen rekenkracht</td></tr>
+      <tr><td>Een collega een testmail laten plakken en de zes scores tonen</td><td><a href="https://huggingface.co/docs/hub/spaces-overview">Spaces</a></td><td>Gratis CPU mogelijk. De demo kan na inactiviteit in slaap vallen.</td></tr>
+      <tr><td>Duizenden archiefstukken in één keer verwerken</td><td><a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a></td><td>Voor de rekenkracht tijdens de taak</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Hoe zie ik of iemand mijn model al draait?</h3>
+  <p>Op de kaart van <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> zag ik rechts onder <strong>Inference Providers</strong> de melding ‘This model isn’t deployed’. Ik kon het dus wel downloaden. Voor een directe API-aanroep ontbrak op dat moment een aanbieder.</p>
+  <figure class="scherm">
+    <a href="modelkaart.png"><img src="modelkaart.png" alt="Bij vak 4 rechtsonder staat dat er geen actieve provider is voor nl-lokaal-middel." loading="lazy"></a>
+    <figcaption>In vak 4 zie je de beschikbaarheid. Bovenaan, naast Use this model, staat de knop Deploy.</figcaption>
+  </figure>
+  <p>Bij een ondersteund model kan ik via <strong>Use this model</strong> de aanroep voor de aanbieder bekijken. Bij OpenRouter kies ik een model uit hun eigen catalogus. Je kunt in het <a href="zelf.html#openrouter">voorbeeld met een conceptantwoord</a> zien hoe de modelnaam in de aanvraag terechtkomt.</p>
+  <h2 id="api">Mijn eigen mailrouter via een API</h2>
+  <p>Voor mijn zes afdelingen wil ik precies de RobBERT-versie gebruiken die ik zelf heb getraind. Zo zou ik de complete export van hierboven als API beschikbaar maken.</p>
+  <ol>
+    <li>Open de modelpagina van de export en kies <strong>Deploy → Inference Endpoints</strong>. Selecteer <strong>Text Classification</strong> voor deze router.</li>
+    <li>Kies een regio en begin met een CPU waarop het model en de bijbehorende software in het geheugen passen. Test de responstijd met een paar representatieve mails.</li>
+    <li>Kies toegang met een token en stel in of het model bij inactiviteit mag stoppen. Controleer het tarief voordat je de betaalde server start.</li>
+    <li>Kopieer de URL zodra het endpoint klaar is. Zet die in <code>HF_ENDPOINT</code> en een token met toegangsrechten in <code>HF_TOKEN</code> in je terminal.</li>
+  </ol>
+  <p>Dezelfde invoer als bij de lokale test kan ik nu als HTTP-verzoek versturen. Met <code>top_k</code> vraag ik alle zes scores op.</p>
+  <pre><code>curl --fail-with-body "$HF_ENDPOINT" \
+  -H "Authorization: Bearer $HF_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "inputs": "Onderwerp: Afspraak\n\nKan de monteur vrijdag komen?",
+    "parameters": {"top_k": 6}
+  }'</code></pre>
+  <p>Ik verwacht per afdeling een label en een score. Ik zou eerst controleren of dezelfde mail lokaal en via de API dezelfde rangorde oplevert. Daarna kan mijn Kotlin-code beslissen of de mail automatisch door mag. Voor eigen voorbewerking op de server ondersteunt Hugging Face ook een <a href="https://huggingface.co/docs/inference-endpoints/guides/custom_handler">custom handler</a>.</p>
+  <h2 id="kosten">Wat kost een maand draaien?</h2>
+  <p>Ik heb vier AWS CPU-opties uit de <a href="https://huggingface.co/docs/inference-endpoints/pricing">prijslijst van Hugging Face</a> genomen. Dit rekenvoorbeeld geldt voor één instantie. De tarieven zijn in Amerikaanse dollars en kunnen veranderen.</p>
+  <label for="uren">Aantal betaalde uren per maand</label>
+  <input id="uren" type="number" min="0" max="744" step="any" value="730" aria-describedby="uren-hulp">
+  <p id="uren-hulp">Probeer bijvoorbeeld 44 uur voor twee uur per werkdag op 22 werkdagen. Met 730 uur reken ik een gemiddelde volle maand.</p>
+  <table>
+    <thead><tr><th>CPU en geheugen</th><th>Per uur</th><th id="periode">Bij 730 uur</th></tr></thead>
+    <tbody>
+      <tr><td>1 vCPU · 2 GB</td><td>$0,033</td><td data-tarief="0.033">$24,09</td></tr>
+      <tr><td>2 vCPU · 4 GB</td><td>$0,067</td><td data-tarief="0.067">$48,91</td></tr>
+      <tr><td>4 vCPU · 8 GB</td><td>$0,134</td><td data-tarief="0.134">$97,82</td></tr>
+      <tr><td>8 vCPU · 16 GB</td><td>$0,268</td><td data-tarief="0.268">$195,64</td></tr>
+    </tbody>
+  </table>
+  <script>
+    const uren = document.querySelector('#uren');
+    const bedrag = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    uren.addEventListener('input', () => {
+      const aantal = uren.valueAsNumber;
+      const geldig = Number.isFinite(aantal) && uren.validity.valid;
+      document.querySelector('#periode').textContent = geldig
+        ? 'Bij ' + aantal.toLocaleString('nl-NL') + ' uur' : 'Kies 0–744 uur';
+      for (const cel of document.querySelectorAll('[data-tarief]')) {
+        cel.textContent = geldig ? '$' + bedrag.format(aantal * Number(cel.dataset.tarief)) : '—';
+      }
+    });
+  </script>
+  <p>Ook opstarttijd en de tijd dat de server klaarstaat tussen twee mails tellen mee. Met <a href="https://huggingface.co/docs/inference-endpoints/guides/autoscaling">Scale to Zero</a> kan de laatste instantie na een ingestelde periode zonder aanvragen stoppen. De eerste mail daarna kan enkele minuten moeten wachten. Tijdens het opstarten kan de API tijdelijk HTTP 503 teruggeven.</p>
+  <p>Voor de mailrouter zou ik de mail dan in de wachtrij laten staan en het later opnieuw proberen. Een gebruiker die in zijn editor op het volgende woord wacht, merkt zelfs een korte vertraging. Voor die toepassing zou ik eerst <a href="taken.html#code">lokale code completion</a> proberen.</p>
+  <h2 id="batch">Een nacht door het HKH-archief</h2>
+  <p>Voor de <a href="taken.html#archief">knowledge graph van de Historische Kring Heemskerk</a> wil ik dat een bezoeker direct naar een bron kan doorklikken. De namen en verbanden kan ik al verzamelen voordat iemand de site opent.</p>
+  <ol>
+    <li>Ik maak een selectie van de artikelen die ik extern mag verwerken. Elke passage krijgt een bronnummer, versie en vindplaats.</li>
+    <li>Een Hugging Face Job laadt het model één keer, verwerkt de passages en schrijft de gevonden vermeldingen met de bewijszinnen naar een bestand dat na afloop bewaard blijft.</li>
+    <li>Mijn applicatie importeert de uitkomst in PostgreSQL. Na controle van de relaties kan de site de kennisgraaf raadplegen. De job is dan al afgelopen.</li>
+  </ol>
+  <p>Een geplande vervolgtaak kan alleen nieuwe en gewijzigde artikelen ophalen. Bij een correctie vervang ik de oude beweringen voor die bron. Bij een verwijdering moeten ook de bijbehorende verwijzingen uit de graaf verdwijnen.</p>
+  <p>Dit zijn ontwerpvoorbeelden. Voor deze blog heb ik de modellen lokaal getest. De maandbedragen zijn berekend met de gepubliceerde tarieven.</p>
   <a class="cta" href="taken.html">Bekijk de andere taken →</a>
 </article>
 </main>
