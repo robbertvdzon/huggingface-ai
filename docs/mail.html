@@ -43,7 +43,7 @@ CITY Haarlem</code></pre>
   <p>Aan een chatmodel kun je bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet je code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
     <details>
       <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
-      <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
+      <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals <a href="https://huggingface.co/GroNLP/bert-base-dutch-cased">BERTje</a> kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
       <p>Je kunt Qwen ook vragen een afdeling te schrijven. Dan los je met tekstgeneratie een classificatieprobleem op. Dat verklaart waarom het taakfilter maar een deel van de mogelijke oplossingen laat zien. <a href="https://huggingface.co/learn/llm-course/chapter1/6">Meer over de drie bouwvormen</a>.</p>
     </details>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>

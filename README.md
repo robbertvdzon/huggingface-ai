@@ -5,7 +5,7 @@
 Open Terminal op je Mac. Installeer [uv](https://docs.astral.sh/uv/) zo nodig met `brew install uv`. Kies een voorbeeld en voer het commando uit vanuit een willekeurige map.
 
 ```sh
-uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is <mask>.'
+uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is [MASK].'
 ```
 
 De scripts draaien lokaal. Bij de eerste start downloadt uv de benodigde bibliotheken en halen de voorbeelden hun modelbestanden op. De verkeersproef traint zelf op fictieve tellingen.

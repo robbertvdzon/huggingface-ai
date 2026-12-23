@@ -13,7 +13,7 @@ teksten = [" ".join(sys.argv[1:])] if sys.argv[1:] else [
 ]
 classificeer = pipeline(
     "text-classification",
-    model="DTAI-KULeuven/robbert-v2-dutch-sentiment",
+    model="nlptown/bert-base-multilingual-uncased-sentiment",
     device="cpu",
 )
 for tekst in teksten:

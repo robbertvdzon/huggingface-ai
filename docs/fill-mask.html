@@ -20,37 +20,29 @@
 <article>
 <h1>Een ontbrekend woord invullen</h1>
 <p class="soort">Fill-Mask</p>
-    <p>Zoek op <a href="https://huggingface.co/models?pipeline_tag=fill-mask&amp;language=nl">Fill-Mask en Dutch</a>. Daar staat <a href="https://huggingface.co/DTAI-KULeuven/robbert-2023-dutch-base">RobBERT-2023</a>. Als Robbert vind ik het natuurlijk leuk dat een van de sterke Nederlandstalige BERT-modellen mijn voornaam draagt.</p>
-    <p>Dit model krijgt een zin met één ontbrekend token. Een token kan een woord of een stukje van een woord zijn. RobBERT gebruikt de tekst aan beide kanten van <code>&lt;mask&gt;</code> om het gat op te vullen.</p>
+    <p>Bij <a href="https://huggingface.co/models?pipeline_tag=fill-mask&amp;language=nl">Fill-Mask en Dutch</a> vind je <a href="https://huggingface.co/GroNLP/bert-base-dutch-cased">BERTje</a>, een Nederlandstalig BERT-model van de Rijksuniversiteit Groningen.</p>
+    <p>Dit model krijgt een zin met één ontbrekend token. Een token kan een woord of een stukje van een woord zijn. BERTje gebruikt de tekst aan beide kanten van <code>[MASK]</code> om het gat op te vullen.</p>
 
 <h3>Op je Mac</h3>
 <p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
 <pre class="terminal"><code>brew install uv</code></pre>
 
 <p>Plak dit commando in Terminal. <code>uv</code> haalt <a href="fill_mask.py">het Python-script</a> en de benodigde bibliotheken op. De eerste keer worden ook de modelbestanden van Hugging Face opgehaald. Dat kan enkele minuten duren.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is &lt;mask&gt;.'</code></pre>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is [MASK].'</code></pre>
 <h3>Wat komt eruit?</h3>
     <p>Dit waren de vijf hoogst scorende aanvullingen op de testmachine.</p>
-    <pre><code> 32.98%   De hoofdstad van Nederland is Amsterdam.
- 16.43%   De hoofdstad van Nederland is Rotterdam.
-  5.32%   De hoofdstad van Nederland is Utrecht.
-  4.04%   De hoofdstad van Nederland is Leeuwarden.
-  3.75%   De hoofdstad van Nederland is Groningen.</code></pre>
-    <p>Rotterdam staat op de tweede plaats. De score geeft aan hoe waarschijnlijk het model dat token op die plek vindt. Voor een feitencontrole heb je een andere bron nodig. De vijf scores tellen samen op tot minder dan 100% omdat het script alleen de beste vijf opties toont.</p>
-    <p>Probeer nu in hetzelfde Terminal-venster een zin met tekst ná het gat. Laat de aanhalingstekens staan zodat de shell de tekens &lt; en &gt; letterlijk doorgeeft.</p>
-<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De monteur komt &lt;mask&gt; langs.'</code></pre>
-    <p>De eerste drie suggesties waren ‘graag’, ‘dan’ en ‘ook’. Verander ‘langs’ eens in ‘te laat’. Wat verandert er aan de voorspellingen?</p>
-    <h3>Van ontbrekend woord naar persoonsgegevens</h3>
-    <p>RobBERT leest een zin en berekent voor ieder token een reeks getallen. De woorden eromheen tellen mee. Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. In de eerste zin gaat het waarschijnlijk om een persoon. Welke vraag je aan die getallen stelt, hangt af van de laatste laag van het netwerk.</p>
-    <p>In het <a href="https://robbertvdzon.github.io/fizzbuzz-ai/berekening.html">FizzBuzz-model</a> had die laag vier uitgangen. Bij de reparatiedienst waren dat zes scores voor de hele mail, één per afdeling. LokaalHub heeft RobBERT verder getraind met een laag die <strong>voor elk token opnieuw</strong> scores berekent. Zo kun je de naam in de mail aanwijzen.</p>
-    <p>Kijk eens in <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel/blob/main/config.json">Files → config.json</a> bij <code>id2label</code>. Daar staat welke betekenis de programmeur aan ieder uitgangsnummer moet geven.</p>
-    <figure class="scherm">
-      <a href="labels.png"><img src="labels.png" alt="RobertaForTokenClassification en id2label in de configuratie van nl-lokaal-middel." loading="lazy"></a>
-      <figcaption>In config.json staan de herkomst en modelklasse (1) en de betekenis van de uitgangen (2). Klik voor de volledige grootte.</figcaption>
-    </figure>
-
-    <p><code>B</code> staat voor het begin van een naam, <code>I</code> voor het vervolg en <code>O</code> voor tekst buiten de herkende groepen. Met 23 soorten gegevens kom je zo op 2 × 23 + 1 = 47 uitgangen. De voorbeeldcode voegt de stukjes weer samen tot bijvoorbeeld ‘Sam Jansen’.</p>
-
+    <pre><code> 29.13%  De hoofdstad van Nederland is Amsterdam.
+ 11.22%  De hoofdstad van Nederland is Utrecht.
+  8.82%  De hoofdstad van Nederland is Rotterdam.
+  7.29%  De hoofdstad van Nederland is Eindhoven.
+  4.88%  De hoofdstad van Nederland is Delft.</code></pre>
+    <p>Utrecht staat op de tweede plaats. De score geeft aan hoe waarschijnlijk het model dat token op die plek vindt. Voor een feitencontrole heb je een andere bron nodig. De vijf scores tellen samen op tot minder dan 100% omdat het script alleen de beste vijf opties toont.</p>
+    <p>Probeer nu in hetzelfde Terminal-venster een zin met tekst ná het gat. Laat de aanhalingstekens staan zodat de shell de vierkante haken letterlijk doorgeeft.</p>
+<pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De monteur komt [MASK] langs.'</code></pre>
+    <p>De eerste drie suggesties waren ‘even’, ‘meteen’ en ‘net’. Verander ‘langs’ eens in ‘te laat’. Wat verandert er aan de voorspellingen?</p>
+    <h3>Wat doet de laatste laag?</h3>
+    <p>Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. De woorden eromheen helpen het model om het verschil te herkennen. Bij Fill-Mask geeft de laatste laag een score aan elk mogelijk token voor de open plek.</p>
+    <p>Wil je juist aangeven waar een naam staat? Daarvoor kun je een andere uitvoerlaag trainen die elk stukje tekst een label geeft. Bekijk de <a href="mail.html">proef met Token Classification</a> om te zien wat je code dan terugkrijgt.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

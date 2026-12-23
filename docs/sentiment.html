@@ -20,7 +20,7 @@
 <article>
 <h1>Het sentiment van een bericht bepalen</h1>
 <p class="soort">Text Classification</p>
-  <p>In <a href="sentiment.py">sentiment.py</a> gebruik je <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment">RobBERT voor sentimentanalyse</a>. Voorspel eerst eens wat je bij de derde zin verwacht.</p>
+  <p>Het <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment">meertalige BERT-model van NLP Town</a> is getraind op productreviews in zes talen, waaronder Nederlands. Het voorspelt een beoordeling van één tot vijf sterren. Hoeveel sterren zou je verwachten bij een neutrale vraag?</p>
 
 <h3>Op je Mac</h3>
 <p>Open Terminal. Heb je <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nog niet? Installeer het dan eenmalig met Homebrew.</p>
@@ -31,17 +31,26 @@
 <h3>Wat komt eruit?</h3>
   <p>Dit zijn de testresultaten. Met <code>top_k=None</code> vraag je alle scores op.</p>
   <pre><code>De monteur was vriendelijk en alles werkt weer prima!
-Positive: 0.999
-Negative: 0.001
+5 stars: 0.495
+4 stars: 0.407
+3 stars: 0.086
+1 star: 0.006
+2 stars: 0.006
 
 Wat een ellende, mijn oven is alweer kapot.
-Negative: 0.984
-Positive: 0.016
+1 star: 0.841
+2 stars: 0.133
+3 stars: 0.021
+5 stars: 0.002
+4 stars: 0.002
 
 Kan de monteur vrijdag komen?
-Negative: 0.933
-Positive: 0.067</code></pre>
-  <p>De laatste zin klinkt neutraal. Kijk in <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment/blob/main/config.json">id2label</a>. Het model heeft maar twee uitgangen. De score 0,933 vertelt hoe sterk het model voor negatief kiest binnen die twee mogelijkheden. Koppel daar dus geen automatische klachtenprocedure aan.</p>
+1 star: 0.367
+3 stars: 0.244
+2 stars: 0.233
+4 stars: 0.093
+5 stars: 0.063</code></pre>
+  <p>Bij de vraag over vrijdag krijgt één ster de hoogste score (0,367). In <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment/blob/main/config.json">config.json</a> zie je onder <code>id2label</code> de vijf mogelijke antwoorden. De optie ‘geen beoordeling’ ontbreekt. Gebruik deze uitkomst dus niet om automatisch een klacht te registreren.</p>
 <pre class="terminal"><code>uv run https://robbertvdzon.github.io/huggingface-ai/sentiment.py 'Bedankt, maar de oven lekt nog steeds.'</code></pre>
   <p>Laat ‘Bedankt’ eens weg. Hoe veranderen de scores? Voor een toepassing kun je dit soort twijfelgevallen bewaren als testset.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>

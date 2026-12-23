@@ -111,9 +111,6 @@ nav a[aria-current] { text-decoration: underline; }
   th, td { padding-inline: .23rem; hyphens: auto; }
 }
 
-.taakzoeker:not([hidden]) { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-block: 1.25rem; }
-.taakzoeker input { min-width: 0; width: min(100%, 21rem); padding: .5rem .75rem; border: 1px solid var(--green); border-radius: .3rem; background: var(--white); }
-.taakzoeker output { font-size: .9rem; }
 #taaktabel th[scope="rowgroup"] { background: var(--green); color: white; }
 #taaktabel th[scope="row"] { background: transparent; font-weight: 600; width: 25%; }
 #taaktabel .aantal { width: 11%; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
