@@ -159,3 +159,21 @@ article > h1 + .soort { margin-top: -1.5rem; }
   .terminal { display: block; padding: 1rem; }
   .terminal button { display: block; margin: 0 0 .6rem auto; }
 }
+
+.besluit caption { text-align: left; color: var(--teal); font-weight: 650; padding-bottom: .6rem; }
+.besluit th[scope="row"] { background: transparent; font-weight: 400; }
+.besluit tr > :not(:first-child) { width: 11%; text-align: center; font-variant-numeric: tabular-nums; }
+.besluit td span { display: none; }
+.besluit .gekozen { background: var(--teal); color: white; font-weight: 700; }
+blockquote:has(dl) { font: inherit; }
+blockquote dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin-bottom: 0; }
+blockquote dd { margin: 0; }
+#invoer { width: 100%; font: inherit; color: var(--ink); }
+@media (max-width: 760px) {
+  .besluit, .besluit caption, .besluit tbody { display: block; }
+  .besluit thead { position: absolute; clip-path: inset(100%); }
+  .besluit tbody tr { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .besluit th[scope="row"] { grid-column: 1 / -1; padding: 1rem 0 .45rem; font-size: .95rem; }
+  .besluit tr > td:not(:first-child) { width: auto; }
+  .besluit td span { display: block; font-size: .76rem; }
+}

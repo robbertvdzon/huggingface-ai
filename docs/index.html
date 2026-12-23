@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=381ab0a149">
+  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
 </head>
 <body>
 <header>
@@ -33,7 +33,43 @@
     <p>Neem de mail ‘Kan de monteur een dag later komen?’ Wil je die doorsturen naar de juiste afdeling? Dan zoek je op <strong>Text Classification</strong>. Een model dat de afdelingen kent, geeft voor elke afdeling een score. Je code kan vervolgens de afdeling met de hoogste score kiezen, bijvoorbeeld Planning.</p>
     <p>Wil je een antwoord op diezelfde mail laten schrijven? Dan zoek je op <strong>Text Generation</strong>. Die taak ken je waarschijnlijk al van chatmodellen zoals Qwen. Ook een model dat een regel code afmaakt valt in deze categorie.</p>
     <p>Voor een plaatje van twee katten op de bank gebruik je <strong>Text-to-Image</strong>. Heb je de foto al? <strong>Image Classification</strong> kan de foto het label ‘kat’ geven. <strong>Object Detection</strong> geeft per kat de coördinaten van een kader terug. Met die getallen kan je applicatie beide katten aanwijzen.</p>
-    <h3 id="taken">Overzicht van alle verschillende tasks op Hugging Face</h3>
+    <h2>Hoe kiest een model zonder te chatten?</h2>
+    <p>Stel dat de servicedesk een mail krijgt over een kapotte kassa. De software moet beslissen of er meteen iemand gebeld moet worden. Hoe zou je die beslissing in je code verwerken als het model een alinea tekst terugstuurt?</p>
+    <p>Bij <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> van TypeSafe leg je de mogelijke antwoorden vooraf vast. Je stuurt de tekst in <code>state</code> naar de <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API van OpenRouter</a>. De prompt bestaat uit een vraag (<code>instructions</code>) en een beschrijving per keuze (<code>criteria</code>). Met <code>type: choice</code> krijg je één keuze en de scores voor alle opties terug. Dat is een vorm van tekstclassificatie.</p>
+    <h3>Moet deze mail direct behandeld worden?</h3>
+    <p>Deze servicedesk gebruikt vier prioriteiten. Bij P1 gaat de telefoon van de dienstdoende collega. Een verzoek met P4 kan wachten tot de volgende planningsronde.</p>
+    <blockquote><strong>Welke prioriteit heeft deze mail voor de servicedesk? Beoordeel de impact en de beschikbare uitwijkmogelijkheden.</strong><dl><dt>P1</dt><dd>Direct ingrijpen. Een kritieke dienst ligt stil en er is geen uitwijkmogelijkheid.</dd><dt>P2</dt><dd>Vandaag oppakken. Het werk is ernstig verstoord, maar kan deels doorgaan.</dd><dt>P3</dt><dd>Regulier inplannen. Een beperkt probleem met een bruikbaar alternatief.</dd><dt>P4</dt><dd>Geen storing. Een informatievraag of een verzoek voor later.</dd></dl></blockquote>
+    <table class="besluit">
+      <caption>Prioriteit · Gemeten scores van Jev 1.16 via OpenRouter</caption>
+      <thead><tr><th scope="col">Binnengekomen mail</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">P4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?</th><td class="gekozen"><span aria-hidden="true">P1</span>100%</td><td><span aria-hidden="true">P2</span>0%</td><td><span aria-hidden="true">P3</span>0%</td><td><span aria-hidden="true">P4</span>0%</td></tr>
+        <tr><th scope="row">Drie van de vier kassa’s zijn uitgevallen. De rij groeit. Kunnen jullie vandaag langskomen?</th><td><span aria-hidden="true">P1</span>2%</td><td class="gekozen"><span aria-hidden="true">P2</span>98%</td><td><span aria-hidden="true">P3</span>0%</td><td><span aria-hidden="true">P4</span>0%</td></tr>
+        <tr><th scope="row">De bonprinter bij kassa 2 hapert. We printen voorlopig bij kassa 3. Kunnen jullie ernaar kijken?</th><td><span aria-hidden="true">P1</span>0%</td><td><span aria-hidden="true">P2</span>1%</td><td class="gekozen"><span aria-hidden="true">P3</span>99%</td><td><span aria-hidden="true">P4</span>0%</td></tr>
+        <tr><th scope="row">Kunnen jullie volgende maand een extra kassa installeren?</th><td><span aria-hidden="true">P1</span>0%</td><td><span aria-hidden="true">P2</span>0%</td><td><span aria-hidden="true">P3</span>0%</td><td class="gekozen"><span aria-hidden="true">P4</span>100%</td></tr>
+        <tr><th scope="row">De kassa valt telkens uit. Kunnen jullie helpen?</th><td class="gekozen"><span aria-hidden="true">P1</span>62%</td><td><span aria-hidden="true">P2</span>36%</td><td><span aria-hidden="true">P3</span>2%</td><td><span aria-hidden="true">P4</span>0%</td></tr>
+      </tbody>
+    </table>
+    <p>Bij de laatste mail is onduidelijk hoeveel kassa’s nog werken. Jev kiest P1 met 62%, terwijl P2 ook 36% krijgt. Je kunt zo’n twijfelgeval aan een medewerker voorleggen. Een nuttige vervolgvraag is dan ‘Kunnen klanten nog ergens afrekenen?’</p>
+    <p><a href="prioriteit.html">Probeer de vier prioriteiten met curl →</a></p>
+    <h3>Welk AI-model krijgt de vraag?</h3>
+    <p>Je kunt Jev ook laten kiezen welk model een vraag afhandelt. Voor de tijd in Tokio volstaat een functie. Voor een samenvatting kun je ScaleDown gebruiken, voor code Qwen Coder en voor een ontwerpvraag een krachtiger redeneermodel.</p>
+    <blockquote><strong>Welke route kan dit verzoek het eenvoudigst afhandelen? Kies op basis van het gewenste resultaat.</strong><dl><dt>Functie</dt><dd>Een exacte berekening of een actuele waarde die een ingebouwde functie kan ophalen.</dd><dt>Kort</dt><dd>Een aangeleverde tekst samenvatten of inkorten.</dd><dt>Code</dt><dd>Code schrijven, aanvullen of repareren.</dd><dt>Analyse</dt><dd>Meerdere opties afwegen, een ontwerp beoordelen of een complexe keuze onderbouwen.</dd></dl></blockquote>
+    <table class="besluit">
+      <caption>Modelkeuze · Gemeten scores van Jev 1.16 via OpenRouter</caption>
+      <thead><tr><th scope="col">Vraag</th><th scope="col">Functie</th><th scope="col">Kort</th><th scope="col">Code</th><th scope="col">Analyse</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hoe laat is het nu in Tokio?</th><td class="gekozen"><span aria-hidden="true">Functie</span>100%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>0%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
+        <tr><th scope="row">Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</th><td><span aria-hidden="true">Functie</span>0%</td><td class="gekozen"><span aria-hidden="true">Kort</span>100%</td><td><span aria-hidden="true">Code</span>0%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
+        <tr><th scope="row">Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td class="gekozen"><span aria-hidden="true">Code</span>100%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
+        <tr><th scope="row">Moeten we onze monoliet opsplitsen als twee teams onafhankelijk willen deployen? Weeg beheerlast en foutgevoeligheid mee.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>0%</td><td class="gekozen"><span aria-hidden="true">Analyse</span>100%</td></tr>
+        <tr><th scope="row">Bekijk deze methode en leg kort uit of je hem zou opsplitsen.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>1%</td><td class="gekozen"><span aria-hidden="true">Analyse</span>99%</td></tr>
+      </tbody>
+    </table>
+    <p>Let op de laatste vraag. Het woord ‘methode’ doet aan programmeren denken, maar de gebruiker vraagt om een afweging. Jev kiest Analyse. De applicatie moet daarna zelf de gekozen functie of het bijbehorende model aanroepen.</p>
+    <p><a href="route.html">Probeer de modelrouter met curl →</a></p>
+    <p>De percentages zijn de afgeronde waarden uit <code>probabilities</code> voor deze tien fictieve teksten. Ook een score van 100% kan bij een verkeerde keuze horen. Test je eigen regels met berichten waarvan de juiste uitkomst bekend is.</p>
+    <h2 id="taken">Overzicht van alle verschillende tasks op Hugging Face</h2>
     <p>Hugging Face groepeert de 52 taken in zeven categorieën. Zoek je iets met tekst, begin dan bij <strong>Natural Language Processing</strong>. Voor foto’s en video’s kijk je bij <strong>Computer Vision</strong>. Wil je bijvoorbeeld een vraag stellen over een foto, dan combineer je beeld en tekst en kom je uit bij <strong>Multimodal</strong>.</p>
     <p>De aantallen komen uit de zoekresultaten per taak op <time datetime="2026-12-23">23 december 2026</time>. Elke modelpagina telt mee, ook een afgeleide versie of een compactere kopie. Klik op een taaknaam voor de actuele lijst. De <a href="taken.html">praktijkvoorbeelden</a> staan op een aparte pagina.</p>
     <table id="taaktabel" aria-labelledby="taken">

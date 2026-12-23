@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moet deze mail direct behandeld worden? · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Moet deze mail direct behandeld worden?</h1>
+<p class="soort">Text Classification · Jev 1.16 via OpenRouter</p>
+<p>Deze servicedesk gebruikt vier prioriteiten. Bij P1 gaat de telefoon van de dienstdoende collega. Een verzoek met P4 kan wachten tot de volgende planningsronde.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Voor deze proef heb je <a href="https://openrouter.ai/settings/keys">een OpenRouter-sleutel</a> en <code>jq</code> nodig. Op een Mac installeer je dat laatste met <code>brew install jq</code>. OpenRouter rekent per invoertoken. Bekijk het <a href="https://openrouter.ai/typesafe/jev-1.16">tarief van Jev 1.16</a> en gebruik fictieve teksten, want de invoer gaat naar OpenRouter en TypeSafe.</p>
+<p>Als <code>OPENROUTER_TOKEN</code> of <code>OPENROUTER_API_KEY</code> al is ingesteld, kun je deze stap overslaan. Voer anders het volgende commando uit in Terminal, plak je sleutel en druk op Enter. De sleutel blijft tijdens het plakken onzichtbaar.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_TOKEN</code></pre>
+<h3>Hoe urgent is de mail?</h3>
+<p>Kies een voorbeeld. Het commando hieronder verandert mee. Kopieer het naar hetzelfde Terminal-venster en druk op Enter om één aanvraag te doen.</p>
+<label for="invoer">Voorbeeld van een mail</label>
+<select id="invoer"><option value="Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?">1. Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?</option><option value="Drie van de vier kassa’s zijn uitgevallen. De rij groeit. Kunnen jullie vandaag langskomen?">2. Drie van de vier kassa’s zijn uitgevallen. De rij groeit. Kunnen jullie vandaag langskomen?</option><option value="De bonprinter bij kassa 2 hapert. We printen voorlopig bij kassa 3. Kunnen jullie ernaar kijken?">3. De bonprinter bij kassa 2 hapert. We printen voorlopig bij kassa 3. Kunnen jullie ernaar kijken?</option><option value="Kunnen jullie volgende maand een extra kassa installeren?">4. Kunnen jullie volgende maand een extra kassa installeren?</option><option value="De kassa valt telkens uit. Kunnen jullie helpen?">5. De kassa valt telkens uit. Kunnen jullie helpen?</option></select>
+<pre class="terminal"><code id="opdracht">curl -sS https://openrouter.ai/api/v1/decisions \
+  -H "Authorization: Bearer ${OPENROUTER_TOKEN:-${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "typesafe/jev-1.16",
+    "state": "Niemand kan meer afrekenen. Alle kassa’s liggen stil en er is geen alternatief. Kunnen jullie direct helpen?",
+    "questions": {
+      "prioriteit": {
+        "type": "choice",
+        "instructions": "Welke prioriteit heeft deze mail voor de servicedesk? Beoordeel de impact en de beschikbare uitwijkmogelijkheden.",
+        "criteria": {
+          "P1": "Direct ingrijpen. Een kritieke dienst ligt stil en er is geen uitwijkmogelijkheid.",
+          "P2": "Vandaag oppakken. Het werk is ernstig verstoord, maar kan deels doorgaan.",
+          "P3": "Regulier inplannen. Een beperkt probleem met een bruikbaar alternatief.",
+          "P4": "Geen storing. Een informatievraag of een verzoek voor later."
+        }
+      }
+    }
+  }' | jq -e '
+  if .error then error(.error.message)
+  else .answers.prioriteit | {
+    keuze: .choice,
+    percentages: (.probabilities | with_entries(.value |= (. * 100 | round)))
+  } end'</code></pre>
+<script>
+  const invoer = document.querySelector('#invoer');
+  const opdracht = document.querySelector('#opdracht');
+  const sjabloon = opdracht.textContent;
+  function kiesVoorbeeld() {
+    opdracht.textContent = sjabloon.replace(JSON.stringify(invoer.options[0].value), JSON.stringify(invoer.value));
+  }
+  invoer.addEventListener('change', kiesVoorbeeld);
+  kiesVoorbeeld();
+</script>
+<h3>Hoe lees je de uitkomst?</h3>
+<p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
+<p>Kies nu het vijfde voorbeeld en voer het aangepaste commando uit. Bij de laatste mail is onduidelijk hoeveel kassa’s nog werken. Jev kiest P1 met 62%, terwijl P2 ook 36% krijgt. Je kunt zo’n twijfelgeval aan een medewerker voorleggen. Een nuttige vervolgvraag is dan ‘Kunnen klanten nog ergens afrekenen?’</p>
+<p><a href="route.html">Probeer ook de modelrouter →</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>
