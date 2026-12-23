@@ -21,20 +21,18 @@
   <section class="hero">
     <div>
       <h1>Hoe vind je een AI‑model op <em>Hugging Face?</em></h1>
-      <p>Voor mijn <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">blog over finetunen</a> wilde ik mails naar de juiste afdeling sturen. Met Qwen kon ik daar gewoon om vragen. Bij RobBERT kreeg ik na het trainen zes scores terug. Hoe vind je op Hugging Face zo’n model als je de naam nog niet kent?</p>
+      <p>Voor mijn <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">blog over finetunen</a> wilde ik binnenkomende mails automatisch naar de juiste afdeling sturen. Aan Qwen kon ik gewoon vragen bij welke afdeling een mail thuishoorde. Maar Qwen is gemaakt om tekst te genereren. Zou een model dat speciaal is getraind om teksten in te delen het beter doen?</p>
+      <p>Op Hugging Face staan ruim drie miljoen AI-modellen. Hoe vind je daartussen het model dat het beste past bij wat je wilt bouwen? Dat ben ik gaan uitzoeken.</p>
     </div>
     <figure>
       <a href="https://huggingface.co/models"><img src="huggingface-tasks.png" width="439" height="445" alt="Hugging Face Models met het tabblad Tasks en de filters voor multimodale modellen."></a>
     </figure>
   </section>
   <article>
-    <aside class="kanttekening">
-      <h2>Waarom dit artikel?</h2>
-      <p>Voor een chatmodel open ik meestal OpenRouter. Daar heb ik al een account en genoeg keuze. Op Hugging Face verdwaalde ik steeds tussen de filters. Waar moest ik klikken als ik een adres uit een mail wilde halen? En hoe wist ik of zo’n model op mijn Mac kon draaien? Ik ben dat eens gaan uitzoeken.</p>
-    </aside>
     <h2 id="modellen">Welke soorten modellen zijn er?</h2>
-    <p>Hugging Face onderscheidt <strong>52 taken</strong> onder <a href="https://huggingface.co/models">Models → Tasks</a>. Per taak verschilt wat je aan een model meegeeft en wat je code terugkrijgt. Soms typ je een opdracht, soms geef je alleen een foto of een rij meetwaarden mee.</p>
-    <p>Als je gewend bent aan chat, ken je <strong>Text Generation</strong> al. Een chatmodel voor tekst schrijft het volgende deel van een gesprek. Ook een model dat alleen een regel code afmaakt valt in die categorie. Zoek voor een gesprek dus naar een model met een chatvoorbeeld op de modelkaart.</p>
+    <p>Hugging Face onderscheidt <strong>52 taken</strong> onder <a href="https://huggingface.co/models">Models → Tasks</a>. Een <em>task</em> is de klus die je een model wilt laten uitvoeren. De taak vertelt je wat je aan het model meegeeft en wat je als resultaat kunt verwachten.</p>
+    <p>Neem de mail ‘Kan de monteur een dag later komen?’ Wil je die doorsturen naar de juiste afdeling? Dan zoek je op <strong>Text Classification</strong>. Een model dat de afdelingen kent, geeft voor elke afdeling een score. Je code kan vervolgens de afdeling met de hoogste score kiezen, bijvoorbeeld Planning.</p>
+    <p>Wil je een antwoord op diezelfde mail laten schrijven? Dan zoek je op <strong>Text Generation</strong>. Die taak ken je waarschijnlijk al van chatmodellen zoals Qwen. Ook een model dat een regel code afmaakt valt in deze categorie.</p>
     <p>Voor een plaatje van twee katten op de bank gebruik je <strong>Text-to-Image</strong>. Heb je de foto al? <strong>Image Classification</strong> kan de foto het label ‘kat’ geven. <strong>Object Detection</strong> geeft per kat de coördinaten van een kader terug. Met die getallen kan je applicatie beide katten aanwijzen.</p>
     <h3 id="taken">Alle 52 taken op Hugging Face</h3>
     <p>De aantallen komen uit de zoekresultaten per taak op <time datetime="2026-12-23">23 december 2026</time>. Elke modelpagina telt mee, ook een afgeleide versie of een compactere kopie. Klik op een taaknaam voor de actuele lijst. De <a href="taken.html">praktijkvoorbeelden</a> staan op een aparte pagina.</p>
