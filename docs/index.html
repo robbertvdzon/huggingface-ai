@@ -168,8 +168,6 @@
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>
-    <h3>Kan één model meerdere taken uitvoeren?</h3>
-    <p>Ja. Een modelpagina heeft doorgaans één hoofdtaak, de <a href="https://huggingface.co/docs/hub/model-cards"><code>pipeline_tag</code></a>. Een chatmodel met de tag Text Generation kan ook vertalen en samenvatten. Je vindt het dus niet vanzelf terug onder Summarization. Een chatmodel dat ook foto’s accepteert, kan bijvoorbeeld onder <strong>Image-Text-to-Text</strong> staan.</p>
     <p>Je kunt een bestaand model ook verder trainen voor een andere taak. Zo voorspelt <a href="https://huggingface.co/GroNLP/bert-base-dutch-cased">BERTje</a> een ontbrekend stukje tekst. Train je op dat basismodel een nieuwe uitvoerlaag met gelabelde namen, dan kun je een model voor Token Classification maken. <a href="fill-mask.html">Probeer Fill-Mask op je Mac</a>.</p>
     <h3>Kun je alle 3,3 miljoen modellen via een API aanroepen?</h3>
     <p>Nee. Bij <a href="https://huggingface.co/models">Models zonder filters</a> stond de teller op 3.355.034. Dat getal verandert voortdurend. Het telt publieke modelpagina’s, van een basismodel tot tientallen versies die iemand verder heeft getraind of kleiner heeft gemaakt. Sommige pagina’s bevatten alleen een aanvulling op een ander model. Een downloadbare set bestanden vertelt je nog niet of ergens een server klaarstaat.</p>
