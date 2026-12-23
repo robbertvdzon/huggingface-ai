@@ -9,13 +9,21 @@
 <body>
 <header>
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
-  <nav aria-label="Blog"><a href="./">Artikel</a><a href="taken.html">Welke taak?</a><a href="zelf.html">Zelf aan de slag</a><a href="delen.html" aria-current="page">Delen en hosten</a></nav>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Welke taak?</a>
+    <a href="zelf.html">Zelf aan de slag</a>
+    <a href="./#diensten">Diensten</a>
+    <a href="./#onafhankelijk">Europa</a>
+    <a href="delen.html" aria-current="page">Model delen</a>
+    <a href="delen.html#hosting">Hosting</a>
+  </nav>
 </header>
 <main>
 <article>
   <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
   <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
-  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#onafhankelijk">Zonder Amerikaanse diensten</a><a href="#batch">HKH als batch</a></nav>
+  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Hosting in de VS en Europa</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#onafhankelijk">Zonder Amerikaanse diensten</a><a href="#batch">HKH als batch</a></nav>
   <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
   <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
   <div class="scroll"><table>
@@ -67,8 +75,11 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
     <li>Test met een account dat de repository mag lezen. Na inloggen met <code>hf auth login</code> vervang je in het voorbeeld <code>./export</code> door <code>jouw-account/mailrouter-nl</code>. Vergelijk dezelfde testmail opnieuw.</li>
   </ol>
   <p>Wie liever vanuit een build werkt, kan de bestanden ook met <a href="https://huggingface.co/docs/huggingface_hub/guides/cli">hf upload</a> publiceren. Zie ook de <a href="https://huggingface.co/docs/hub/models-uploading">uploadhandleiding</a> en <a href="https://huggingface.co/docs/hub/model-cards">documentatie over modelkaarten</a>.</p>
-  <h2 id="hosting">Wat als ik zelf geen server heb?</h2>
-  <p>Als ik mijn mailrouter op de Hub zet, kan een collega de bestanden downloaden. Maar wie voert de berekening uit als mijn Kotlin-applicatie straks een mail wil laten indelen? Dat hangt af van wat ik wil gebruiken en hoe snel ik antwoord nodig heb.</p>
+  <h2 id="hosting">Modellen hosten in de VS en Europa</h2>
+  <p>Voor een model dat al bij een aanbieder draait heb ik genoeg aan een API-sleutel, een modelnaam en een URL. Voor mijn eigen RobBERT-router moet ik ook bepalen wie de gewichten laadt en welke code de zes scores teruggeeft.</p>
+  <h3>Een Amerikaanse API of een Europese aanbieder?</h3>
+  <p>Bij <a href="https://openrouter.ai/docs/faq">OpenRouter</a> kies ik uit een catalogus van modellen. De Amerikaanse dienst verdeelt aanvragen over providers. Voor de locatie van de verwerking moet ik dus nagaan welke provider mijn gekozen model uitvoert. Bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud</a> kan ik voor een model uit hun Europese aanbod rechtstreeks een verzoek indienen.</p>
+  <p>Voor een eigen export kan ik bij <a href="https://huggingface.co/docs/inference-endpoints/support/faq">Hugging Face Inference Endpoints</a> een regio in Noord-Amerika of Europa kiezen. Voor mijn mailrouter wil ik die keuze expliciet maken. Een andere mogelijkheid is een container bij Scaleway in Amsterdam. <a href="./#onafhankelijk">Bekijk de Europese alternatieven per dienst</a>.</p>
   <div class="scroll"><table>
     <thead><tr><th>Wat wil ik doen?</th><th>Waar kijk ik?</th><th>Wat betaal ik?</th></tr></thead>
     <tbody>
@@ -146,7 +157,7 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
   <p>Bij Koyeb kan ik de mailrouter als webservice in <a href="https://www.koyeb.com/docs/reference/regions">Frankfurt</a> draaien. Voor een Standard <code>large</code> met 4 vCPU’s en 4 GB staat in de <a href="https://www.koyeb.com/docs/reference/instances">prijslijst</a> $0,000016 per seconde, oftewel $0,0576 per draaiuur. Het gaat hier om de prijs van de instantie. Eventuele abonnementskosten en dataverkeer komen daar nog bij.</p>
   <p>Als ik <a href="https://www.koyeb.com/docs/run-and-scale/scale-to-zero">Scale-to-Zero</a> aanzet, is de standaardwachttijd voor deze instantie vijf minuten. Stel dat er om de vier minuten één mail binnenkomt. Dan blijft de instantie tussendoor draaien, ook als het indelen van elke mail één seconde kost. Daarom zou ik bij een proef zowel de responstijd als het aantal gefactureerde seconden bijhouden.</p>
   <p>Het verschil met de calculator hierboven zit ook in de rekeneenheid. Hugging Face rekent bij Inference Endpoints en Jobs per minuut. Voor een vergelijking zou ik dezelfde reeks mails bij alle aanbieders afspelen. De uurprijzen hierboven horen bij verschillende machines. Het zijn rekenvoorbeelden, geen snelheidsmetingen.</p>
-  <h2 id="onafhankelijk">Kan mijn applicatie zonder Amerikaanse diensten blijven werken?</h2>
+  <h2 id="onafhankelijk">Zijn er Europese alternatieven?</h2>
   <p>Een server in Amsterdam vertelt me waar de berekening draait. Voor een uitwijkplan wil ik ook weten of ik morgen nog kan inloggen, een nieuwe versie kan uitrollen en mijn model kan laden als een Amerikaanse dienst wegvalt.</p>
   <h3>Voor een chatmodel zou ik de aanbieder rechtstreeks aanroepen</h3>
   <p>Voor het HKH-archief wil ik bijvoorbeeld uit een passage halen wie een winkel heeft geopend. Daarvoor kan ik een instructiemodel rechtstreeks aanroepen via <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. OVHcloud vermeldt uitvoering in de EU. Scaleway vermeldt voor zijn <a href="https://www.scaleway.com/en/generative-apis-signup/">generatieve API’s</a> Parijs. Deze route is geschikt voor modellen die de aanbieder al heeft draaien.</p>

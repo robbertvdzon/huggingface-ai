@@ -2,16 +2,15 @@
 
 [Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Zelf aan de slag](https://robbertvdzon.github.io/huggingface-ai/zelf.html)
 
-Drie lokale Python-proeven voor softwareontwikkelaars. Gebruik [uv](https://docs.astral.sh/uv/) om de scripts vanaf de root van deze repo uit te voeren.
+Lokale Python-proeven voor softwareontwikkelaars. Gebruik [uv](https://docs.astral.sh/uv/) om de scripts vanaf de root van deze repo uit te voeren.
 
 ```sh
-uv run docs/proef.py
-uv run docs/proef.py --herstel --tekst "Groet, Sam"
+uv run docs/mail.py --alle "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"
 uv run docs/sentiment.py
 uv run docs/zoeken.py "Ik wil mijn afspraak verzetten."
 ```
 
-De eerste keer worden libraries en modelgewichten gedownload. De fictieve mails en lokale uitkomsten van de eerste proef staan in [resultaten.json](docs/resultaten.json) en [herstel.json](docs/herstel.json). De blog toont die opgeslagen uitkomsten.
+De eerste keer worden libraries en modelgewichten gedownload.
 
 Start de site lokaal met `python3 -m http.server 8000 --directory docs` en open [localhost:8000](http://localhost:8000).
 

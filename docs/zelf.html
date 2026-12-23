@@ -9,7 +9,15 @@
 <body>
 <header>
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
-  <nav aria-label="Praktijk"><a href="./">← Artikel</a><a href="taken.html">Welke taak?</a><a href="#sentiment">Sentiment</a><a href="#zoeken">Zoeken</a></nav>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Welke taak?</a>
+    <a href="zelf.html" aria-current="page">Zelf aan de slag</a>
+    <a href="./#diensten">Diensten</a>
+    <a href="./#onafhankelijk">Europa</a>
+    <a href="delen.html">Model delen</a>
+    <a href="delen.html#hosting">Hosting</a>
+  </nav>
 </header>
 <main>
 <article>
@@ -19,27 +27,20 @@
   <p>Je hebt Git en <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> nodig. Open een terminal en haal de voorbeelden op.</p>
   <pre><code>git clone https://github.com/robbertvdzon/huggingface-ai.git
 cd huggingface-ai/docs</code></pre>
-  <p>Bij ieder script staat bovenaan welke Python-versie en libraries nodig zijn. <code>uv run</code> regelt de omgeving. De eerste keer downloadt de code ook de modelbestanden van Hugging Face. Reken voor alle proeven samen op een paar GB vrije ruimte. De berekeningen draaien op je CPU. Voor deze drie proeven heb je geen API-key nodig.</p>
+  <p>Bij ieder script staat bovenaan welke Python-versie en libraries nodig zijn. <code>uv run</code> regelt de omgeving. De eerste keer downloadt de code ook de modelbestanden van Hugging Face. Reken voor alle proeven samen op een paar GB vrije ruimte. De berekeningen draaien op je CPU. Voor deze lokale proeven heb je geen API-key nodig.</p>
   <p>De voorbeelden hieronder gaan over tekst. Voor <a href="taken.html#archief">het archief</a>, <a href="taken.html#code">code aanvullen</a>, <a href="taken.html#samenvatten">samenvatten</a>, <a href="taken.html#beeld">foto’s</a> en <a href="taken.html#verkeer">verkeer</a> gebruik je dezelfde map en dezelfde manier van starten. Je downloadt alleen de modellen die je probeert.</p>
   <h2 id="email">Alleen het e-mailadres ophalen</h2>
   <pre><code>uv run mail.py "Mail me op sam@example.org."</code></pre>
   <p>Bij mijn test kreeg ik <code>sam@example.org</code>. Open <a href="mail.py">mail.py</a>. Daar maakt <code>pipeline</code> een functie die tekst accepteert. Bij <code>herken(tekst)</code> gaat de hele zin naar het model. De lus houdt de groepen met het label EMAIL over. Bij nul treffers print het script niets. Probeer eens twee adressen in één zin.</p>
   <p>Met een chatmodel zou ik bijvoorbeeld vragen ‘Haal alle e-mailadressen uit het volgende bericht. Geef alleen een JSON-lijst terug, of [] als je er geen vindt.’ Dan moet mijn code het antwoord parsen en controleren of elk adres letterlijk in de invoer staat. Voor een eenvoudig, herkenbaar adres kan een gewone tekstzoekregel ook volstaan.</p>
-  <h2 id="namen">Waar staat de naam?</h2>
-  <p>Start met de vier mails uit het artikel. Met het tweede commando gebruik je je eigen invoer en pas je de tokenizer van het middelgrote model aan.</p>
-  <pre><code>uv run proef.py
-uv run proef.py --herstel --tekst "Vrijdag lukt niet. Kan het maandag? Groet, Sam"</code></pre>
-  <p>Zo ziet een deel van het tweede resultaat eruit bij <code>middel</code>.</p>
-  <pre><code>{"tekst": "Sam", "label": "PERSON",
- "begin": 43, "einde": 46, "score": 0.8379}</code></pre>
-  <p>Open <a href="proef.py">proef.py</a>. De functie <code>pipeline</code> laadt de tokenizer en het model. Met <code>aggregation_strategy="simple"</code> groepeert de bibliotheek opeenvolgende tokens. Probeer dezelfde opdracht zonder <code>--herstel</code> en vergelijk de beginpositie. Voor alle vier de mails kun je de <a href="resultaten.json">eerste run</a> en de <a href="herstel.json">aangepaste run</a> naast elkaar bekijken.</p>
-  <p>Wil je zelf de gevonden tekst vervangen? Voeg dit in de lus per mail toe, direct vóór <code>resultaten.append</code>, op dezelfde inspringdiepte. Door achteraan te beginnen blijven de posities van eerdere stukken geldig.</p>
-  <pre><code>bewerkt = mail
-for groep in reversed(gevonden):
-    links, rechts = groep["begin"], groep["einde"]
-    bewerkt = bewerkt[:links] + "[" + groep["label"] + "]" + bewerkt[rechts:]
-print(bewerkt)</code></pre>
-  <p>Controleer wat er overblijft. Ook met de aangepaste tokenizer kan het model tekens missen of te veel meenemen. Gebruik voor deze oefening korte fictieve berichten.</p>
+  <h2 id="namen">Telefoonnummers en adressen ophalen</h2>
+  <p>Met <a href="mail.py">mail.py</a> kan ik ook alle herkende velden opvragen. De optie <code>--alle</code> bepaalt welke resultaten mijn Python-code toont. Het model krijgt alleen de zin te zien.</p>
+  <pre><code>uv run mail.py --alle "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"</code></pre>
+  <pre><code>EMAIL sam@example.org
+PHONE 06-12345678
+ADDRESS Kerkstraat 12
+CITY Haarlem</code></pre>
+  <p>Wil je alleen telefoonnummers? Vervang in de lus <code>"EMAIL"</code> door <code>"PHONE"</code> en draai het commando zonder <code>--alle</code>. Met <code>aggregation_strategy="simple"</code> voegt de bibliotheek bij elkaar horende tokens samen. Met de twee posities kan ik de gevonden waarde letterlijk uit het oorspronkelijke bericht knippen.</p>
   <h2 id="sentiment">Wat als mijn mail neutraal is?</h2>
   <p>In <a href="sentiment.py">sentiment.py</a> gebruik ik <a href="https://huggingface.co/DTAI-KULeuven/robbert-v2-dutch-sentiment">RobBERT voor sentimentanalyse</a>. Voorspel eerst eens wat je bij de derde zin verwacht.</p>
   <pre><code>uv run sentiment.py</code></pre>

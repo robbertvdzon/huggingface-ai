@@ -1,4 +1,5 @@
 :root {
+  --gutter: clamp(1rem, 4vw, 4rem);
   --ink: #172f39;
   --green: #136254;
   --line: #d7d9ca;
@@ -13,7 +14,7 @@ body, figure { margin: 0; }
 a { color: var(--green); text-underline-offset: .21em; }
 a:hover { text-decoration-thickness: 2px; }
 header, footer {
-  padding: 1.15rem max(5%, (100% - 1180px)/2);
+  padding: 1.15rem var(--gutter);
   border-bottom: 1px solid var(--line);
   font-size: .88rem;
   font-weight: 650;
@@ -30,56 +31,19 @@ h1 { margin: 0 0 1.6rem; font-size: clamp(2.6rem, 5vw, 4.3rem); }
 h1 em { color: var(--green); }
 h2 { margin: 2.8rem 0 1.2rem; font-size: clamp(2rem, 4vw, 2.8rem); }
 h3 { margin: 2rem 0 .75rem; font-size: 1.55rem; }
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 5%;
-  width: min(90%, 1180px);
-  margin: auto;
-  padding: 4rem 0 3rem;
-  border-bottom: 1px solid var(--line);
-}
-.hero p { line-height: 1.57; }
-.demo { text-align: center; min-width: 0; }
-.mail { position: relative; isolation: isolate; padding: 0 8% 12%; margin-bottom: 1.6rem; }
-.envelope {
-  position: absolute;
-  inset: 20% 1% 0;
-  background: #d69535;
-  border-radius: 10px;
-}
-.envelope { z-index: -1; transform: rotate(3deg); box-shadow: 0 16px 24px #754b161c; }
-.mail::after {
-  content: "";
-  position: absolute;
-  inset: 20% 1% 0;
-  transform: rotate(3deg);
-  border-radius: 10px;
-  background: linear-gradient(155deg, #f8b33d 60%, #ffd375 60%);
-  clip-path: polygon(0 0, 9% 12%, 9% 75%, 50% 88%, 92% 70%, 92% 12%, 100% 0, 100% 100%, 0 100%);
-}
-.sheet {
-  background: var(--white);
-  border: 1px solid #e8dfcb;
-  border-radius: 5px;
-  box-shadow: 0 8px 26px #4937211c;
-  text-align: left;
-  padding: 8% 7% 13%;
-  transform: rotate(-2deg);
-  font: clamp(1.13rem, 2vw, 1.65rem)/1.56 Georgia, serif;
-  overflow-wrap: anywhere;
-}
-.subject { font: 600 .85rem system-ui; color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: .85rem; margin-bottom: 1.2rem; }
+main { padding-inline: var(--gutter); }
+.hero { padding-block: 3rem 1rem; border-bottom: 1px solid var(--line); }
+.hero p { font-size: 1.08rem; }
 mark { background: #ffdd87; color: var(--ink); }
-.switch:not([hidden]) { display: inline-flex; border: 1px solid var(--green); border-radius: 6px; overflow: hidden; }
-button, select { font: inherit; color: inherit; cursor: pointer; }
-button { padding: .55rem .85rem; background: transparent; border: 0; font-size: .83rem; font-weight: 600; }
-button[aria-pressed=true], .cta { background: var(--green); color: white; }
-button:focus-visible { outline: 3px solid #da8c27; outline-offset: -3px; }
+.cta { background: var(--green); color: white; }
+select, input { font: inherit; color: inherit; }
+.keuze { margin: 1.6rem 0; padding: 1.5rem; border-left: 4px solid var(--green); background: #e4eee6; }
+.keuze select { display: inline-block; margin: 0 .4rem; width: min(28rem, 100%); }
+.voorbeeld { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.voorbeeld dd { font: 1.35rem/1.35 Georgia, serif; margin: .4rem 0; }
 figcaption, small { font-size: .82rem; color: #435960; }
 figcaption { margin-top: .75rem; }
-article { width: min(90%, 750px); margin: 3rem auto 5rem; overflow-wrap: anywhere; }
+article { margin: 3rem 0 5rem; overflow-wrap: anywhere; }
 li { margin-bottom: .8rem; }
 ol, ul { padding-left: 1.45rem; }
 li::marker { color: var(--green); font-weight: bold; }
@@ -91,29 +55,29 @@ dt { font-weight: bold; color: var(--green); }
 dd { margin: .1rem 0 1rem; }
 code { font: .9em/1.6 ui-monospace, monospace; }
 pre { background: var(--ink); color: #fff9e7; padding: 1.25rem; border-radius: 7px; white-space: pre-wrap; overflow-wrap: anywhere; }
-details, #vergelijk { background: #e4eee6; border-left: 4px solid var(--green); padding: 1.35rem; margin: 1.7rem 0; }
+details { background: #e4eee6; border-left: 4px solid var(--green); padding: 1.35rem; margin: 1.7rem 0; }
 summary, label { font-weight: 650; cursor: pointer; }
 select { display: block; max-width: 100%; padding: .4rem; margin-top: .5rem; background: white; border-radius: .3rem; }
-#vergelijk h3 { font-size: 1.2rem; margin: 1.5rem 0 .4rem; }
-#vergelijk p { margin: 0; }
 .cta { display: inline-block; padding: .8rem 1.3rem; border-radius: 6px; text-decoration: none; margin-top: 1rem; }
 @media (max-width: 850px) {
   .hero { display: block; padding: 2.2rem 0; }
-  .demo { max-width: 480px; margin: 2.3rem auto 0; }
+  .voorbeeld { grid-template-columns: 1fr; gap: .75rem; }
+  .keuze { padding: 1rem; }
+  .keuze select { display: block; margin: .6rem 0; font-size: .9rem; }
   header, nav { gap: .8rem; font-size: .8rem; }
-  button { padding: .55rem .46rem; font-size: .74rem; }
+
   th, td { padding: .55rem .34rem; font-size: .8rem; }
-  table { min-width: 440px; }
+
 }
 .scherm { margin: 2rem auto; }
-.scherm img { max-width: 100%; display: block; margin: auto; border: 1px solid var(--line); cursor: zoom-in; }
-.scherm figcaption { max-width: 620px; margin-inline: auto; }
+.scherm img { max-width: 100%; display: block; border: 1px solid var(--line); cursor: zoom-in; }
+
 .route { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; padding: 1rem 0; }
 .route a { font-weight: 650; }
 article section[id] { scroll-margin-top: 1rem; }
 blockquote { margin: 1.5rem 0; border-left: 4px solid #d69535; padding: 1rem 1.4rem; background: var(--white); font: 1.2rem/1.5 Georgia, serif; }
 nav a[aria-current] { text-decoration: underline; }
 @media (max-width: 520px) {
-  table { min-width: 0; table-layout: fixed; }
+  table { table-layout: fixed; }
   th, td { padding-inline: .23rem; hyphens: auto; }
 }

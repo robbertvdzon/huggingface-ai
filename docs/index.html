@@ -4,66 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoe vind ik een AI-model op Hugging Face? · Robbert van der Zon</title>
-  <meta name="description" content="Van een Nederlandse klantmail naar twee lokale modellen. Zoek mee op Hugging Face, lees een modelkaart en vergelijk de uitkomsten.">
+  <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters en diensten van Hugging Face kennen en vergelijk hosting in de VS en Europa.">
   <link rel="stylesheet" href="stijl.css">
   <script defer src="proef.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
-  <nav aria-label="In dit artikel">
+  <nav aria-label="Blog">
+    <a href="./" aria-current="page">Artikel</a>
     <a href="taken.html">Welke taak?</a>
-    <a href="#zoeken">Zoeken</a>
-    <a href="#modelkaart">Modelkaart</a>
-    <a href="#beeld">Beeldherkenning</a>
-    <a href="#archief">Knowledge graph</a>
-    <a href="delen.html">Delen en hosten</a>
-    <a href="zelf.html">Zelf aan de slag ↗</a>
+    <a href="zelf.html">Zelf aan de slag</a>
+    <a href="./#diensten">Diensten</a>
+    <a href="./#onafhankelijk">Europa</a>
+    <a href="delen.html">Model delen</a>
+    <a href="delen.html#hosting">Hosting</a>
   </nav>
 </header>
 <main>
   <section class="hero">
     <div>
-      <h1>Hoe vind ik een AI-model op <em>Hugging Face?</em></h1>
+      <h1>Hoe vind ik een AI‑model op <em>Hugging Face?</em></h1>
       <p>Als je voor een bepaalde usecase een AI-model wilt gebruiken, dan is het handig om uit te zoeken welk model hiervoor het meest geschikt is. In plaats van zomaar altijd het frontiermodel te gebruiken, zijn er wellicht modellen die specifiek gemaakt zijn voor die taak.</p>
       <p>Hugging Face is een site waar al die modellen beschreven staan. Ik kende Hugging Face wel, maar ik begreep nooit hoe ik daar het beste modellen kon zoeken en wat Hugging Face verder allemaal te bieden heeft. Ik ben dat eens gaan uitzoeken en de resultaten staan in deze blog.</p>
     </div>
-    <figure class="demo" id="demo">
-      <div class="mail">
-        <div class="envelope" aria-hidden="true"></div>
-        <div class="sheet">
-          <div class="subject">Re: afspraak monteur</div>
-          <div id="voorbeeld">Ik ben Sam Jansen. Kan de monteur vrijdag komen? Mail me op sam@example.org.</div>
-        </div>
-      </div>
-      <div class="switch" hidden>
-        <button type="button" aria-pressed="false">Origineel</button>
-        <button type="button" aria-pressed="true">Herkend</button>
-        <button type="button" aria-pressed="false">Afgeschermd</button>
-      </div>
-      <figcaption id="uitleg" aria-live="polite">Een fictieve mail aan de reparatiedienst.</figcaption>
-    </figure>
   </section>
   <article>
-    <h2>Wat wil ik eigenlijk terugkrijgen?</h2>
-    <p>Voor mijn <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">vorige blog</a> had ik een fictieve reparatiedienst bedacht. Binnenkomende mails moesten naar de juiste afdeling. Stel dat ik nu een paar van die mails wil gebruiken in een bugreport. Dan wil ik eerst weten waar de persoonsgegevens staan, zodat ik die kan weghalen.</p>
-    <p>Mijn eerste ingeving zou zijn om de mail aan een chatmodel te geven met de vraag om de persoonsgegevens te vervangen. Maar ik wil ook kunnen controleren dat de rest van de mail letter voor letter hetzelfde blijft. Als ik de begin- en eindposities van alle namen en e-mailadressen krijg, kan ik het vervangen zelf in een paar regels code doen.</p>
-    <p>Zo kwam ik erachter waarom ik op Hugging Face telkens bij de verkeerde modellen uitkwam. Ik zocht op wat ik erin stopte. Dat was in alle gevallen een mail. Het verschil zit hier in wat ik eruit wil krijgen.</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Mijn vraag over dezelfde mail</th><th>Gewenste uitvoer</th><th>Task op Hugging Face</th></tr></thead>
-        <tbody>
-          <tr><td>Waar moet hij heen?</td><td>Planning</td><td><a href="https://huggingface.co/tasks/text-classification">Text Classification</a></td></tr>
-          <tr><td>Waar staat een naam?</td><td>Sam Jansen, positie 7 tot 17 (exclusief)</td><td><a href="https://huggingface.co/tasks/token-classification">Token Classification</a></td></tr>
-          <tr><td>Kun je een antwoord opstellen?</td><td>Beste Sam, we kijken even of…</td><td><a href="https://huggingface.co/tasks/text-generation">Text Generation</a></td></tr>
-          <tr><td>Welke andere mail lijkt hierop?</td><td>Een score per paar mails</td><td><a href="https://huggingface.co/tasks/sentence-similarity">Sentence Similarity</a></td></tr>
-        </tbody>
-      </table>
+    <h2 id="modellen">Welke soorten AI-modellen zijn er en hoe vind ik ze?</h2>
+    <p>Als ik tijdens het programmeren AI gebruik, typ ik meestal een vraag en krijg ik een antwoord. Daardoor had ik bij een AI-model al snel een chatvenster in gedachten. Maar voor een zoekfunctie wil ik misschien alleen weten welke twee teksten op elkaar lijken. En op een foto wil ik kunnen aanwijzen waar de katten zitten.</p>
+    <p>Een <strong>generatief taalmodel</strong> schrijft bijvoorbeeld een antwoord op een mail. Een <strong>classifier</strong> kiest uit een vaste lijst afdelingen. Een <strong>embeddingmodel</strong> maakt een rij getallen waarmee ik vergelijkbare mails kan vinden. En een <strong>detectiemodel</strong> kan op een meegestuurde foto meerdere voorwerpen aanwijzen. Alleen voor dat eerste voorbeeld zou ik hier een prompt schrijven.</p>
+    <p>Op <a href="https://huggingface.co/models">Hugging Face Models</a> begin ik bij <strong>Tasks</strong>. Dat zijn de taken waarvoor je modellen kunt zoeken. Kies hieronder wat je wilt bouwen. Je ziet meteen wat je aan het model meegeeft en wat je code terugkrijgt.</p>
+    <div class="keuze">
+      <label for="taak">Ik wil…</label>
+      <select id="taak">
+        <option value="token-classification">contactgegevens uit een mail halen</option>
+        <option value="text-classification">een mail naar een afdeling sturen</option>
+        <option value="sentence-similarity">vergelijkbare vragen vinden</option>
+        <option value="fill-mask">een ontbrekend woord invullen</option>
+        <option value="text-generation">code laten aanvullen</option>
+        <option value="object-detection">objecten op een foto aanwijzen</option>
+        <option value="automatic-speech-recognition">een interview uitschrijven</option>
+        <option value="tabular-regression">het aantal voertuigen schatten</option>
+      </select>
+      <div aria-live="polite">
+        <dl class="voorbeeld">
+          <div><dt>Invoer</dt><dd id="invoer">Mail naar sam@example.org</dd></div>
+          <div><dt>Voorbeeld van de uitvoer</dt><dd id="uitvoer">EMAIL · sam@example.org</dd></div>
+        </dl>
+        <a id="filter" href="https://huggingface.co/models?pipeline_tag=token-classification">Zoek op Token Classification →</a>
+      </div>
     </div>
-    <p>Dit zijn vier mogelijkheden voor één mail. Wat kies je voor een historische foto, een code-editor of een voorspelling van het verkeer? <a href="taken.html">Bekijk het overzicht van taken met invoer, uitvoer en werkende voorbeelden</a>.</p>
-    <p>Bij <strong>Token Classification</strong> krijgt elk stukje tekst, een token, een label. Zo kan het model aangeven dat ‘Sam’ het begin van een naam is en ‘Jansen’ bij diezelfde naam hoort. Het herkennen van zulke namen, plaatsen en andere gegevens heet <em>Named Entity Recognition</em>. Vandaar dat je bij veel modellen de afkorting <strong>NER</strong> ziet.</p>
+    <p>Een taak zegt iets over de uitvoer. De architectuur vertelt hoe het model is opgebouwd. Een chatmodel kan op verzoek een afdeling <em>schrijven</em>. Een classifier berekent voor elke afdeling een score. Met beide kan ik een mail doorsturen, maar de code die het antwoord verwerkt is anders. <a href="taken.html">Bekijk alle 19 voorbeelden, van beeldherkenning tot het voorspellen van verkeer</a>.</p>
+    <nav class="route" aria-label="Verder lezen"><a href="#zoeken">Filters</a><a href="#modelkaart">Modelkaart</a><a href="#proef">Contactgegevens</a><a href="#beeld">Beeldherkenning</a><a href="#archief">Knowledge graph</a><a href="#diensten">Diensten</a><a href="#onafhankelijk">Europese alternatieven</a><a href="#hosting">Hosting</a></nav>
 
     <h2 id="zoeken">Hoe kom ik bij een Nederlands model?</h2>
+    <p>Voor mijn <a href="https://robbertvdzon.github.io/reparatiedienst-ai/">blog over finetunen</a> bedacht ik een reparatiedienst. Stel dat ik nu een klantmail als voorbeeld in een bugreport wil zetten. Waar staan de naam en het e-mailadres? Bij <strong>Token Classification</strong> krijgt elk stukje tekst, een token, een label. Zo kan het model aangeven dat ‘Sam’ het begin van een naam is en ‘Jansen’ bij diezelfde naam hoort. Het herkennen van zulke gegevens heet <em>Named Entity Recognition</em>, afgekort NER.</p>
     <p>Open <a href="https://huggingface.co/models">Models</a>. Boven de resultaten zit het zoekveld <strong>Filter by name</strong>. Daar heb ik weinig aan zolang ik nog geen modelnaam ken. Ik begin bij de filters.</p>
     <ol>
       <li>Kies <strong>Tasks</strong>, eventueel via <strong>Add filters</strong>. Typ in het zoekveld voor taken <code>token</code> en kies <strong>Token Classification</strong>. Je vindt die taak ook onder Natural Language Processing. <a href="https://huggingface.co/models?pipeline_tag=token-classification">Bekijk de modellen voor deze taak</a>.</li>
@@ -87,10 +82,11 @@
       <dt>Token Classification</dt><dd>De taak waarvoor deze versie getraind is. Onder <strong>Use this model</strong> vind je de bijbehorende voorbeeldcode.</dd>
       <dt>Transformers</dt><dd>De bibliotheek van Hugging Face die ik in Python kan gebruiken om het model te laden en uit te voeren.</dd>
       <dt>Safetensors</dt><dd>Het bestandsformaat waarin de getrainde gewichten staan. Onder <strong>Files</strong> vind je <code>model.safetensors</code>.</dd>
-      <dt>roberta</dt><dd>De architectuur. In het onderdeel <strong>Model tree</strong> staat met welk basismodel de maker is begonnen. En daar zag ik een bekende naam staan.</dd>
+      <dt>roberta</dt><dd>De architectuur. In het onderdeel <strong>Model tree</strong> staat met welk basismodel de maker is begonnen.</dd>
     </dl>
-    <h3>Hé, dat is RobBERT!</h3>
-    <p>Ik had <a href="https://huggingface.co/DTAI-KULeuven/robbert-2023-dutch-base">RobBERT-2023</a> ook geprobeerd voor de reparatiedienst. Alleen staat er bij dat model <strong>Fill-Mask</strong>. Dan geef je het bijvoorbeeld ‘De monteur komt &lt;mask&gt; langs’ en laat je het ontbrekende stukje voorspellen. Hoe kan hetzelfde basismodel nu ineens namen herkennen?</p>
+    <h3>Fill-Mask · Welk woord ontbreekt er?</h3>
+    <p>Bij <a href="https://huggingface.co/models?pipeline_tag=fill-mask&amp;language=nl">Tasks → Fill-Mask en Languages → Dutch</a> kom ik een model tegen dat toevallig mijn voornaam heeft. Dat vind ik als Robbert natuurlijk leuk. <a href="https://huggingface.co/DTAI-KULeuven/robbert-2023-dutch-base">RobBERT-2023</a> hoort ook bij de sterke Nederlandstalige modellen in de BERT-familie. Op DUMB, een verzameling Nederlandse taaltests, rapporteerden de makers 2,9 punten winst op RobBERT-v2 en 0,9 op de versie uit 2022.</p>
+    <p>Bij Fill-Mask geef ik bijvoorbeeld <code>De monteur komt &lt;mask&gt; langs.</code> Het model geeft mogelijke invullingen met een score. Het kijkt daarbij ook naar de woorden na het gat. Hoe komt het dan dat LokaalHub ditzelfde basismodel gebruikt om namen aan te wijzen?</p>
     <p>RobBERT leest een zin en berekent voor ieder token een reeks getallen. De woorden eromheen tellen mee. Neem ‘Ik bel <strong>Roos</strong>’ en ‘Ik koop een <strong>roos</strong>’. In de eerste zin gaat het waarschijnlijk om een persoon. Welke vraag je aan die getallen stelt, hangt af van de laatste laag van het netwerk.</p>
     <p>In mijn <a href="https://robbertvdzon.github.io/fizzbuzz-ai/berekening.html">FizzBuzz-model</a> had die laag vier uitgangen. Bij de reparatiedienst waren dat zes scores voor de hele mail, één per afdeling. LokaalHub heeft RobBERT verder getraind met een laag die <strong>voor elk token opnieuw</strong> scores berekent. Dat is precies wat ik nodig heb om iets in de mail aan te wijzen.</p>
     <p>Kijk eens in <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel/blob/main/config.json">Files → config.json</a> bij <code>id2label</code>. Daar staat welke betekenis de programmeur aan ieder uitgangsnummer moet geven.</p>
@@ -100,41 +96,23 @@
     </figure>
 
     <p><code>B</code> staat voor het begin van een naam, <code>I</code> voor het vervolg en <code>O</code> voor tekst buiten de herkende groepen. Met 23 soorten gegevens kom je zo op 2 × 23 + 1 = 47 uitgangen. De voorbeeldcode voegt de stukjes weer samen tot bijvoorbeeld ‘Sam Jansen’.</p>
-    <h3>Wat zet ik in de prompt als ik alleen e-mailadressen wil?</h3>
-    <p>Bij dit model laat ik de prompt helemaal weg. Ik geef de letterlijke mail als invoer. Het model heeft tijdens het trainen al geleerd welke soorten gegevens het kan aanwijzen. Mijn code kiest achteraf wat ik wil gebruiken.</p>
-    <pre><code>tekst = "Mail me op sam@example.org."
-for groep in herken(tekst):
-    if groep["entity_group"] == "EMAIL":
-        print(tekst[groep["start"]:groep["end"]])</code></pre>
-    <p>Met de tokenizerinstelling uit de proef hieronder kreeg ik <code>sam@example.org</code> terug. Voor een nieuw label als WERKBON heeft het geen zin om alleen de tekst in de <code>if</code> te veranderen. Daarvoor moet het model die uitgang hebben. Bij <a href="taken.html#archief">GLiNER</a> kun je juist bij iedere aanroep een lijst met gezochte begrippen meegeven.</p>
-    <p><a href="zelf.html#email">Voer het volledige voorbeeld uit</a> of bekijk <a href="delen.html">hoe je een eigen mailfilter op de Hub zet</a>.</p>
+    <h2 id="proef">Hoe haal ik een e-mailadres, telefoonnummer en adres uit tekst?</h2>
+    <p>Welke prompt geef ik hiervoor mee? Bij dit model laat ik de prompt helemaal weg. Ik geef de tekst rechtstreeks aan de functie die het model aanroept. Dit is de fictieve zin die ik met <code>nl-lokaal-middel</code> heb getest.</p>
+    <blockquote>Mail naar <mark>sam@example.org</mark> of bel <mark>06-12345678</mark> voor een afspraak op <mark>Kerkstraat 12</mark> in <mark>Haarlem</mark></blockquote>
+    <p>Het model wijst de stukjes aan. De bibliotheek voegt de tokens samen en geeft per groep het label en de posities terug. Met die posities haal ik de originele tekst op.</p>
+    <pre><code>for groep in herken(tekst):
+    waarde = tekst[groep["start"]:groep["end"]]
+    print(groep["entity_group"], waarde)</code></pre>
+    <pre><code>EMAIL sam@example.org
+PHONE 06-12345678
+ADDRESS Kerkstraat 12
+CITY Haarlem</code></pre>
+    <p>Voor een adresveld kan ik nu straat en plaats combineren. Wil ik alleen de e-mailadressen, dan kies ik in de lus de groepen waarvoor <code>groep["entity_group"] == "EMAIL"</code>. <a href="zelf.html#email">Probeer dit met je eigen tekst</a>.</p>
     <details>
       <summary>Waar passen Qwen en die andere architecturen hierin?</summary>
       <p>Bij Transformers kom je vaak drie bouwvormen tegen. Een <strong>encoder</strong> zoals RobBERT kan voor elk woord naar links en rechts kijken. Een <strong>decoder</strong> zoals Qwen2.5 voorspelt steeds het volgende token. Bij een <strong>encoder-decoder</strong> zoals T5 verwerkt de encoder de invoer en schrijft de decoder de uitvoer, bijvoorbeeld een vertaling.</p>
       <p>Je kunt Qwen ook vragen een afdeling te schrijven. Dan los je met tekstgeneratie een classificatieprobleem op. Dat verklaart waarom de taakfilter maar een deel van de mogelijke oplossingen laat zien. <a href="https://huggingface.co/learn/llm-course/chapter1/6">Meer over de drie bouwvormen</a>.</p>
     </details>
-    <h2 id="proef">Twee modellen, vier mails en een losse S</h2>
-    <p>Ik heb <a href="https://huggingface.co/LokaalHub/nl-lokaal-klein">nl-lokaal-klein</a> en <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">nl-lokaal-middel</a> lokaal op de CPU gedraaid. Klein is ongeveer 177 MB en middel 473 MB. Op de Nederlandse validatieset van de makers scoort middel hoger. Ik was benieuwd wat ik terug zou krijgen als ik er een paar zelfbedachte mails doorheen haalde.</p>
-    <div id="vergelijk" hidden>
-      <label for="mailkeuze">Probeer een andere mail</label>
-      <select id="mailkeuze">
-        <option>Afspraak met Sam</option>
-        <option>Alleen een voornaam</option>
-        <option>Een werkbonnummer</option>
-        <option>Adres en telefoonnummer</option>
-      </select>
-      <div aria-live="polite">
-        <section id="klein"><h3>nl-lokaal-klein</h3><p></p><small></small></section>
-        <section id="middel"><h3>nl-lokaal-middel</h3><p></p><small></small></section>
-      </div>
-    </div>
-    <p>Hierboven zie je de opgeslagen <a href="resultaten.json">uitkomsten van de proef</a>. De gekleurde stukjes zijn precies de tekens die mijn code zou vervangen. Kijk eens naar het begin van de naam bij het middelgrote model. De S blijft staan! En als ik het e-mailadres vervang, houd ik ook daar een losse s over.</p>
-    <p>Had het model nou echt ‘am Jansen’ als naam herkend? Om dat uit te zoeken heb ik de tokenizer bekeken. Die knipt een tekst in stukjes en houdt bij waar die in de oorspronkelijke tekst staan. Het token voor ‘Sam’ was compleet. Alleen begon de opgegeven positie bij 8. Als ik vanaf nul tel, staat de S op positie 7.</p>
-    <pre><code>mail[8:18]  →  'am Jansen.'
-mail[7:18]  →  'Sam Jansen.'</code></pre>
-    <p>Ik heb voor <strong>middel</strong> de optie <code>trim_offsets=False</code> meegegeven aan de tokenizer. De eerste letter kwam terug. De scores bleven gelijk. De punt achter Jansen verdwijnt nog steeds als ik de naam vervang. Dat was me ontgaan als ik alleen naar het label PERSON had gekeken. <a href="herstel.json">Bekijk alle posities na de aanpassing</a>.</p>
-    <p>Vier mails zijn genoeg om deze fout te vinden. Om te beslissen welk model ik zou inzetten, zou ik op een grotere set vooraf markeren wat er precies weg moet. Ik zou zowel tellen hoeveel persoonsgegevens blijven staan als hoeveel gewone tekst verdwijnt. Denk ook aan het werkbonnummer uit de derde mail. Beide modellen laten het staan. Als je daarmee een klant kunt opzoeken, moet je daar zelf een regel voor maken.</p>
-
     <h2>Wat kan ik nog meer met een model zonder chat?</h2>
     <p>Ik wil bijvoorbeeld alle mails vinden die over het verzetten van een afspraak gaan. Een klant schrijft ‘Kan de monteur een dag later komen?’ Geen van de woorden ‘afspraak’ of ‘verzetten’ komt erin voor. Toch wil ik die mail bovenaan zien.</p>
     <p>Daarvoor kan ik een <strong>embeddingmodel</strong> gebruiken. Dat zet een tekst om in een lijst getallen, een vector. Ik laat hetzelfde model de mails en mijn zoekvraag omzetten. Vervolgens kan ik met een berekening bepalen welke vector het meest op die van mijn vraag lijkt. Die berekening kan ik gewoon in mijn eigen applicatie uitvoeren.</p>
@@ -173,23 +151,53 @@ opening ── jaar ────────────► 1924</code></pre>
       <p><a href="taken.html#archief">Draai de GLiNER-proef zelf en bekijk hoe ik de relaties en bronnen zou controleren</a>.</p>
     </section>
 
-    <h2>En de rest van Hugging Face?</h2>
-    <p>Ik herken inmiddels drie plekken waar ik als developer iets aan heb.</p>
-    <ul>
-      <li><a href="https://huggingface.co/models">Models</a> bevat de gewichten, configuratie en voorbeeldcode. Bij <strong>Files</strong> kun je net als in Git een specifieke revisie kiezen. In mijn proef leg ik die vast zodat ik later dezelfde modellen kan laden.</li>
-      <li><a href="https://huggingface.co/datasets">Datasets</a> bevat verzamelingen voorbeelden. Via de link op de modelkaart kun je vaak achterhalen welke data de maker gebruikte. Bekijk in de <a href="https://huggingface.co/docs/hub/datasets-viewer">Dataset Viewer</a> enkele rijen. Lijken de teksten op jouw klantmails? Welke gegevens zijn als één geheel gemarkeerd?</li>
-      <li><a href="https://huggingface.co/spaces">Spaces</a> bevat apps en demo’s. Zoek bijvoorbeeld op <a href="https://huggingface.co/spaces?search=ner">NER</a> om te zien hoe anderen de resultaten op het scherm tonen. Voor zo’n online demo gebruik ik verzonnen gegevens.</li>
-    </ul>
-    <h2 id="hosting">Hoe gebruik ik een model zonder eigen server?</h2>
-    <p>Mijn laptop staat ’s nachts uit. Wat gebeurt er dan als er om drie uur een mail binnenkomt? Als een aanbieder mijn model al draait, kan ik vanuit de applicatie een API aanroepen. Op de modelkaart zie ik dat bij <strong>Inference Providers</strong>. Voor mijn eigen getrainde mailfilter kan ik bij Hugging Face een <strong>Inference Endpoint</strong> aanmaken.</p>
-    <p>Voor het archief van Heemskerk zou ik het anders aanpakken. Ik kan alle artikelen in één keer laten verwerken met <strong>Hugging Face Jobs</strong>. Daarna kan de site de opgeslagen gegevens opvragen. De volgende nacht hoeft de job alleen de nieuwe en gewijzigde artikelen te verwerken.</p>
-    <p>Kan ik dat ook in Europa laten draaien en per seconde betalen? Voor mijn mailrouter kan ik een container in Amsterdam starten. Voor het archief kan ik daar een tijdelijke taak plannen. <a href="delen.html#europa">Bekijk de opties in Amsterdam en Frankfurt en reken uit wat een uur verwerking kost</a>.</p>
-    <h3 id="onafhankelijk">Wat als ik geen Amerikaanse diensten meer kan gebruiken?</h3>
-    <p>Stel dat mijn mailrouter in Amsterdam draait en bij iedere start zijn gewichten van Hugging Face haalt. Zolang hij draait, lijkt alles in orde. Maar wat gebeurt er als de container vannacht stopt en morgenochtend opnieuw moet beginnen? <a href="delen.html#onafhankelijk">Zo zou ik een Europese uitwijkroute voor de mailrouter en het HKH-archief testen</a>.</p>
-    <p><a href="delen.html#hosting">Vergelijk vijf hostingopties, bereken de maandkosten en bekijk de API-aanroep voor de mailrouter</a>.</p>
+    <h2 id="diensten">Wat biedt Hugging Face nog meer?</h2>
+    <p>Stel dat ik de mailrouter uit mijn vorige blog samen met een collega wil verbeteren. We willen dezelfde voorbeelden gebruiken, onafhankelijk van elkaar een nieuwe versie trainen en daarna kunnen terugvinden welk model het beste werkte. Daarvoor kan ik op de Hub verschillende soorten repositories en diensten combineren.</p>
+    <h3>Modellen en trainingsdata beheren</h3>
+    <p>In <a href="https://huggingface.co/models">Models</a> zet ik de gewichten, tokenizer en configuratie van mijn mailrouter. In de modelkaart beschrijf ik de zes afdelingen, de volgorde van de scores en de testresultaten. Met het revisienummer kan mijn collega precies dezelfde versie laden. <a href="delen.html">Zo publiceer ik een eigen model</a>.</p>
+    <p>In <a href="https://huggingface.co/datasets">Datasets</a> zet ik de fictieve mails met hun labels. Met de <a href="https://huggingface.co/docs/hub/datasets-viewer">Dataset Viewer</a> kan mijn collega in de browser door de rijen bladeren. Ik zou eerst controleren of een mail over een mislukte reparatie bij Nazorg staat en of dezelfde voorbeelden ook in de eindtest voorkomen.</p>
+    <p>Voor alle tijdelijke bestanden die een training oplevert, zoals een tussenstand na elke honderd stappen, zijn er <a href="https://huggingface.co/docs/hub/storage-buckets">Storage Buckets</a>. Ik kan die synchroniseren met een lokale map. Alleen de gekozen tussenstand gaat als nieuwe modelversie naar de Hub.</p>
+    <h3>Trainen en testen met Jobs</h3>
+    <p>Met <a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a> kan ik mijn trainingsscript op een machine met een GPU laten uitvoeren. Ik kies de hardware, geef het startcommando mee en laat het script de uitkomst opslaan. Een tweede job kan beide routers dezelfde duizend testmails voorleggen. Bij elke versie wil ik ook de verkeerd ingedeelde mails bewaren. Dan zie ik of het model bijvoorbeeld vaker een klacht aanziet voor een nieuwe reparatie.</p>
+    <h3>Een demo maken met Spaces</h3>
+    <p>Voor een collega van Planning maak ik een <a href="https://huggingface.co/docs/hub/spaces-sdks-gradio">Gradio Space</a>. De collega plakt een fictieve mail in een tekstvak en krijgt de zes scores te zien. Onderstaande functie gebruikt de eerder geladen classifier. In een Space zet je ook de code die het model laadt in <code>app.py</code> en de benodigde libraries in <code>requirements.txt</code>.</p>
+    <pre><code>import gradio as gr
+
+def afdelingen(mail):
+    scores = routeer(mail, top_k=None)
+    return {item["label"]: item["score"] for item in scores}
+
+gr.Interface(fn=afdelingen, inputs="text", outputs="label").launch()</code></pre>
+    <h3>Onderzoek verzamelen en samenwerken</h3>
+    <p>Via <a href="https://huggingface.co/papers">Papers</a> kan ik bij een onderzoek de bijbehorende modellen en datasets vinden. Met <a href="https://huggingface.co/docs/hub/collections">Collections</a> zet ik de publicatie, het basismodel, de dataset en onze demo op één pagina. Onder de naam van een <a href="https://huggingface.co/docs/hub/organizations">organisatie</a> kunnen collega’s samen repositories beheren. In de Community-tab kunnen we een verkeerd ingedeelde voorbeeldmail bespreken.</p>
+    <p>Voor gebruik vanuit een applicatie biedt Hugging Face twee routes. Bij <strong>Inference Providers</strong> kies ik een model dat een aanbieder al draait. Met <strong>Inference Endpoints</strong> kan ik een eigen versie als API laten draaien. Verderop vergelijk ik die routes met OpenRouter en Europese hosting.</p>
+
+    <h2 id="onafhankelijk">Zijn er Europese alternatieven?</h2>
+    <p>Ik zou per onderdeel kiezen. Een catalogus helpt mij een model te vinden. Om dat model over een jaar opnieuw te kunnen starten, wil ik ook de bestanden en de bijbehorende code zelf bewaren.</p>
+    <table>
+      <thead><tr><th>Hugging Face</th><th>Europees alternatief</th><th>Hoe ik het zou gebruiken</th></tr></thead>
+      <tbody>
+        <tr><td>Models</td><td><a href="https://www.aiodp.ai/">AI-on-Demand</a> en eigen opslag</td><td>Modellen zoeken in de Europese catalogus. Per versie de gewichten, tokenizer, licentie en modelkaart bewaren.</td></tr>
+        <tr><td>Datasets en Dataset Viewer</td><td><a href="https://zenodo.org/">Zenodo bij CERN</a> en een eigen viewer</td><td>Een openbare onderzoeksdataset met een vaste identificatie publiceren. Voor het filteren van de mails bouw ik zelf een tabel.</td></tr>
+        <tr><td>Storage Buckets</td><td><a href="https://www.scaleway.com/en/docs/object-storage/faq/">Scaleway Object Storage</a></td><td>Tussenstanden en testuitkomsten in een eigen bucket zetten.</td></tr>
+        <tr><td>Jobs en training</td><td><a href="https://www.scaleway.com/en/developers/api/serverless-jobs">Scaleway Jobs</a> of <a href="https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-training-build-use-custom-image">OVHcloud AI Training</a></td><td>’s Nachts archiefpassages verwerken of een trainingscontainer op een GPU starten.</td></tr>
+        <tr><td>Spaces</td><td><a href="https://www.scaleway.com/en/developers/api/serverless-containers">Scaleway Serverless Containers</a></td><td>Dezelfde Gradio-app als container uitrollen. Ik regel zelf wie de demo mag openen.</td></tr>
+        <tr><td>Papers en Collections</td><td><a href="https://explore.openaire.eu/">OpenAIRE Explore</a> en een eigen projectpagina</td><td>Publicaties en data zoeken, de geselecteerde bronnen met toelichting bij elkaar zetten.</td></tr>
+        <tr><td>Organisaties en Community</td><td><a href="https://forgejo.org/">Forgejo op Europese infrastructuur</a></td><td>Teamrechten, broncode, documentatie en discussies over testgevallen beheren.</td></tr>
+        <tr><td>Inference Providers</td><td><a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a></td><td>Een aangeboden model via een API aanroepen en per gebruik betalen.</td></tr>
+        <tr><td>Inference Endpoints</td><td><a href="https://www.scaleway.com/en/docs/generative-apis/faq/">Scaleway Dedicated Deployment</a> of een eigen container</td><td>Controleer welke modellen ondersteund worden. Voor mijn RobBERT-classifier kan ik ook zelf een HTTP-route maken.</td></tr>
+      </tbody>
+    </table>
+    <p>Bij Europese hosting controleer ik ook waar logs en back-ups terechtkomen en van welke diensten de installatie afhangt. <a href="delen.html#onafhankelijk">Zo test ik of de mailrouter zonder Amerikaanse diensten kan herstarten</a>.</p>
+
+    <h2 id="hosting">Modellen hosten in de VS en Europa</h2>
+    <p>Voor een chatmodel kan ik via de Amerikaanse aanbieder <a href="https://openrouter.ai/terms-of-service-enterprise">OpenRouter</a> met één API verschillende modellen aanroepen. OpenRouter stuurt een verzoek door naar een aanbieder van het gekozen model. Waar de berekening plaatsvindt hangt dus ook van die aanbieder af. <a href="zelf.html#openrouter">Bekijk het HTTP-verzoek voor een conceptantwoord</a>.</p>
+    <p>In Europa kan ik voor een vergelijkbare aanroep rechtstreeks terecht bij <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. Ik controleer eerst of de gewenste modelversie in de catalogus staat.</p>
+    <p>Voor de RobBERT-router heb ik zelf de gewichten en zes uitgangen bepaald. Ik kan de complete export op een Hugging Face Inference Endpoint in een beschikbare Amerikaanse of Europese regio zetten. Een andere optie is een container in Amsterdam. Voor de kennisgraaf zou ik de verwerking per batch plannen en de uitkomsten in PostgreSQL zetten.</p>
+    <p><a href="delen.html#hosting">Vergelijk hosting in de VS en Europa</a> · <a href="delen.html#kosten">Bereken de maandkosten</a> · <a href="delen.html#europa">Bekijk tarieven per seconde</a></p>
     <h3>Kan ik dit ook in Ollama draaien?</h3>
     <p>Als ik een chatmodel in Ollama wil proberen, kan ik bij <strong>Apps → Ollama</strong> zoeken. Bij een geschikt GGUF-model geeft <strong>Use this model → Ollama</strong> het commando. De twee modellen uit mijn proef roep ik rechtstreeks in Python aan met Transformers. Ik krijg dan de posities en labels als gegevens terug. <a href="https://huggingface.co/docs/hub/ollama">Uitleg van Hugging Face over Ollama</a>.</p>
-    <p>Ik begin nu met het opschrijven van het antwoord dat mijn code nodig heeft. Een afdeling, twee tekstposities of een rij getallen? Bij de eerste mail bleek zelfs één getal verschil genoeg om een letter van iemands naam te laten staan.</p>
+    <p>Ik begin nu met het opschrijven van het antwoord dat mijn code nodig heeft. Een afdeling, twee tekstposities of een rij getallen? Met die vraag weet ik nu veel sneller welk filter ik op Hugging Face moet kiezen.</p>
     <a class="cta" href="zelf.html">Probeer de voorbeelden zelf →</a>
   </article>
 </main>
