@@ -19,11 +19,36 @@
 <main>
 <article>
 <h1>Een werkbon inkorten</h1>
-<p class="soort">Samenvatten met een generatief model · Ollama en REST</p>
-<p>Je wilt uit een werkbon één zin voor de planning halen. Op Hugging Face kun je zoeken naar <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a>. Hier gebruik je een andere aanpak. Je vraagt <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> om de vervolgactie te formuleren. Dit is een algemeen multimodaal model.</p><h3>Eenmalig op je Mac</h3>
+<p class="soort">Summarization · OpenRouter of Ollama via REST</p>
+<p>De monteur kwam dinsdag langs. De klant wil donderdag teruggebeld worden. Welke dag moet de planning in de agenda zetten? Probeer dezelfde werkbon met een gespecialiseerd samenvattingsmodel en een algemeen taalmodel.</p>
+<p>Kies één van de twee routes. Beide gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h2>Via OpenRouter met ScaleDown Summarize</h2>
+<p>Op Hugging Face heet deze taak <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a>. OpenRouter biedt hiervoor <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> aan. Dit model is speciaal gemaakt om teksten in te korten. Op de modelpagina staat wat je per token betaalt. Gebruik de fictieve werkbon hieronder, want de tekst gaat naar OpenRouter en ScaleDown.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
+<h3>Wat moet de planning doen?</h3>
+<p>Geef in <code>system</code> aan wat er in de samenvatting moet staan. De werkbon zelf gaat in <code>user</code>.</p>
+<pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "scaledown/summarize",
+    "messages": [
+      {"role": "system", "content": "Schrijf alleen de afgesproken vervolgactie in één korte Nederlandse zin. Behoud de dag. Verzin geen tijdstip."},
+      {"role": "user", "content": "De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. De klant wil donderdag teruggebeld worden. Een nieuwe afspraak is nog niet gemaakt."}
+    ]
+  }' | jq -er '
+  if .error then error(.error.message)
+  else .choices[0].message.content
+  end'</code></pre>
+<p>Een goede samenvatting is bijvoorbeeld ‘Bel de klant donderdag terug.’ Controleer of het model van de terugbelafspraak per ongeluk een bezoek maakt of een tijdstip toevoegt.</p>
+<h2>Lokaal met Ollama en Qwen3.5</h2>
+<p><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> is een algemeen multimodaal model. Geef het dezelfde instructie en werkbon en vergelijk welke details beide modellen behouden.</p>
+<h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
-<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<p>Ollama laadt het model bij de eerste aanvraag.</p>
 <h3>De lokale REST-aanroep</h3>
 <p>De rol <code>system</code> bevat de instructie, <code>user</code> de werkbon. Met <code>stream: false</code> stuurt Ollama één antwoord terug.</p><pre class="terminal"><code>curl -fsS http://localhost:11434/api/chat \
   -H 'Content-Type: application/json' \

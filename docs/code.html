@@ -19,12 +19,34 @@
 <main>
 <article>
 <h1>Een regel code aanvullen</h1>
-<p class="soort">Text Generation · Ollama en REST</p>
-<p>Een editor heeft soms genoeg aan één volgend token. Gebruik de basisversie van <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">Qwen2.5 Coder</a> en geef alleen de code vóór de cursor mee.</p>
+<p class="soort">Text Generation · OpenRouter of Ollama via REST</p>
+<p>Een editor die <code>def add(a, b): return a +</code> ziet, heeft aan één extra token misschien al genoeg. Wat voorspelt een codemodel op de plek van de cursor?</p>
+<p>Kies één van de twee routes. Beide gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h2>Via OpenRouter met Qwen3 Coder Next</h2>
+<p>Stuur het stukje Python rechtstreeks als <code>prompt</code> naar de completions-API. Met <code>max_tokens</code> begrens je het antwoord tot één token. De code gaat naar OpenRouter en de aanbieder van <a href="https://openrouter.ai/qwen/qwen3-coder-next">Qwen3 Coder Next</a>. Op de modelpagina vind je het tarief per token.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
+<h3>Wat komt er na het plusteken?</h3>
+<pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/completions \
+  -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen/qwen3-coder-next",
+    "prompt": "def add(a, b): return a +",
+    "max_tokens": 1,
+    "temperature": 0
+  }' | jq -e '
+  if .error then error(.error.message)
+  else {token: .choices[0].text, aantal: .usage.completion_tokens}
+  end'</code></pre>
+<p>Kijk of je <code>" b"</code> krijgt, inclusief de spatie. Een losse spatie of een regeleinde kan ook een token zijn. Verhoog in dat geval <code>max_tokens</code> naar 3 en bekijk hoe de functie verdergaat.</p>
+<h2>Lokaal met Ollama en Qwen2.5 Coder</h2>
+<p>Voor een snelle suggestie op je Mac kun je de kleine <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B">basisversie van Qwen2.5 Coder</a> gebruiken. Beide modellen krijgen dezelfde code voor de cursor.</p>
 <h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen2.5-coder:0.5b-base">qwen2.5-coder:0.5b-base</a> op (531 MB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen2.5-coder:0.5b-base</code></pre>
-<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<p>Ollama laadt het model bij de eerste aanvraag.</p>
 <h3>De lokale REST-aanroep</h3>
 <p>Met <code>raw</code> sla je het chatsjabloon over. Met <code>num_predict</code> beperk je de uitvoer van <a href="https://docs.ollama.com/api/generate">/api/generate</a> tot één token.</p><pre class="terminal"><code>curl -fsS http://localhost:11434/api/generate \
   -H 'Content-Type: application/json' \

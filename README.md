@@ -9,7 +9,7 @@ Alle negen voorbeelden gebruiken lokale REST-aanroepen met curl. Open de pagina 
 - [Het sentiment van een bericht bepalen](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) · Text Classification via Ollama
 - [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity via Ollama of via OpenRouter (met API-sleutel)
 - [Katten op een foto aanwijzen](https://robbertvdzon.github.io/huggingface-ai/beeld.html) · Beeldherkenning via Ollama
-- [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation via Ollama
-- [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Samenvatten via Ollama
+- [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation via Ollama of OpenRouter (met API-sleutel)
+- [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Samenvatten via Ollama of OpenRouter (met API-sleutel)
 - [Namen in een archieftekst vinden](https://robbertvdzon.github.io/huggingface-ai/archief.html) · Relaties herkennen via Ollama
 - [Verkeersdrukte voorspellen](https://robbertvdzon.github.io/huggingface-ai/verkeer.html) · Tabular Regression via FastAPI

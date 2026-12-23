@@ -54,18 +54,18 @@
   | sort_by(-.score)'</code></pre>
 <p>Zoek in de uitvoer naar <code>mail</code> en <code>score</code>. De bovenste mail heeft de hoogste cosinusgelijkenis met de zoekvraag. De functie <code>dot</code> vermenigvuldigt de getallen op dezelfde positie en telt de producten op. Door te delen door de lengtes van beide vectoren vergelijk je hun richting.</p>
 <p>Staat mail 1 bovenaan? Vervang dan de zoekvraag door ‘Waarom moet ik zoveel betalen?’ en kijk of mail 3 over de rekening nu bovenaan komt.</p>
-<h2>Lokaal met Ollama en Qwen3 Embedding</h2>
-<p>Met deze route blijven de mails op je Mac. Hugging Face noemt het omzetten van tekst naar vectoren bij <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen3 Embedding</a> <strong>Feature Extraction</strong>. Je kunt er dezelfde zoekproef mee doen. Vergelijk vooral de volgorde van de mails. De scores van twee verschillende modellen hebben elk hun eigen schaal.</p>
+<h2>Lokaal met Ollama en BGE-M3</h2>
+<p>Ook op je Mac kun je BGE-M3 gebruiken. De mails blijven dan op je eigen computer. Ollama zet de vectoren in <code>embeddings</code>, in dezelfde volgorde als de invoer. OpenRouter geeft per tekst een object met een <code>index</code> en een <code>embedding</code>.</p>
 <h3>Eenmalig op je Mac</h3>
-<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3-embedding:0.6b">qwen3-embedding:0.6b</a> op (639 MB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
-<pre class="terminal"><code>ollama pull qwen3-embedding:0.6b</code></pre>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/bge-m3">bge-m3</a> op (1,2 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull bge-m3</code></pre>
 <p>Ollama laadt het model bij de eerste aanvraag.</p>
 <h3>De lokale REST-aanroep</h3>
 <p>Stuur de zoekvraag en drie mails samen naar <a href="https://docs.ollama.com/api/embed">/api/embed</a>. De eerste tekst is de zoekvraag. De drie volgende teksten zijn mail 1, 2 en 3.</p>
 <pre class="terminal"><code>curl -fsS http://localhost:11434/api/embed \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "qwen3-embedding:0.6b",
+    "model": "bge-m3",
     "input": [
       "De afspraak met de monteur verzetten naar een andere dag.",
       "Kan de monteur een dag later komen?",
@@ -79,21 +79,7 @@
   ] | sort_by(-.score)'</code></pre>
 <h3>Hoe ontstaat de ranglijst?</h3>
 <p>Ollama geeft <a href="https://docs.ollama.com/capabilities/embeddings">vectoren met lengte één</a> terug. Voor elke mail zet <code>transpose</code> de getallen van de vraag en de mail in paren naast elkaar. Vermenigvuldig elk paar en tel de producten op. Dat geeft de cosinusgelijkenis. Met <code>sort_by</code> zet je de hoogste score bovenaan.</p>
-<pre><code>[
-  {
-    "mail": 1,
-    "score": 0.6461406419030504
-  },
-  {
-    "mail": 3,
-    "score": 0.30558520920334437
-  },
-  {
-    "mail": 2,
-    "score": 0.2959378857873656
-  }
-]</code></pre>
-<p>Mail 1 staat bovenaan, ook al staat daarin het woord ‘verzetten’ nergens. Een score van 0,646 is geen kans van 64,6%. Probeer als zoekvraag ‘Ik wil mijn afspraak verzetten.’ Tijdens de test kwam daarmee juist de rekening bovenaan. Test dus meerdere formuleringen voordat je een zoekfunctie op deze scores baseert.</p>
+<p>Vergelijk de volgorde van de drie mails met die van OpenRouter. Kleine verschillen in de scores zijn mogelijk, bijvoorbeeld als de twee aanbieders met verschillende precisie rekenen. Een score van 0,7 betekent overigens geen kans van 70%. De score geeft aan hoe sterk de richtingen van twee vectoren overeenkomen.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>
