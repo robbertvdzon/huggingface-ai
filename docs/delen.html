@@ -15,7 +15,7 @@
 <article>
   <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
   <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
-  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#batch">HKH als batch</a></nav>
+  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#onafhankelijk">Zonder Amerikaanse diensten</a><a href="#batch">HKH als batch</a></nav>
   <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
   <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
   <div class="scroll"><table>
@@ -146,6 +146,24 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
   <p>Bij Koyeb kan ik de mailrouter als webservice in <a href="https://www.koyeb.com/docs/reference/regions">Frankfurt</a> draaien. Voor een Standard <code>large</code> met 4 vCPU’s en 4 GB staat in de <a href="https://www.koyeb.com/docs/reference/instances">prijslijst</a> $0,000016 per seconde, oftewel $0,0576 per draaiuur. Het gaat hier om de prijs van de instantie. Eventuele abonnementskosten en dataverkeer komen daar nog bij.</p>
   <p>Als ik <a href="https://www.koyeb.com/docs/run-and-scale/scale-to-zero">Scale-to-Zero</a> aanzet, is de standaardwachttijd voor deze instantie vijf minuten. Stel dat er om de vier minuten één mail binnenkomt. Dan blijft de instantie tussendoor draaien, ook als het indelen van elke mail één seconde kost. Daarom zou ik bij een proef zowel de responstijd als het aantal gefactureerde seconden bijhouden.</p>
   <p>Het verschil met de calculator hierboven zit ook in de rekeneenheid. Hugging Face rekent bij Inference Endpoints en Jobs per minuut. Voor een vergelijking zou ik dezelfde reeks mails bij alle aanbieders afspelen. De uurprijzen hierboven horen bij verschillende machines. Het zijn rekenvoorbeelden, geen snelheidsmetingen.</p>
+  <h2 id="onafhankelijk">Kan mijn applicatie zonder Amerikaanse diensten blijven werken?</h2>
+  <p>Een server in Amsterdam vertelt me waar de berekening draait. Voor een uitwijkplan wil ik ook weten of ik morgen nog kan inloggen, een nieuwe versie kan uitrollen en mijn model kan laden als een Amerikaanse dienst wegvalt.</p>
+  <h3>Voor een chatmodel zou ik de aanbieder rechtstreeks aanroepen</h3>
+  <p>Voor het HKH-archief wil ik bijvoorbeeld uit een passage halen wie een winkel heeft geopend. Daarvoor kan ik een instructiemodel rechtstreeks aanroepen via <a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">OVHcloud AI Endpoints</a> of <a href="https://www.scaleway.com/en/generative-apis/">Scaleway Generative APIs</a>. OVHcloud vermeldt uitvoering in de EU. Scaleway vermeldt voor zijn <a href="https://www.scaleway.com/en/generative-apis-signup/">generatieve API’s</a> Parijs. Deze route is geschikt voor modellen die de aanbieder al heeft draaien.</p>
+  <p>Ik zou de basis-URL, sleutel en modelnaam per aanbieder instelbaar maken. Een OpenAI-compatibele API beschrijft de vorm van het verzoek. De URL bepaalt naar welke dienst mijn code het stuurt. Ik zou de <a href="taken.html#archief">twee zinnen over de bakkerij</a> opnieuw testen, ook de zin met ‘geen’. Kan mijn code de JSON nog lezen? Blijft de ontkende opening uit de kennisgraaf?</p>
+  <h3>Voor mijn eigen mailfilter zou ik de bestanden zelf bewaren</h3>
+  <p>Mijn getrainde RobBERT-router heeft eigen gewichten en zes specifieke uitgangen. Ik zou de complete export met tokenizer en configuratie in een container zetten en die vooraf opslaan in het <a href="https://www.scaleway.com/en/container-registry/">Scaleway Container Registry in Amsterdam</a>. Scaleway is onderdeel van de <a href="https://www.scaleway.com/en/about-us/">iliad-groep</a>. Bij het starten leest mijn applicatie de bestanden uit de container.</p>
+  <pre><code>from transformers import pipeline
+
+routeer = pipeline("text-classification", model="/app/export")</code></pre>
+  <p>Hier is <code>/app/export</code> de map uit het exportvoorbeeld. Voor een nieuwe build heb ik ook een onafhankelijke kopie nodig van de broncode, het basisimage en de Python-pakketten. Anders kan een storing bij GitHub, Docker Hub of een pakketregister alsnog een reparatie blokkeren.</p>
+  <h3>De proef die ik zou doen</h3>
+  <ol>
+    <li>Start in een lege testomgeving met alleen toegang tot de gekozen Europese diensten. Controleer of inloggen, bouwen en uitrollen lukt zonder een bestaande sessie of downloadcache.</li>
+    <li>Laat de container naar nul terugschalen en stuur een fictieve mail. Controleer of de router opnieuw start, dezelfde afdeling kiest en geen externe modelbestanden ophaalt.</li>
+    <li>Schakel voor HKH de generatieve API uit. Kunnen bezoekers nog steeds via trefwoorden zoeken en de oorspronkelijke bronnen openen?</li>
+  </ol>
+  <p>Bij een formele eis om Amerikaanse diensten uit te sluiten zou ik bovendien per product de contractpartij, onderaannemers, beheer op afstand, logging, back-ups en authenticatie controleren. Een geslaagde uitvaltest laat zien wat technisch blijft werken. De afspraken over gegevensverwerking vragen een aparte beoordeling.</p>
   <h2 id="batch">Een nacht door het HKH-archief</h2>
   <p>Voor de <a href="taken.html#archief">knowledge graph van de Historische Kring Heemskerk</a> wil ik dat een bezoeker direct naar een bron kan doorklikken. De namen en verbanden kan ik al verzamelen voordat iemand de site opent.</p>
   <ol>
