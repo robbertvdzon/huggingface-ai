@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Het sentiment van een bericht bepalen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=a39811d287">
+  <link rel="stylesheet" href="stijl.css?v=fa83605571">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -99,11 +99,13 @@
   "confidence": 0.9848
 }</code></pre>
 <p>Je applicatie kan <code>choice</code> direct uitlezen. In <code>probabilities</code> staat de verdeling over de opgegeven labels. Verander alleen de tekst in <code>state</code> om de andere twee berichten te proberen.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Sentimentscores van Nimble">
 <table><thead><tr><th>Bericht</th><th>Keuze</th><th>Score voor die keuze</th></tr></thead><tbody>
 <tr><td>Kan de monteur vrijdag komen?</td><td>neutraal</td><td>99,79%</td></tr>
 <tr><td>De monteur was vriendelijk en alles werkt weer prima!</td><td>positief</td><td>99,94%</td></tr>
 <tr><td>Wat een ellende, mijn oven is alweer kapot.</td><td>negatief</td><td>99,75%</td></tr>
 </tbody></table>
+</div>
 <h3>Dezelfde mail, een andere indeling</h3>
 <p>Wil je weten naar welke afdeling de vraag over vrijdag moet? Verander de instructie en de labels. Het model blijft hetzelfde.</p>
 <pre class="terminal"><code>curl -fsS http://localhost:11434/v1/systemone \

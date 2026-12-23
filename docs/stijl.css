@@ -76,6 +76,11 @@ li { margin-bottom: .8rem; }
 ol, ul { padding-left: 1.45rem; }
 li::marker { color: var(--green); font-weight: bold; }
 .scroll, pre { overflow-x: auto; }
+.scroll { max-width: 100%; }
+.scroll table { min-width: 30rem; overflow-wrap: normal; }
+.scroll .besluit { min-width: 37rem; }
+.scroll #taaktabel { min-width: 44rem; }
+.scroll:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 table { border-collapse: collapse; width: 100%; font-size: .91rem; }
 th, td { padding: .85rem .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { background: #e4eee6; }
@@ -106,10 +111,6 @@ select { display: block; max-width: 100%; padding: .4rem; margin-top: .5rem; bac
 article section[id] { scroll-margin-top: 1rem; }
 blockquote { margin: 1.5rem 0; border-left: 4px solid #d69535; padding: 1rem 1.4rem; background: var(--white); font: 1.2rem/1.5 Georgia, serif; }
 nav a[aria-current] { text-decoration: underline; }
-@media (max-width: 520px) {
-  table { table-layout: fixed; }
-  th, td { padding-inline: .23rem; hyphens: auto; }
-}
 
 #taaktabel th[scope="rowgroup"] { background: var(--green); color: white; }
 #taaktabel th[scope="row"] { background: transparent; font-weight: 600; width: 25%; }
@@ -120,15 +121,6 @@ nav a[aria-current] { text-decoration: underline; }
 .filters dd { max-width: 90ch; }
 .providers { max-width: 457px; margin-inline: 0; }
 .providers img { border-radius: .4rem; }
-@media (max-width: 650px) {
-  #taaktabel, #taaktabel tbody:not([hidden]), #taaktabel tbody tr:not([hidden]) { display: block; }
-  #taaktabel thead { position: absolute; clip-path: inset(100%); }
-  #taaktabel tbody tr > * { display: block; border: 0; padding: .25rem .55rem; font-size: .95rem; }
-  #taaktabel th[scope="row"], #taaktabel td:nth-child(3), #taaktabel .aantal { width: 100%; text-align: left; }
-  #taaktabel .aantal span { display: inline; }
-  #taaktabel .aantal { color: #435960; font-size: .86rem; }
-  #taaktabel tbody tr { padding-block: .5rem; border-bottom: 1px solid var(--line); }
-}
 
 .proeven {
   display: grid;
@@ -169,11 +161,3 @@ blockquote:has(dl) { font: inherit; }
 blockquote dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin-bottom: 0; }
 blockquote dd { margin: 0; }
 #invoer { width: 100%; font: inherit; color: var(--ink); }
-@media (max-width: 760px) {
-  .besluit, .besluit caption, .besluit tbody { display: block; }
-  .besluit thead { position: absolute; clip-path: inset(100%); }
-  .besluit tbody tr { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .besluit th[scope="row"] { grid-column: 1 / -1; padding: 1rem 0 .45rem; font-size: .95rem; }
-  .besluit tr > td:not(:first-child) { width: auto; }
-  .besluit td span { display: block; font-size: .76rem; }
-}
