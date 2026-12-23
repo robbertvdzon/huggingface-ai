@@ -5,21 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoe vind ik een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters en diensten van Hugging Face kennen en vergelijk hosting in de VS en Europa.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css">
   <script defer src="taken.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
   <nav aria-label="Blog">
     <a href="./" aria-current="page">Artikel</a>
     <a href="./#taken">Alle taken</a>
     <a href="taken.html">Praktijkproeven</a>
     <a href="zelf.html">Zelf aan de slag</a>
-    <a href="./#diensten">Diensten</a>
-    <a href="./#onafhankelijk">Europa</a>
-    <a href="delen.html">Model delen</a>
-    <a href="delen.html#hosting">Hosting</a>
+    <a href="delen.html">Delen en hosten</a>
   </nav>
 </header>
 <main>
@@ -27,14 +25,17 @@
     <div>
       <h1>Hoe vind ik een AI‑model op <em>Hugging Face?</em></h1>
       <p>Als je voor een bepaalde usecase een AI-model wilt gebruiken, dan is het handig om uit te zoeken welk model hiervoor het meest geschikt is. In plaats van zomaar altijd het frontiermodel te gebruiken, zijn er wellicht modellen die specifiek gemaakt zijn voor die taak.</p>
-      <p>Hugging Face is een site waar al die modellen beschreven staan. Ik kende Hugging Face wel, maar ik begreep nooit hoe ik daar het beste modellen kon zoeken en wat Hugging Face verder allemaal te bieden heeft. Ik ben dat eens gaan uitzoeken en de resultaten staan in deze blog.</p>
     </div>
     <figure>
-      <a href="https://huggingface.co/models"><img src="taakfilter.png" width="828" height="1100" alt="Het tabblad Tasks op Hugging Face met de zoekterm text en taken voor tekst, beeld en geluid."></a>
-      <figcaption>Ik typte ‘text’ bij Tasks. Zelfs Text-to-Speech en Text-to-Image komen dan tevoorschijn.</figcaption>
+      <a href="https://huggingface.co/models"><img src="huggingface-tasks.png" width="439" height="445" alt="Hugging Face Models met het tabblad Tasks en de filters voor multimodale modellen."></a>
     </figure>
   </section>
   <article>
+    <aside class="kanttekening">
+      <h2>Waar begin je op Hugging Face?</h2>
+      <p>Hugging Face is een site waar al die modellen beschreven staan. Ik kende Hugging Face wel, maar ik begreep nooit hoe ik daar het beste modellen kon zoeken en wat Hugging Face verder allemaal te bieden heeft. Ik ben dat eens gaan uitzoeken en de resultaten staan in deze blog.</p>
+      <p>In het <a href="#taken">overzicht van alle 52 taken</a> kun je zoeken op wat je wilt doen. Wil je meteen iets proberen? <a href="zelf.html#namen">Haal contactgegevens uit een mail</a> of <a href="taken.html#beeld">zoek de katten op een foto</a>.</p>
+    </aside>
     <h2 id="modellen">Welke soorten modellen vind ik op Hugging Face?</h2>
     <p>Ik kan een mail aan een chatmodel geven en vragen naar welke afdeling hij moet. Ik kan diezelfde mail ook aan een classifier geven. Dan krijgt mijn code een score per afdeling terug. Voor beide oplossingen stuur ik tekst op, maar ik zoek op Hugging Face naar een andere taak.</p>
     <p>Onder <a href="https://huggingface.co/models">Models → Tasks</a> staan de taken waarvoor je een model kunt gebruiken. Een taak zegt wat het model doet. De architectuur zegt hoe het gebouwd is. Zo kan RobBERT met een andere uitvoerlaag van het invullen van ontbrekende woorden overstappen op het herkennen van namen.</p>
