@@ -19,13 +19,54 @@
 <main>
 <article>
 <h1>Het sentiment van een bericht bepalen</h1>
-<p class="soort">Text Classification · Ollama en REST</p>
-<p>Is een klant tevreden, ontevreden of stelt die gewoon een vraag? <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke Nimble 9B</a> staat op Hugging Face onder <strong>Text Classification</strong>. Het is een gespecialiseerde versie van Qwen3.5 die de mogelijke antwoorden direct een score geeft. Je bepaalt zelf uit welke labels het model mag kiezen.</p>
+<p class="soort">Text Classification · OpenRouter of Ollama via REST</p>
+<p>‘Kan de monteur vrijdag komen?’ Voor een klanttevredenheidsrapport is dit een neutraal bericht. Voor de mailrouter hoort het bij Planning. Hoe haal je beide antwoorden uit dezelfde zin?</p>
+<p>Met een beslismodel geef je per vraag een lijst mogelijke antwoorden mee. Probeer het via OpenRouter met Jev of lokaal met Nimble. Beide voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h2>Via OpenRouter met Jev 1.16</h2>
+<p>Met <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16 van TypeSafe</a> kun je beide vragen in één REST-verzoek stellen. OpenRouter heeft hiervoor een aparte <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API</a>. Je betaalt per invoertoken. Gebruik de fictieve mail hieronder, want het bericht gaat naar OpenRouter en TypeSafe.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
+<h3>Twee vragen over één mail</h3>
+<p>Zet de mail in <code>state</code>. Onder <code>questions</code> geef je elke vraag een eigen naam. Met <code>choice</code> laat je Jev één van de labels uit <code>criteria</code> kiezen. De tekst bij elk label legt uit wanneer het van toepassing is.</p>
+<pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/decisions \
+  -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+
+    "model": "typesafe/jev-1.16",
+    "state": "Kan de monteur vrijdag komen?",
+    "questions": {
+      "sentiment": {
+        "type": "choice",
+        "instructions": "Hoe klinkt dit klantbericht?",
+        "criteria": {
+          "positief": "De klant is tevreden.",
+          "negatief": "De klant is ontevreden.",
+          "neutraal": "Geen duidelijke waardering, bijvoorbeeld een vraag."
+        }
+      },
+      "afdeling": {
+        "type": "choice",
+        "instructions": "Welke afdeling moet deze mail behandelen?",
+        "criteria": {
+          "Planning": "Afspraken maken of verzetten.",
+          "Facturatie": "Vragen over een rekening of betaling.",
+          "Nazorg": "Klachten over een uitgevoerde reparatie."
+        }
+      }
+    }
+  }' | jq -e '
+  if .error then error(.error.message) else .answers end'</code></pre>
+<p>Bekijk <code>sentiment.choice</code> en <code>afdeling.choice</code>. Bij deze vraag verwacht je <strong>neutraal</strong> en <strong>Planning</strong>. Onder <code>probabilities</code> zie je per vraag de verdeling over de drie labels.</p>
+<p>Vervang alleen de zin in <code>state</code> door ‘Ik ben boos dat jullie de reparatie dubbel in rekening hebben gebracht.’ Kiest Jev nu voor <strong>negatief</strong> en <strong>Facturatie</strong>?</p>
+<h2>Lokaal met Ollama en Nimble</h2>
+<p><a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke Nimble 9B</a> staat op Hugging Face onder <strong>Text Classification</strong>. Het is een gespecialiseerde versie van Qwen3.5 die de mogelijke antwoorden direct een score geeft. Je bepaalt zelf uit welke labels het model mag kiezen.</p>
 <p>Ollama noemt dit een <a href="https://docs.ollama.com/capabilities/decision">decision model</a>. Je hebt Ollama 0.35.0 of hoger nodig. Controleer je versie met <code>ollama --version</code>. De modelkaart vermeldt Engels. De Nederlandse voorbeelden hieronder zijn op een Mac getest.</p>
 <h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/nimble:9b">nimble:9b</a> op (9,3 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull nimble:9b</code></pre>
-<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<p>Ollama laadt het model bij de eerste aanvraag. Hier stel je de vragen één voor één, zodat je kunt zien wat er per vraag verandert.</p>
 <h3>De lokale REST-aanroep</h3>
 <p>Stuur het bericht in <code>state</code> naar <code>/v1/systemone</code>. De sleutel <code>sentiment</code> geef je zelf een naam. Met <code>type: choice</code> en <code>criteria</code> geef je de drie mogelijke uitkomsten en hun betekenis mee.</p>
 <pre class="terminal"><code>curl -fsS http://localhost:11434/v1/systemone \
