@@ -15,6 +15,8 @@
     <a href="taken.html">Welke taak?</a>
     <a href="#zoeken">Zoeken</a>
     <a href="#modelkaart">Modelkaart</a>
+    <a href="#beeld">Beeldherkenning</a>
+    <a href="#archief">Knowledge graph</a>
     <a href="delen.html">Delen en hosten</a>
     <a href="zelf.html">Zelf aan de slag ↗</a>
   </nav>
@@ -137,6 +139,39 @@ mail[7:18]  →  'Sam Jansen.'</code></pre>
     <p>Ik wil bijvoorbeeld alle mails vinden die over het verzetten van een afspraak gaan. Een klant schrijft ‘Kan de monteur een dag later komen?’ Geen van de woorden ‘afspraak’ of ‘verzetten’ komt erin voor. Toch wil ik die mail bovenaan zien.</p>
     <p>Daarvoor kan ik een <strong>embeddingmodel</strong> gebruiken. Dat zet een tekst om in een lijst getallen, een vector. Ik laat hetzelfde model de mails en mijn zoekvraag omzetten. Vervolgens kan ik met een berekening bepalen welke vector het meest op die van mijn vraag lijkt. Die berekening kan ik gewoon in mijn eigen applicatie uitvoeren.</p>
     <p>Op de <a href="zelf.html#zoeken">praktijkpagina</a> kun je dit proberen met drie mails. Je kunt daar ook een heel bericht laten beoordelen door een sentimentmodel. Wat gebeurt er met een neutrale vraag als de maker maar twee uitgangen heeft gemaakt, positief en negatief?</p>
+
+    <section id="beeld">
+      <h2>Beeldherkenning · Waar staan de katten?</h2>
+      <p>Bij een mail wilde ik weten waar een naam begon en eindigde. Kan ik bij een foto ook vragen waar iets staat? Ik heb het geprobeerd met <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">een foto van twee katten op een bank</a>.</p>
+      <p>Op Hugging Face staan onder <strong>Tasks → Computer Vision</strong> drie opties die me op het eerste gezicht ongeveer hetzelfde leken.</p>
+      <ul>
+        <li><strong>Image Classification</strong> geeft een label voor de hele foto. Aan het label ‘kat’ kan ik nog niet zien hoeveel katten er zijn.</li>
+        <li><strong>Object Detection</strong> geeft per gevonden object een label en een rechthoek. Daarmee kan ik de twee katten afzonderlijk aanwijzen.</li>
+        <li><strong>Image Segmentation</strong> kan per pixel aangeven wat bij de kat hoort. Handig als ik de achtergrond wil weghalen.</li>
+      </ul>
+      <p>Ik koos Object Detection en laadde <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a>. Waar ik bij de mail tekst aan de functie meegaf, geef ik nu een afbeelding mee. Dit zijn de twee katten die het model vond, met de coördinaten in pixels.</p>
+      <pre><code>       linksboven    rechtsonder
+kat 1   (13, 52)      (314, 470)
+kat 2  (345, 23)      (640, 368)</code></pre>
+      <p>Ik kan nu in mijn applicatie een kader tekenen rond iedere kat. Het model vond ook de bank en twee afstandsbedieningen. <a href="taken.html#beeld">Probeer beeldherkenning met de voorbeeldfoto of je eigen foto</a>.</p>
+    </section>
+
+    <section id="archief">
+      <h2>Een knowledge graph voor het archief van Heemskerk</h2>
+      <p>Voor de Historische Kring Heemskerk wil ik gegevens uit verschillende artikelen aan elkaar kunnen koppelen. Stel dat ik wil weten welke winkels iemand ooit heeft geopend. Het ene artikel noemt een bakkerij, een ander artikel vertelt waar die later naartoe is verhuisd. Hoe krijg ik die verhalen bij elkaar?</p>
+      <p>Ik begon met één verzonnen archiefzin.</p>
+      <blockquote>In 1924 opende Anna Visser een bakkerij in Heemskerk.</blockquote>
+      <p>Bij mijn mailfilter lagen de mogelijke labels vast. Bij <a href="https://huggingface.co/urchade/gliner_multi-v2.1">GLiNER Multi</a> kan ik ze bij de aanroep meegeven. Ik vroeg om personen, plaatsen, jaren en bedrijven.</p>
+      <pre><code>model.predict_entities(tekst, ["person", "location", "year", "business"])</code></pre>
+      <p>Het model vond <strong>Anna Visser</strong>, <strong>Heemskerk</strong>, <strong>1924</strong> en <strong>bakkerij</strong>. Lees de zin nog eens. Welk woord vertelt mij wat Anna met die bakkerij te maken had?</p>
+      <p>Dat is ‘opende’. In een <em>knowledge graph</em>, of kennisgraaf, leg je zulke verbanden vast. De personen, zaken en gebeurtenissen zijn de knopen. De verbindingen vertellen hoe ze samenhangen. Ik zou de opening als aparte gebeurtenis opslaan.</p>
+      <pre><code>Anna Visser ── verrichtte ──► opening
+opening ── van ─────────────► bakkerij
+opening ── plaats ──────────► Heemskerk
+opening ── jaar ────────────► 1924</code></pre>
+      <p>Die verbindingen heb ik zelf uit de zin gehaald. Verander ‘een bakkerij’ eens in ‘geen bakkerij’. Dezelfde vier vermeldingen staan er nog, maar de opening mag nu niet in de graaf terechtkomen. Daarom wil ik bij iedere bewering ook de bewijszin, het artikel en de pagina bewaren.</p>
+      <p><a href="taken.html#archief">Draai de GLiNER-proef zelf en bekijk hoe ik de relaties en bronnen zou controleren</a>.</p>
+    </section>
 
     <h2>En de rest van Hugging Face?</h2>
     <p>Ik herken inmiddels drie plekken waar ik als developer iets aan heb.</p>
