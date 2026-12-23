@@ -19,12 +19,47 @@
 <main>
 <article>
 <h1>Zoeken op betekenis</h1>
-<p class="soort">Sentence Similarity · Ollama en REST</p>
-<p>Welke mail gaat over het verzetten van een afspraak? <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen3 Embedding</a> zet iedere tekst om in een vector. Hugging Face noemt die stap <strong>Feature Extraction</strong>. Door de vectoren te vergelijken bepaal je zelf de gelijkenis.</p>
+<p class="soort">Sentence Similarity · OpenRouter of Ollama via REST</p>
+<p>Welke mail gaat over het verzetten van een afspraak? In de eerste mail vraagt iemand of de monteur een dag later kan komen. Het woord ‘verzetten’ komt er nergens in voor. Kan een zoekmachine die mail toch vinden?</p>
+<p>Kies één van de twee routes hieronder. In beide gevallen stuur je vier teksten naar een model. De eerste is de zoekvraag, daarna volgen drie mails. Voor elke tekst krijg je een lijst getallen terug, een <em>embedding</em>. Door die lijsten te vergelijken kun je de mails op betekenis sorteren.</p>
+<p>Beide voorbeelden gebruiken <code>jq</code> om de berekening in Terminal te doen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h2>Via OpenRouter met BGE-M3</h2>
+<p>Op <a href="https://huggingface.co/BAAI/bge-m3">Hugging Face</a> staat BGE-M3 onder <strong>Sentence Similarity</strong>. Dit meertalige model geeft per tekst 1.024 getallen terug. Je roept het aan via de <a href="https://openrouter.ai/docs/api/reference/embeddings">embeddings-API</a> van OpenRouter. Je hebt hiervoor geen lokale installatie van het model nodig.</p>
+<p>De teksten gaan naar OpenRouter en de aanbieder van het model. Gebruik voor deze proef de fictieve mails hieronder. Je betaalt per invoertoken. Het actuele tarief staat bij <a href="https://openrouter.ai/baai/bge-m3">BGE-M3 op OpenRouter</a>.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
+<h3>Welke mail past het best?</h3>
+<p>Voer dit uit in hetzelfde Terminal-venster. Verander de eerste zin om een andere zoekvraag te proberen.</p>
+<pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/embeddings \
+  -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "baai/bge-m3",
+    "encoding_format": "float",
+    "input": [
+      "De afspraak met de monteur verzetten naar een andere dag.",
+      "Kan de monteur een dag later komen?",
+      "Mijn vaatwasser lekt alweer na de reparatie.",
+      "Het bedrag op de rekening klopt volgens mij niet."
+    ]
+  }' | jq -e '
+  def dot($a; $b): [$a, $b] | transpose | map(.[0] * .[1]) | add;
+  def lengte($a): dot($a; $a) | sqrt;
+  def cosinus($a; $b): dot($a; $b) / (lengte($a) * lengte($b));
+  if .error then error(.error.message) else .data end
+  | sort_by(.index) | map(.embedding) as $v
+  | [range(1; $v | length) as $i |
+      {mail: $i, score: cosinus($v[0]; $v[$i])}]
+  | sort_by(-.score)'</code></pre>
+<p>Zoek in de uitvoer naar <code>mail</code> en <code>score</code>. De bovenste mail heeft de hoogste cosinusgelijkenis met de zoekvraag. De functie <code>dot</code> vermenigvuldigt de getallen op dezelfde positie en telt de producten op. Door te delen door de lengtes van beide vectoren vergelijk je hun richting.</p>
+<p>Staat mail 1 bovenaan? Vervang dan de zoekvraag door ‘Waarom moet ik zoveel betalen?’ en kijk of mail 3 over de rekening nu bovenaan komt.</p>
+<h2>Lokaal met Ollama en Qwen3 Embedding</h2>
+<p>Met deze route blijven de mails op je Mac. Hugging Face noemt het omzetten van tekst naar vectoren bij <a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Qwen3 Embedding</a> <strong>Feature Extraction</strong>. Je kunt er dezelfde zoekproef mee doen. Vergelijk vooral de volgorde van de mails. De scores van twee verschillende modellen hebben elk hun eigen schaal.</p>
 <h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3-embedding:0.6b">qwen3-embedding:0.6b</a> op (639 MB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3-embedding:0.6b</code></pre>
-<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
+<p>Ollama laadt het model bij de eerste aanvraag.</p>
 <h3>De lokale REST-aanroep</h3>
 <p>Stuur de zoekvraag en drie mails samen naar <a href="https://docs.ollama.com/api/embed">/api/embed</a>. De eerste tekst is de zoekvraag. De drie volgende teksten zijn mail 1, 2 en 3.</p>
 <pre class="terminal"><code>curl -fsS http://localhost:11434/api/embed \

@@ -7,7 +7,7 @@ Alle negen voorbeelden gebruiken lokale REST-aanroepen met curl. Open de pagina 
 - [Een ontbrekend woord invullen](https://robbertvdzon.github.io/huggingface-ai/fill-mask.html) · Fill-Mask via Transformers
 - [Contactgegevens uit een mail halen](https://robbertvdzon.github.io/huggingface-ai/mail.html) · Gegevens uit tekst via Ollama
 - [Het sentiment van een bericht bepalen](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) · Text Classification via Ollama
-- [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity via Ollama
+- [Zoeken op betekenis](https://robbertvdzon.github.io/huggingface-ai/zoeken.html) · Sentence Similarity via Ollama of via OpenRouter (met API-sleutel)
 - [Katten op een foto aanwijzen](https://robbertvdzon.github.io/huggingface-ai/beeld.html) · Beeldherkenning via Ollama
 - [Een regel code aanvullen](https://robbertvdzon.github.io/huggingface-ai/code.html) · Text Generation via Ollama
 - [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Samenvatten via Ollama
