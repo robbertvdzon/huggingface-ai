@@ -16,7 +16,7 @@ Start de site lokaal met `python3 -m http.server 8000 --directory docs` en open 
 
 ## Meer voorbeelden
 
-[Welke taak kies ik?](https://robbertvdzon.github.io/huggingface-ai/taken.html) · [Delen en hosten](https://robbertvdzon.github.io/huggingface-ai/delen.html)
+[Alle 52 taken](https://robbertvdzon.github.io/huggingface-ai/#taken) · [Praktijkproeven](https://robbertvdzon.github.io/huggingface-ai/taken.html) · [Delen en hosten](https://robbertvdzon.github.io/huggingface-ai/delen.html)
 
 ```sh
 uv run docs/mail.py "Mail me op sam@example.org."

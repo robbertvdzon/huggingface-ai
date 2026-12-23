@@ -11,7 +11,8 @@
   <a class="brand" href="./"><b>R⁄Z</b> Robbert van der Zon</a>
   <nav aria-label="Blog">
     <a href="./">Artikel</a>
-    <a href="taken.html" aria-current="page">Welke taak?</a>
+    <a href="./#taken">Alle taken</a>
+    <a href="taken.html" aria-current="page">Praktijkproeven</a>
     <a href="zelf.html">Zelf aan de slag</a>
     <a href="./#diensten">Diensten</a>
     <a href="./#onafhankelijk">Europa</a>
@@ -21,36 +22,9 @@
 </header>
 <main>
 <article>
-  <h1>Welke taak <em>kies ik?</em></h1>
-  <p>Toen ik voor het eerst het tabblad Tasks opende, zocht ik tussen al die knoppen naar een model dat Nederlands sprak. Nu stel ik me voor dat ik een functie moet schrijven. Wat gaat erin? Wat is het returntype? Voor een foto kan dat een woord zijn, maar ook een lijst met rechthoeken.</p>
-  <p>Hieronder staan veelvoorkomende taken uit de <a href="https://huggingface.co/tasks">taakcatalogus</a>. Er zijn ook taken waarvoor je twee modellen combineert. Klik op een vraag voor een uitgewerkte proef of op de Engelse taaknaam om modellen te zoeken.</p>
+  <h1>Vijf taken <em>in de praktijk</em></h1>
+  <p>Hoe geef ik een model een foto, een regel code of een archieftekst? Hieronder kun je vijf voorbeelden op je eigen laptop uitvoeren. Voor de andere toepassingen vind je op de startpagina het <a href="./#taken">overzicht van alle 52 taken</a>.</p>
   <nav class="route" aria-label="Proeven"><a href="#archief">Archief</a><a href="#code">Code</a><a href="#samenvatten">Samenvatten</a><a href="#beeld">Beeld</a><a href="#verkeer">Verkeer</a></nav>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>Wat wil ik doen?</th><th>Taak of zoekterm</th><th>Voorbeeld van de uitvoer</th></tr></thead>
-      <tbody>
-        <tr><td><a href="zelf.html#email">E-mailadressen vinden</a></td><td><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></td><td>EMAIL, begin en einde</td></tr>
-        <tr><td><a href="zelf.html#sentiment">Een bericht beoordelen</a></td><td><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></td><td>Positief of negatief</td></tr>
-        <tr><td>Een ticket indelen met labels die ik meegeef</td><td><a href="https://huggingface.co/models?pipeline_tag=zero-shot-classification">Zero-Shot Classification</a></td><td>Scores voor ‘factuur’ en ‘storing’</td></tr>
-        <tr><td><a href="zelf.html#zoeken">Tekst omzetten in getallen</a></td><td><a href="https://huggingface.co/models?pipeline_tag=feature-extraction">Feature Extraction</a></td><td>Vectoren per token of per tekst</td></tr>
-        <tr><td><a href="zelf.html#zoeken">Twee zinnen vergelijken</a></td><td><a href="https://huggingface.co/models?pipeline_tag=sentence-similarity">Sentence Similarity</a></td><td>Gelijkenisscore</td></tr>
-        <tr><td>‘Ik woon in &lt;mask&gt;’ aanvullen</td><td><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></td><td>Mogelijke invullingen</td></tr>
-        <tr><td>‘Wanneer opende de zaak?’ bij een passage</td><td><a href="https://huggingface.co/models?pipeline_tag=question-answering">Question Answering</a></td><td>Een antwoord uit de tekst</td></tr>
-        <tr><td><a href="#code">Een regel code aanvullen</a></td><td><a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;search=coder">Text Generation</a></td><td>Het volgende token</td></tr>
-        <tr><td><a href="#samenvatten">Een werkbon inkorten</a></td><td><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></td><td>Een korte tekst</td></tr>
-        <tr><td>Een handleiding vertalen</td><td><a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a></td><td>De tekst in een andere taal</td></tr>
-        <tr><td><a href="#beeld">Wat staat er op deze foto?</a></td><td><a href="https://huggingface.co/models?pipeline_tag=image-classification">Image Classification</a></td><td>Bijvoorbeeld ‘kat’</td></tr>
-        <tr><td><a href="#beeld">Waar staan beide katten?</a></td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></td><td>Twee kaders met scores</td></tr>
-        <tr><td>Welke pixels horen bij de weg?</td><td><a href="https://huggingface.co/models?pipeline_tag=image-segmentation">Image Segmentation</a></td><td>Een masker over de foto</td></tr>
-        <tr><td>Welke datum staat op een scan?</td><td><a href="https://huggingface.co/models?pipeline_tag=document-question-answering">Document Question Answering</a></td><td>Een datum als tekst</td></tr>
-        <tr><td>Een interview uitschrijven</td><td><a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">Automatic Speech Recognition</a></td><td>Transcriptie van een opname</td></tr>
-        <tr><td>Een artikel voorlezen</td><td><a href="https://huggingface.co/models?pipeline_tag=text-to-speech">Text-to-Speech</a></td><td>Audio</td></tr>
-        <tr><td>Een illustratie laten maken</td><td><a href="https://huggingface.co/models?pipeline_tag=text-to-image">Text-to-Image</a></td><td>Een afbeelding</td></tr>
-        <tr><td><a href="#verkeer">Drukte uit kenmerken schatten</a></td><td><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></td><td>Een aantal voertuigen</td></tr>
-        <tr><td><a href="#verkeer">Een reeks metingen doortrekken</a></td><td><a href="https://huggingface.co/models?search=chronos-2">Time Series Forecasting</a></td><td>Een schatting per volgend kwartier</td></tr>
-      </tbody>
-    </table>
-  </div>
   <p><a href="zelf.html">Installeer uv en haal de voorbeelden op</a>. De commando’s hieronder voer je uit vanuit de map <code>docs</code>. Een model kan bij de eerste start enkele GB downloaden. De voorbeelden draaien lokaal op de CPU.</p>
 
 
