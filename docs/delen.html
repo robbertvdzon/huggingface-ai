@@ -15,7 +15,7 @@
 <article>
   <h1>Kan mijn eigen mailfilter <em>op Hugging Face?</em></h1>
   <p>Ja. Ik kan er de bestanden van mijn model bewaren en versies beheren. Ik kan ook een webpagina maken waarop iemand een mail kan uitproberen. En als mijn applicatie voor elke binnenkomende mail een REST-aanroep moet doen, kan ik daar een draaiende server voor regelen. Op Hugging Face kom je voor die drie wensen op verschillende plekken terecht.</p>
-  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#batch">HKH als batch</a></nav>
+  <nav class="route" aria-label="Op deze pagina"><a href="#hosting">Zonder eigen server</a><a href="#api">Mijn mailrouter via een API</a><a href="#kosten">Kosten</a><a href="#europa">Europa per seconde</a><a href="#batch">HKH als batch</a></nav>
   <h2>Hoe wordt Fill-Mask ineens Text Classification?</h2>
   <p>Stel dat ik mijn RobBERT-router naast het oorspronkelijke model op de Hub zet. Beide gebruiken dezelfde opbouw voor het lezen van de tekst. De laatste berekening bepaalt wat de aanroeper terugkrijgt.</p>
   <div class="scroll"><table>
@@ -76,7 +76,7 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
       <tr><td>Een beschikbaar model direct via een API gebruiken</td><td><a href="https://huggingface.co/docs/inference-providers">Inference Providers</a></td><td>Per gebruik, afhankelijk van model en aanbieder</td></tr>
       <tr><td>Mijn eigen mailrouter vanuit Kotlin aanroepen</td><td><a href="https://huggingface.co/docs/inference-endpoints">Inference Endpoints</a></td><td>Per minuut voor de gekozen rekenkracht</td></tr>
       <tr><td>Een collega een testmail laten plakken en de zes scores tonen</td><td><a href="https://huggingface.co/docs/hub/spaces-overview">Spaces</a></td><td>Gratis CPU mogelijk. De demo kan na inactiviteit in slaap vallen.</td></tr>
-      <tr><td>Duizenden archiefstukken in één keer verwerken</td><td><a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a></td><td>Voor de rekenkracht tijdens de taak</td></tr>
+      <tr><td>Duizenden archiefstukken in één keer verwerken</td><td><a href="https://huggingface.co/docs/huggingface_hub/guides/jobs">Jobs</a></td><td>Per minuut tijdens <a href="https://huggingface.co/docs/hub/en/jobs-pricing">opstarten en uitvoeren</a></td></tr>
     </tbody>
   </table></div>
   <h3>Hoe zie ik of iemand mijn model al draait?</h3>
@@ -132,6 +132,20 @@ Ook een bericht buiten het domein krijgt een score.</code></pre>
   </script>
   <p>Ook opstarttijd en de tijd dat de server klaarstaat tussen twee mails tellen mee. Met <a href="https://huggingface.co/docs/inference-endpoints/guides/autoscaling">Scale to Zero</a> kan de laatste instantie na een ingestelde periode zonder aanvragen stoppen. De eerste mail daarna kan enkele minuten moeten wachten. Tijdens het opstarten kan de API tijdelijk HTTP 503 teruggeven.</p>
   <p>Voor de mailrouter zou ik de mail dan in de wachtrij laten staan en het later opnieuw proberen. Een gebruiker die in zijn editor op het volgende woord wacht, merkt zelfs een korte vertraging. Voor die toepassing zou ik eerst <a href="taken.html#code">lokale code completion</a> proberen.</p>
+  <h2 id="europa">Kan ik in Europa per seconde betalen?</h2>
+  <p>Stel dat mijn mailrouter in één seconde een afdeling kiest. Betaal ik dan ook voor één seconde? Dat hangt ervan af hoelang de aanbieder de rekenkracht in rekening brengt. Het model moet eerst in het geheugen staan. Daarna kan de server nog een tijdje op de volgende mail wachten.</p>
+  <p>Ik heb twee opties met een Europese uitvoerregio opgezocht. Bij beide verpak ik mijn Python-code en model in een Docker-image. De aanbieder beheert de machines. Bij het kiezen van een regio kijk ik ook waar mijn bestanden, logs en back-ups terechtkomen.</p>
+  <h3>Scaleway in Amsterdam</h3>
+  <p>Voor de mailrouter zou ik <a href="https://www.scaleway.com/en/developers/api/serverless-containers">Serverless Containers</a> proberen. Ik kies Amsterdam (<code>nl-ams</code>), zet het minimum op nul en laat mijn Python-app bij het opstarten één keer de tokenizer en de gewichten laden. Daarna kan mijn Kotlin-applicatie mails naar de HTTP-route van de container sturen. Voor een build op mijn Mac kies ik <code>linux/amd64</code>. <a href="https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/">Bekijk de containervereisten</a>.</p>
+  <p>Voor de kennisgraaf zou ik in dezelfde regio <a href="https://www.scaleway.com/en/developers/api/serverless-jobs">Serverless Jobs</a> kiezen. Het script leest de nieuwe passages, schrijft de resultaten weg en stopt. Met een tijdschema kan ik dat elke nacht herhalen. Ik hoef daarvoor geen webserver in de container te starten.</p>
+  <p>In de <a href="https://www.scaleway.com/en/pricing/serverless/">Scaleway-prijslijst</a> staat voor beide diensten €0,000010 per vCPU-seconde en €0,000002 per GB-seconde. Als rekenvoorbeeld neem ik 2 vCPU’s en 4 GB geheugen. Controleer bij het aanmaken het tarief voor je regio.</p>
+  <pre><code>2 × €0,000010 + 4 × €0,000002 = €0,000028 per seconde
+3.600 seconden × €0,000028 = €0,1008 per uur</code></pre>
+  <p>Een nachttaak van tien minuten per dag komt in dertig dagen op 18.000 seconden. Dat is ongeveer <strong>€0,50 per maand</strong> aan rekenkracht vóór de gratis bundel. De prijslijst vermeldt maandelijks 200.000 vCPU-seconden en 400.000 GB-seconden gratis. Als die bundel nog helemaal beschikbaar is, past dit voorbeeld erin. Opslag en dataverkeer vallen buiten deze berekening.</p>
+  <h3>Koyeb in Frankfurt</h3>
+  <p>Bij Koyeb kan ik de mailrouter als webservice in <a href="https://www.koyeb.com/docs/reference/regions">Frankfurt</a> draaien. Voor een Standard <code>large</code> met 4 vCPU’s en 4 GB staat in de <a href="https://www.koyeb.com/docs/reference/instances">prijslijst</a> $0,000016 per seconde, oftewel $0,0576 per draaiuur. Het gaat hier om de prijs van de instantie. Eventuele abonnementskosten en dataverkeer komen daar nog bij.</p>
+  <p>Als ik <a href="https://www.koyeb.com/docs/run-and-scale/scale-to-zero">Scale-to-Zero</a> aanzet, is de standaardwachttijd voor deze instantie vijf minuten. Stel dat er om de vier minuten één mail binnenkomt. Dan blijft de instantie tussendoor draaien, ook als het indelen van elke mail één seconde kost. Daarom zou ik bij een proef zowel de responstijd als het aantal gefactureerde seconden bijhouden.</p>
+  <p>Het verschil met de calculator hierboven zit ook in de rekeneenheid. Hugging Face rekent bij Inference Endpoints en Jobs per minuut. Voor een vergelijking zou ik dezelfde reeks mails bij alle aanbieders afspelen. De uurprijzen hierboven horen bij verschillende machines. Het zijn rekenvoorbeelden, geen snelheidsmetingen.</p>
   <h2 id="batch">Een nacht door het HKH-archief</h2>
   <p>Voor de <a href="taken.html#archief">knowledge graph van de Historische Kring Heemskerk</a> wil ik dat een bezoeker direct naar een bron kan doorklikken. De namen en verbanden kan ik al verzamelen voordat iemand de site opent.</p>
   <ol>
