@@ -131,14 +131,25 @@ nav a[aria-current] { text-decoration: underline; }
   #taaktabel tbody tr { padding-block: .5rem; border-bottom: 1px solid var(--line); }
 }
 
-.proeven { padding: 0; margin: 2rem 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
-.proeven li { margin: 0; border-top: 1px solid var(--line); }
-.proeven a { display: block; height: 100%; padding: 1.15rem 0 1.45rem; text-decoration: none; }
-.proeven span, .soort { color: var(--rust); font-size: .85rem; font-weight: 650; }
+.proeven {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.4rem, 3vw, 2.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.proeven li { position: relative; margin: 0; padding: 1.25rem 0 1.6rem; border-top: 1px solid var(--line); }
+.taaknaam, .soort { color: var(--rust); font-size: .85rem; font-weight: 650; }
+.taaknaam { display: flex; align-items: center; gap: .55rem; }
+.taaknaam svg { flex: none; }
+.proeven h2 { margin: .6rem 0 .45rem; font-size: clamp(1.45rem, 2.2vw, 1.64rem); line-height: 1.14; letter-spacing: -.03em; }
+.proeven p { margin: 0; font-size: .92rem; line-height: 1.5; color: #344f4d; }
+.proeven a { color: var(--ink); text-decoration: none; }
+.proeven a::before { content: ""; position: absolute; inset: 0; }
+.proeven a::after { content: "→"; position: absolute; top: 1rem; right: 0; color: var(--teal); font: 1.2rem system-ui; }
+.proeven a:is(:hover, :focus-visible) { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; }
 article > h1 + .soort { margin-top: -1.5rem; }
-.proeven strong { display: block; margin: .35rem 0; font: 400 1.55rem/1.1 Georgia, serif; letter-spacing: -.025em; }
-.proeven small { display: block; font-size: .92rem; line-height: 1.5; }
-.proeven a:is(:hover, :focus-visible) strong { text-decoration: underline; }
 .terminal { display: flex; gap: .85rem; align-items: flex-start; }
 .terminal code { flex: 1; min-width: 0; }
 .terminal button { order: 1; cursor: pointer; color: white; background: transparent; border: 1px solid #a4b7b3; padding: .3rem .6rem; font: 600 .8rem system-ui; border-radius: .3rem; }
