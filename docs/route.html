@@ -20,7 +20,7 @@
 <article>
 <h1>Welk AI-model krijgt de vraag?</h1>
 <p class="soort">Text Classification · Jev 1.16 via OpenRouter</p>
-<p>Je kunt Jev ook laten kiezen welk model een vraag afhandelt. Voor de tijd in Tokio volstaat een functie. Voor een samenvatting kun je ScaleDown gebruiken, voor code Qwen Coder en voor een ontwerpvraag een krachtiger redeneermodel.</p>
+<p>Stel dat je één invoerveld hebt voor alle vragen van je gebruikers. De een wil een afbeelding maken, de ander wil een stuk code laten schrijven. Je laat Jev kiezen uit vier gespecialiseerde modellen. Past de opdracht bij geen van de vier? Dan gaat die naar de algemene tekstgenerator Qwen3.5 9B.</p>
 <h3>Je API-sleutel invoeren</h3>
 <p>Voor deze proef heb je <a href="https://openrouter.ai/settings/keys">een OpenRouter-sleutel</a> en <code>jq</code> nodig. Op een Mac installeer je dat laatste met <code>brew install jq</code>. OpenRouter rekent per invoertoken. Bekijk het <a href="https://openrouter.ai/typesafe/jev-1.16">tarief van Jev 1.16</a> en gebruik fictieve teksten, want de invoer gaat naar OpenRouter en TypeSafe.</p>
 <p>Als <code>OPENROUTER_TOKEN</code> of <code>OPENROUTER_API_KEY</code> al is ingesteld, kun je deze stap overslaan. Voer anders het volgende commando uit in Terminal, plak je sleutel en druk op Enter. De sleutel blijft tijdens het plakken onzichtbaar.</p>
@@ -28,22 +28,29 @@
 <h3>Welke route kiest Jev?</h3>
 <p>Kies een voorbeeld. Het commando hieronder verandert mee. Kopieer het naar hetzelfde Terminal-venster en druk op Enter om één aanvraag te doen.</p>
 <label for="invoer">Voorbeeld van een vraag</label>
-<select id="invoer"><option value="Hoe laat is het nu in Tokio?">1. Hoe laat is het nu in Tokio?</option><option value="Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.">2. Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</option><option value="Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.">3. Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</option><option value="Moeten we onze monoliet opsplitsen als twee teams onafhankelijk willen deployen? Weeg beheerlast en foutgevoeligheid mee.">4. Moeten we onze monoliet opsplitsen als twee teams onafhankelijk willen deployen? Weeg beheerlast en foutgevoeligheid mee.</option><option value="Bekijk deze methode en leg kort uit of je hem zou opsplitsen.">5. Bekijk deze methode en leg kort uit of je hem zou opsplitsen.</option></select>
+<select id="invoer">
+  <option value="Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.">1. Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.</option>
+  <option value="Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.">2. Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</option>
+  <option value="Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.">3. Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</option>
+  <option value="Maak een illustratie van een monteur die een kassa repareert.">4. Maak een illustratie van een monteur die een kassa repareert.</option>
+  <option value="Schrijf een vriendelijke mail aan een klant om een afspraak te verzetten.">5. Schrijf een vriendelijke mail aan een klant om een afspraak te verzetten.</option>
+</select>
 <pre class="terminal"><code id="opdracht">curl -sS https://openrouter.ai/api/v1/decisions \
   -H "Authorization: Bearer ${OPENROUTER_TOKEN:-${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}}" \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "typesafe/jev-1.16",
-    "state": "Hoe laat is het nu in Tokio?",
+    "state": "Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.",
     "questions": {
       "route": {
         "type": "choice",
-        "instructions": "Welke route kan dit verzoek het eenvoudigst afhandelen? Kies op basis van het gewenste resultaat.",
+        "instructions": "Welk model past het best bij het gevraagde resultaat? Kies een specialist als die past. Kies anders Qwen3.5 9B.",
         "criteria": {
-          "Functie": "Een exacte berekening of een actuele waarde die een ingebouwde functie kan ophalen.",
-          "Kort": "Een aangeleverde tekst samenvatten of inkorten.",
-          "Code": "Code schrijven, aanvullen of repareren.",
-          "Analyse": "Meerdere opties afwegen, een ontwerp beoordelen of een complexe keuze onderbouwen."
+          "BGE-M3": "Teksten omzetten in vectoren om op betekenis te zoeken of teksten te vergelijken.",
+          "ScaleDown Summarize": "Een aangeleverde tekst samenvatten of inkorten.",
+          "Qwen3 Coder Next": "Programmacode schrijven, aanvullen of repareren.",
+          "Gemini 2.5 Flash Image": "Een afbeelding maken of bewerken.",
+          "Qwen3.5 9B": "Algemene tekstgenerator voor alle overige vragen en schrijfopdrachten."
         }
       }
     }
@@ -65,7 +72,15 @@
 </script>
 <h3>Hoe lees je de uitkomst?</h3>
 <p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
-<p>Kies nu het vijfde voorbeeld en voer het aangepaste commando uit. Let op de laatste vraag. Het woord ‘methode’ doet aan programmeren denken, maar de gebruiker vraagt om een afweging. Jev kiest Analyse. De applicatie moet daarna zelf de gekozen functie of het bijbehorende model aanroepen.</p>
+<p>Vergelijk de eerste en de vijfde vraag. Voor zoeken in bestaande mails koos Jev tijdens de proef BGE-M3. Voor het schrijven van een nieuwe mail koos het Qwen3.5 9B. Dat is de algemene tekstgenerator voor opdrachten die buiten de vier specialisaties vallen.</p>
+<p>Dit commando roept alleen Jev aan. Om het verzoek uit te voeren moet je applicatie de keuze koppelen aan het juiste model en de bijbehorende API.</p>
+<dl>
+  <dt>BGE-M3</dt><dd><a href="https://openrouter.ai/baai/bge-m3"><code>baai/bge-m3</code></a></dd>
+  <dt>ScaleDown Summarize</dt><dd><a href="https://openrouter.ai/scaledown/summarize"><code>scaledown/summarize</code></a></dd>
+  <dt>Qwen3 Coder Next</dt><dd><a href="https://openrouter.ai/qwen/qwen3-coder-next"><code>qwen/qwen3-coder-next</code></a></dd>
+  <dt>Gemini 2.5 Flash Image</dt><dd><a href="https://openrouter.ai/google/gemini-2.5-flash-image"><code>google/gemini-2.5-flash-image</code></a></dd>
+  <dt>Qwen3.5 9B</dt><dd><a href="https://openrouter.ai/qwen/qwen3.5-9b"><code>qwen/qwen3.5-9b</code></a></dd>
+</dl>
 <p><a href="prioriteit.html">Probeer ook de vier prioriteiten →</a></p>
 </article>
 </main>

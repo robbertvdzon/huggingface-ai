@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=fa83605571">
+  <link rel="stylesheet" href="stijl.css?v=7e9374dc2c">
 </head>
 <body>
 <header>
@@ -115,9 +115,10 @@
     </table>
 </div>
 
-    <h2>Hoe kiest een model zonder te chatten?</h2>
-    <p>Stel dat de servicedesk een mail krijgt over een kapotte kassa. De software moet beslissen of er meteen iemand gebeld moet worden. Hoe zou je die beslissing in je code verwerken als het model een alinea tekst terugstuurt?</p>
-    <p>Bij <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> van TypeSafe leg je de mogelijke antwoorden vooraf vast. Je stuurt de tekst in <code>state</code> naar de <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API van OpenRouter</a>. De prompt bestaat uit een vraag (<code>instructions</code>) en een beschrijving per keuze (<code>criteria</code>). Met <code>type: choice</code> krijg je één keuze en de scores voor alle opties terug. Dat is een vorm van tekstclassificatie.</p>
+    <h2>Hoe werkt een classificatiemodel als Jev?</h2>
+    <p>De meeste frontiermodellen die je via een chat gebruikt, zijn tekstgeneratoren. Vraag je zo’n model wat je met een storingsmail moet doen, dan kan het een advies schrijven. Voor je servicedesksoftware wil je misschien alleen weten of de telefoon van de dienstdoende collega moet overgaan.</p>
+    <p><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16 van TypeSafe</a> is een voorbeeld van een classificatiemodel. Het genereert geen vrije tekst. Je geeft vooraf de mogelijke antwoorden op en Jev kiest er één. Je code kan die keuze direct gebruiken, bijvoorbeeld in een <code>switch</code>.</p>
+    <p>Via de <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API van OpenRouter</a> stuur je de tekst in <code>state</code>. De prompt bestaat uit een vraag (<code>instructions</code>) en een beschrijving per keuze (<code>criteria</code>). Met <code>type: choice</code> krijg je de keuze en de scores voor alle opties terug.</p>
     <h3>Moet deze mail direct behandeld worden?</h3>
     <p>Deze servicedesk gebruikt vier prioriteiten. Bij P1 gaat de telefoon van de dienstdoende collega. Een verzoek met P4 kan wachten tot de volgende planningsronde.</p>
     <blockquote><strong>Welke prioriteit heeft deze mail voor de servicedesk? Beoordeel de impact en de beschikbare uitwijkmogelijkheden.</strong><dl><dt>P1</dt><dd>Direct ingrijpen. Een kritieke dienst ligt stil en er is geen uitwijkmogelijkheid.</dd><dt>P2</dt><dd>Vandaag oppakken. Het werk is ernstig verstoord, maar kan deels doorgaan.</dd><dt>P3</dt><dd>Regulier inplannen. Een beperkt probleem met een bruikbaar alternatief.</dd><dt>P4</dt><dd>Geen storing. Een informatievraag of een verzoek voor later.</dd></dl></blockquote>
@@ -137,22 +138,31 @@
     <p>Bij de laatste mail is onduidelijk hoeveel kassa’s nog werken. Jev kiest P1 met 62%, terwijl P2 ook 36% krijgt. Je kunt zo’n twijfelgeval aan een medewerker voorleggen. Een nuttige vervolgvraag is dan ‘Kunnen klanten nog ergens afrekenen?’</p>
     <p><a href="prioriteit.html">Probeer de vier prioriteiten met curl →</a></p>
     <h3>Welk AI-model krijgt de vraag?</h3>
-    <p>Je kunt Jev ook laten kiezen welk model een vraag afhandelt. Voor de tijd in Tokio volstaat een functie. Voor een samenvatting kun je ScaleDown gebruiken, voor code Qwen Coder en voor een ontwerpvraag een krachtiger redeneermodel.</p>
-    <blockquote><strong>Welke route kan dit verzoek het eenvoudigst afhandelen? Kies op basis van het gewenste resultaat.</strong><dl><dt>Functie</dt><dd>Een exacte berekening of een actuele waarde die een ingebouwde functie kan ophalen.</dd><dt>Kort</dt><dd>Een aangeleverde tekst samenvatten of inkorten.</dd><dt>Code</dt><dd>Code schrijven, aanvullen of repareren.</dd><dt>Analyse</dt><dd>Meerdere opties afwegen, een ontwerp beoordelen of een complexe keuze onderbouwen.</dd></dl></blockquote>
+    <p>Stel dat je één invoerveld hebt voor alle vragen van je gebruikers. De een wil een afbeelding maken, de ander wil een stuk code laten schrijven. Je laat Jev kiezen uit vier gespecialiseerde modellen. Past de opdracht bij geen van de vier? Dan gaat die naar de algemene tekstgenerator Qwen3.5 9B.</p>
+    <blockquote class="modelkeuze"><strong>Welk model past het best bij het gevraagde resultaat? Kies een specialist als die past. Kies anders Qwen3.5 9B.</strong>
+      <dl>
+        <dt><a href="https://openrouter.ai/baai/bge-m3">BGE-M3</a></dt><dd>Teksten omzetten in vectoren om op betekenis te zoeken of teksten te vergelijken.</dd>
+        <dt><a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a></dt><dd>Een aangeleverde tekst samenvatten of inkorten.</dd>
+        <dt><a href="https://openrouter.ai/qwen/qwen3-coder-next">Qwen3 Coder Next</a></dt><dd>Programmacode schrijven, aanvullen of repareren.</dd>
+        <dt><a href="https://openrouter.ai/google/gemini-2.5-flash-image">Gemini 2.5 Flash Image</a></dt><dd>Een afbeelding maken of bewerken.</dd>
+        <dt><a href="https://openrouter.ai/qwen/qwen3.5-9b">Qwen3.5 9B</a></dt><dd>Algemene tekstgenerator voor alle overige vragen en schrijfopdrachten.</dd>
+      </dl>
+    </blockquote>
     <div class="scroll" role="region" tabindex="0" aria-label="Modelkeuze">
-<table class="besluit">
-      <caption>Modelkeuze · Gemeten scores van Jev 1.16 via OpenRouter</caption>
-      <thead><tr><th scope="col">Vraag</th><th scope="col">Functie</th><th scope="col">Kort</th><th scope="col">Code</th><th scope="col">Analyse</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Hoe laat is het nu in Tokio?</th><td class="gekozen"><span aria-hidden="true">Functie</span>100%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>0%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
-        <tr><th scope="row">Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</th><td><span aria-hidden="true">Functie</span>0%</td><td class="gekozen"><span aria-hidden="true">Kort</span>100%</td><td><span aria-hidden="true">Code</span>0%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
-        <tr><th scope="row">Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td class="gekozen"><span aria-hidden="true">Code</span>100%</td><td><span aria-hidden="true">Analyse</span>0%</td></tr>
-        <tr><th scope="row">Moeten we onze monoliet opsplitsen als twee teams onafhankelijk willen deployen? Weeg beheerlast en foutgevoeligheid mee.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>0%</td><td class="gekozen"><span aria-hidden="true">Analyse</span>100%</td></tr>
-        <tr><th scope="row">Bekijk deze methode en leg kort uit of je hem zou opsplitsen.</th><td><span aria-hidden="true">Functie</span>0%</td><td><span aria-hidden="true">Kort</span>0%</td><td><span aria-hidden="true">Code</span>1%</td><td class="gekozen"><span aria-hidden="true">Analyse</span>99%</td></tr>
-      </tbody>
-    </table>
-</div>
-    <p>Let op de laatste vraag. Het woord ‘methode’ doet aan programmeren denken, maar de gebruiker vraagt om een afweging. Jev kiest Analyse. De applicatie moet daarna zelf de gekozen functie of het bijbehorende model aanroepen.</p>
+      <table class="besluit modelkeuze">
+        <caption>Modelkeuze · Gemeten scores van Jev 1.16 via OpenRouter</caption>
+        <thead><tr><th scope="col">Vraag</th><th scope="col">BGE-M3</th><th scope="col">ScaleDown Summarize</th><th scope="col">Qwen3 Coder Next</th><th scope="col">Gemini 2.5 Flash Image</th><th scope="col">Qwen3.5 9B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Zoek in het mailarchief naar berichten die hetzelfde betekenen als ‘mijn bestelling is te laat’.</th><td class="gekozen">99%</td><td>0%</td><td>0%</td><td>0%</td><td>1%</td></tr>
+          <tr><th scope="row">Vat dit in één zin samen. De winkel opent vrijdag later. Door onderhoud gaan de deuren om elf uur open.</th><td>0%</td><td class="gekozen">100%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+          <tr><th scope="row">Schrijf een Java-functie die dubbele ordernummers uit een lijst verwijdert.</th><td>0%</td><td>0%</td><td class="gekozen">100%</td><td>0%</td><td>0%</td></tr>
+          <tr><th scope="row">Maak een illustratie van een monteur die een kassa repareert.</th><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">100%</td><td>0%</td></tr>
+          <tr><th scope="row">Schrijf een vriendelijke mail aan een klant om een afspraak te verzetten.</th><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>De eerste en de laatste vraag gaan allebei over mail. Bij de eerste kiest Jev voor BGE-M3. Je applicatie kan daarmee de zoekvraag omzetten in een vector en die vergelijken met de vectoren van de mails in het archief. Bij de laatste vraag wil de gebruiker een nieuwe mail laten schrijven. Daar kiest Jev voor Qwen3.5 9B.</p>
+    <p>Jev geeft de modelnaam terug in <code>choice</code>. Je applicatie roept vervolgens zelf het gekozen model aan.</p>
     <p><a href="route.html">Probeer de modelrouter met curl →</a></p>
     <p>De percentages zijn de afgeronde waarden uit <code>probabilities</code> voor deze tien fictieve teksten. Ook een score van 100% kan bij een verkeerde keuze horen. Test je eigen regels met berichten waarvan de juiste uitkomst bekend is.</p>
 
