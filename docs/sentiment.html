@@ -19,7 +19,46 @@
 <main>
 <article>
 <h1>Het sentiment van een bericht bepalen</h1>
-<p class="soort">Text Classification</p>
+<p class="soort">Tekst classificeren met Ollama en REST</p>
+<p>Is een klant tevreden, ontevreden of stelt die gewoon een vraag? Laat <a href="https://ollama.com/library/qwen3.5:9b">Qwen3.5 9B</a> drie berichten beoordelen via de lokale API van Ollama. Je hebt hiervoor geen Python-script, uv of API-sleutel nodig.</p>
+<h3>1. Start Ollama op je Mac</h3>
+<p>Open de <a href="https://ollama.com/download/mac">Ollama-app</a>. Gebruik je alleen de commandoregel en draait er nog geen server? Start dan <code>ollama serve</code> en gebruik voor de rest een tweede Terminal-venster.</p>
+<p>Haal het model eenmalig op. De download is ongeveer 7,6 GB. Staat <code>qwen3.5:9b</code> al in <code>ollama list</code>, dan kun je deze stap overslaan.</p>
+<pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
+<p>Je hoeft geen chat te openen met <code>ollama run</code>. Bij het eerste verzoek laadt Ollama het model zelf.</p>
+<h3>2. Stuur drie berichten via REST</h3>
+<p>Met <code>curl</code> stuur je een POST-verzoek naar <a href="https://docs.ollama.com/api/chat">/api/chat</a> op je eigen computer. Het programma <code>jq</code> haalt de antwoordtekst uit de JSON. Ontbreekt het op je Mac? Installeer het met <code>brew install jq</code> of laat het laatste deel vanaf <code>| jq</code> weg om de volledige JSON te zien.</p>
+<pre class="terminal"><code>curl -fsS http://localhost:11434/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen3.5:9b",
+    "stream": false,
+    "think": false,
+    "options": {"temperature": 0},
+    "messages": [
+      {
+        "role": "system",
+        "content": "Geef per bericht alleen positief, negatief of neutraal. Eén label per regel, in dezelfde volgorde."
+      },
+      {
+        "role": "user",
+        "content": "De monteur was vriendelijk en alles werkt weer prima!\nWat een ellende, mijn oven is alweer kapot.\nKan de monteur vrijdag komen?"
+      }
+    ]
+  }' | jq -r '.message.content'</code></pre>
+<p>Het eerste bericht bevat de opdracht. Het tweede bevat drie zinnen, gescheiden door <code>\n</code>. Met <code>stream: false</code> krijg je één JSON-antwoord. Met <code>think: false</code> schakel je de denkmodus van dit model uit.</p>
+<h3>3. Bekijk de uitkomst</h3>
+<p>Dit gaf Qwen terug, in de volgorde van de drie berichten.</p>
+<pre><code>positief
+negatief
+neutraal</code></pre>
+<p>Probeer eens ‘Bedankt, maar de oven lekt nog steeds.’ in plaats van de laatste vraag. Verandert het label als je ‘Bedankt’ weglaat?</p>
+<h3>Waarom staat dit model op Hugging Face bij Image-Text-to-Text?</h3>
+<p><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5 9B</a> kan ook afbeeldingen verwerken. In deze proef geef je alleen tekst mee. Je gebruikt het chatmodel voor een classificatietaak en beschrijft de toegestane antwoorden in de prompt. Het model genereert tekst. Controleer daarom in je applicatie of je voor elk bericht precies één geldig label terugkrijgt.</p>
+<p>Een gespecialiseerd classificatiemodel geeft rechtstreeks scores voor vaste categorieën. Het model van NLP Town uit de blog kent bijvoorbeeld alleen één tot vijf sterren. Dat verschil merk je vooral bij de neutrale vraag over vrijdag.</p>
+<details>
+<summary>Vergelijk dezelfde berichten met de sterrenclassifier van NLP Town</summary>
+<p>Dit model gebruikt een andere uitvoerlaag en kun je niet rechtstreeks via de chat-API van Ollama aanroepen. Voor deze extra proef gebruik je de opdrachtregelversie van Transformers.</p>
   <p>Het <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment">meertalige BERT-model van NLP Town</a> is getraind op productreviews in zes talen, waaronder Nederlands. Het voorspelt een beoordeling van één tot vijf sterren. Hoeveel sterren zou je verwachten bij een neutrale vraag?</p>
 
 <h3>Wat doet uv?</h3>
@@ -55,6 +94,7 @@ beoordeel_tekst 'De monteur was vriendelijk en alles werkt weer prima!' \
 <p>Probeer deze twee zinnen in hetzelfde Terminal-venster.</p>
 <pre class="terminal"><code>beoordeel_tekst 'Bedankt, maar de oven lekt nog steeds.' 'De oven lekt nog steeds.'</code></pre>
 <p>Met ‘Bedankt’ kreeg de eerste zin twee sterren, de tweede één. De oven lekt in beide gevallen nog steeds. Voor een reparatiedienst is dit een goede reden om een klacht ook op de inhoud te beoordelen.</p>
+</details>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

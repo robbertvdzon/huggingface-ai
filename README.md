@@ -2,7 +2,7 @@
 
 [Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Lokale voorbeelden](https://robbertvdzon.github.io/huggingface-ai/taken.html)
 
-Open Terminal op je Mac. Installeer [uv](https://docs.astral.sh/uv/) zo nodig met `brew install uv`. Kies een voorbeeld en voer het commando uit vanuit een willekeurige map.
+Voor [sentimentanalyse via REST](https://robbertvdzon.github.io/huggingface-ai/sentiment.html) gebruik je Ollama. Voor de overige voorbeelden open je Terminal op je Mac. Installeer [uv](https://docs.astral.sh/uv/) zo nodig met `brew install uv`. Kies een voorbeeld en voer het commando uit vanuit een willekeurige map.
 
 ```sh
 uv run https://robbertvdzon.github.io/huggingface-ai/fill_mask.py 'De hoofdstad van Nederland is [MASK].'
