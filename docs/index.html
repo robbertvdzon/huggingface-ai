@@ -150,8 +150,15 @@
     <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
-    <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>
-    <p>Je kunt een bestaand model ook verder trainen voor een andere taak. Zo voorspelt <a href="https://huggingface.co/GroNLP/bert-base-dutch-cased">BERTje</a> een ontbrekend stukje tekst. Train je op dat basismodel een nieuwe uitvoerlaag met gelabelde namen, dan kun je een model voor Token Classification maken. <a href="fill-mask.html">Probeer Fill-Mask op je Mac</a>.</p>
+    <p>Stel dat je een model zoekt dat op basis van een tekst een video kan maken, of een model dat gespecialiseerd is in het vertalen van teksten.</p>
+    <p>Inmiddels weet je dat je daarvoor bij Hugging Face kunt filteren op <a href="https://huggingface.co/models?pipeline_tag=text-to-video">Text-to-Video</a> of <a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a>.</p>
+    <p>Maar daarmee ben je er nog niet. Bij Text-to-Video houd je ruim <strong>3.400 modellen</strong> over en bij Translation zelfs ruim <strong>20.000</strong>.</p>
+    <figure class="scherm">
+      <a href="vertalen.png"><img src="vertalen.png" alt="Hugging Face met links het geselecteerde filter Translation en rechts de 20.231 resultaten uitgelicht." loading="lazy"></a>
+    </figure>
+    <p>Hoe bepaal je nu welk van die modellen het meest geschikt is voor jouw toepassing?</p>
+    <p>Wil je het model lokaal draaien? Moet het Nederlands ondersteunen? Wil je het via een API kunnen aanroepen? En hoeveel geheugen heb je eigenlijk nodig?</p>
+    <p>Gelukkig biedt Hugging Face nog een aantal andere filters waarmee je de selectie flink kunt verkleinen.</p>
     <h3>Kun je alle 3,3 miljoen modellen via een API aanroepen?</h3>
     <p>Nee. Bij <a href="https://huggingface.co/models">Models zonder filters</a> stond de teller op 3.355.034. Dat getal verandert voortdurend. Het telt publieke modelpagina’s, van een basismodel tot tientallen versies die iemand verder heeft getraind of kleiner heeft gemaakt. Sommige pagina’s bevatten alleen een aanvulling op een ander model. Een downloadbare set bestanden vertelt je nog niet of ergens een server klaarstaat.</p>
     <p>Met <a href="https://huggingface.co/models?inference_provider=all">Inference Available</a> zie je welke modellen je volgens de Hub <strong>via Hugging Face</strong> kunt aanroepen bij een aangesloten aanbieder. Op 23 december 2026 waren dat 58.292 modelpagina’s voor alle taken samen, van beeldherkenning tot spraak en tekst.</p>
@@ -204,6 +211,7 @@
       <dt>Safetensors</dt><dd>Het bestandsformaat waarin de getrainde gewichten staan. Onder <strong>Files</strong> vind je <code>model.safetensors</code>.</dd>
       <dt>bert</dt><dd>De architectuur. De modelkaart vermeldt dat de maker een meertalig BERT-model verder heeft getraind op beoordelingen in zes talen, waaronder Nederlands.</dd>
     </dl>
+    <p>Je kunt een bestaand model ook verder trainen voor een andere taak. Zo voorspelt <a href="https://huggingface.co/GroNLP/bert-base-dutch-cased">BERTje</a> een ontbrekend stukje tekst. Train je op dat basismodel een nieuwe uitvoerlaag met gelabelde namen, dan kun je een model voor Token Classification maken. <a href="fill-mask.html">Probeer Fill-Mask op je Mac</a>.</p>
     <p>Bekijk ook de licentie en de testresultaten. Een model dat sterren voorspelt voor productreviews kan een neutrale klantvraag toch één ster geven. <a href="sentiment.html">Vergelijk de sterren met de labels die je bij Nimble zelf kiest.</a></p>
     <a class="cta" href="taken.html">Bekijk alle lokale voorbeelden →</a>
     <h2 id="diensten">Wat biedt Hugging Face nog meer?</h2>
