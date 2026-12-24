@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimble finetunen · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css?v=0995549331">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Nimble <em>finetunen</em></h1>
+<p>‘De monteur is gisteren geweest, maar de machine lekt nog steeds.’ Wie alleen het woord ‘lekt’ oppikt, kan denken aan een nieuwe reparatie. De woorden ‘gisteren geweest’ maken het verschil. Deze mail hoort bij Nazorg. Hoe goed leert <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble 9B</a> dat soort onderscheid te maken als je voorbeelden geeft?</p>
+<p>De twee proeven gebruiken dezelfde volgorde van trainingsmails, acht per stap. Na 200 stappen hebben beide varianten 1.600 mails gezien. LoRA met de afdelingsprompt scoort dan <strong>94,1%</strong> en de nieuwe classificatielaag <strong>83,7%</strong>. De aanpak én de invoer verschillen. Hoeveel van het verschil alleen door LoRA komt, kun je hieruit niet afleiden.</p>
+<figure class="nimble">
+  <figcaption><strong>● Classificatielaag</strong> &nbsp; <strong>■ LoRA met afdelingsprompt</strong></figcaption>
+  <div class="scroll" tabindex="0" role="region" aria-label="Validatie per 25 stappen">
+    <img src="nimble-validatie.svg" width="960" height="345" alt="De classificatielaag gaat van 17,3% naar 88,2% in 500 stappen. LoRA gaat van 77,9% naar 94,1% in 200 stappen.">
+  </div>
+  <figcaption>Elke 25 stappen is dezelfde set van 1.000 mails gecontroleerd. De grote stippen markeren de beste scores.</figcaption>
+</figure>
+<p>De tabellen tonen de stand per 100 stappen en het verschil ten opzichte van de vorige rij. <a href="nimble-validatie.csv" download>Download alle metingen per 25 stappen (CSV)</a>.</p>
+<h2>De bestaande keuzes van Nimble bijsturen</h2>
+<p>Nimble krijgt het onderwerp, de mailtekst en een korte uitleg van elk van de <a href="afdeling.html">zeven afdelingen</a>. Iedere afdeling heeft een letter. Het model geeft een score aan die zeven letters en de hoogste score bepaalt de keuze.</p>
+<p>Met LoRA train je kleine extra matrices die de berekening in het model bijsturen. Bij stap 0 veranderen ze nog niets. Daardoor begint deze proef al op 77,9%. De hoogste score was <strong>95,3% bij stap 175</strong>. De proef stopte na 200 stappen.</p>
+<div class="scroll" role="region" aria-label="Validatie LoRA" tabindex="0">
+<table class="meting"><thead><tr><th scope="col">Stap</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Correct</th><th scope="col">Verschil in aantal goed</th><th scope="col">Procentpunten</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>779</td><td>221</td><td>77,9%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">100</th><td>924</td><td>76</td><td>92,4%</td><td>+145</td><td>+14,5</td></tr>
+<tr><th scope="row">200</th><td>941</td><td>59</td><td>94,1%</td><td>+17</td><td>+1,7</td></tr>
+</tbody></table></div>
+<h2>Een nieuwe classificatielaag trainen</h2>
+<p>In deze proef krijgt Nimble alleen het onderwerp en de mailtekst. Het zet de tekst om in getallen. Een nieuwe laag leert daaruit welke afdeling de mail krijgt. Die laag begint met willekeurige gewichten. De 17,3% bij stap 0 zegt dus iets over de nieuwe laag, niet over hoe goed Nimble al afdelingen kon kiezen met de prompt.</p>
+<p>De hoogste score was <strong>89,2% bij stap 450</strong>. Bij stap 500 gingen er tien mails meer naar de verkeerde afdeling. De versie van stap 450 is bewaard.</p>
+<div class="scroll" role="region" aria-label="Validatie classificatielaag" tabindex="0">
+<table class="meting"><thead><tr><th scope="col">Stap</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Correct</th><th scope="col">Verschil in aantal goed</th><th scope="col">Procentpunten</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>173</td><td>827</td><td>17,3%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">100</th><td>782</td><td>218</td><td>78,2%</td><td>+609</td><td>+60,9</td></tr>
+<tr><th scope="row">200</th><td>837</td><td>163</td><td>83,7%</td><td>+55</td><td>+5,5</td></tr>
+<tr><th scope="row">300</th><td>872</td><td>128</td><td>87,2%</td><td>+35</td><td>+3,5</td></tr>
+<tr><th scope="row">400</th><td>887</td><td>113</td><td>88,7%</td><td>+15</td><td>+1,5</td></tr>
+<tr><th scope="row">500</th><td>882</td><td>118</td><td>88,2%</td><td>-5</td><td>−0,5</td></tr>
+</tbody></table></div>
+<h2>Hoe lang duurde dat op de Mac?</h2>
+<p>Bij de classificatielaag kostte het ongeveer 20 minuten om de eerste 2.400 trainingsmails en alle 1.000 validatiemails door Nimble te halen. Met die getallen in het geheugen duurden de eerste 300 trainingsstappen en de controles samen nog geen seconde.</p>
+<p>Voor LoRA moest Nimble de mails opnieuw verwerken. De afdelingsprompt maakte de invoer langer en de adapter gebruikt een tussenresultaat uit een ander deel van het model. De 1.000 validatiemails voorbereiden kostte ongeveer 46 minuten. Daarna duurden de 200 stappen met 1.600 trainingsmails en tussentijdse controles nog 78 minuten.</p>
+<h2>Waarom wijkt dit af van de eindtest?</h2>
+<p>Na elke 25 stappen gaat het model langs dezelfde <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/duizend/validatie.jsonl">1.000 validatiemails</a>. Die scores helpen bij het kiezen van een versie. Voor de uiteindelijke vergelijking met Jev en Qwen is er een aparte <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/duizend/eindtest.jsonl">eindtest</a>. De eerdere 82,5% van Nimble via Ollama hoort bij die eindtest. De getrainde varianten zijn daar nog niet op beoordeeld.</p>
+<details><summary>Gegevens en instellingen van de proef</summary>
+<p>De <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/zeven/train.jsonl">trainingsmails</a> komen uit de finetuneblog. Na het schudden met NumPy en seed 42 gebruikte de classificatielaag de eerste 4.000 mails en LoRA de eerste 1.600. Beide proeven draaiden met MLX op een Mac met M1 Max en 64 GB geheugen, met de lokale MXFP8-gewichten van Nimble 9B.</p>
+<p>Voor de classificatielaag zijn de gemiddelde en laatste verborgen toestand samengevoegd tot 8.192 getallen. De normalisatie is berekend op de eerste 2.400 trainingsmails en bij het hervatten na stap 300 behouden. De laag is getraind met Adam en leersnelheid 0,001.</p>
+<p>Voor LoRA bleven de oorspronkelijke gewichten vast. Alleen de adapters op <code>up_proj</code>, <code>gate_proj</code> en <code>down_proj</code> van het laatste blok werden getraind. Samen zijn dat 393.216 parameters, met rang 8, schaalfactor 2 en AdamW met leersnelheid 0,0001. De tussenresultaten vóór die drie bewerkingen zijn bewaard om de validatie snel te kunnen herhalen.</p></details>
+<p><a class="cta" href="./">← Terug naar het artikel</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

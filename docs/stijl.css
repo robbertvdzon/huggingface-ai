@@ -197,3 +197,9 @@ blockquote dd { margin: 0; }
 .meting td:nth-child(2) { color: var(--teal); font-weight: 700; }
 .meting tbody tr:nth-child(even) { background: #ecf1ea; }
 .scroll:has(.meting) { margin-bottom: 1.5rem; }
+
+.nimble { margin-block: 1.6rem; }
+.nimble img { display: block; width: 100%; min-width: 40rem; height: auto; }
+.nimble figcaption { text-align: center; font-size: .9rem; }
+.nimble strong { display: inline-block; color: var(--teal); }
+.nimble strong + strong { color: var(--rust); }

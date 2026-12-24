@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=bcd70bfcb3">
+  <link rel="stylesheet" href="stijl.css?v=0995549331">
 </head>
 <body>
 <header>
@@ -190,6 +190,18 @@
       <p><strong>Tijd per mail.</strong> De tabellen tonen de mediaan voor dezelfde 100 mails, één voor één verwerkt. Bij OpenRouter telt de netwerktijd mee. De oorspronkelijke Qwen2.5-test verwerkte meerdere mails tegelijk. Bij de losse tijdmeting weken 6 van de 100 keuzes van de standaardversie en 5 van de classificatielaag af van die eerdere test. De tabel behoudt de oorspronkelijke scores over alle 1.000 mails.</p>
       <p><strong>Kosten.</strong> De bedragen zijn de door OpenRouter gerapporteerde kosten voor de 1.000 mails, inclusief herhaalde aanvragen en exclusief de aparte tijdmeting. De resultaten gelden voor deze mails, instructies en instellingen.</p>
     </details>
+
+    <h3>Hoeveel beter wordt Nimble door finetuning?</h3>
+    <p>Stel dat je al een paar duizend mails hebt waarvan je weet welke afdeling ze heeft afgehandeld. Kan Nimble daarvan leren? Op 1.000 aparte validatiemails koos Nimble met de afdelingsprompt vóór het trainen 779 keer goed. Na 200 stappen met LoRA waren dat er <strong>941</strong>. Dat zijn 162 extra mails bij de juiste afdeling. De hoogste score kwam iets eerder, bij stap 175. Toen gingen 953 van de 1.000 mails goed.</p>
+    <p>De 82,5% in de lokale tabel komt uit de eindtest. Voor de grafiek zijn andere mails gebruikt, zodat je tijdens het trainen kunt volgen welke versie het beste werkt. Beide getrainde varianten moeten de eindtest nog doen.</p>
+    <figure class="nimble">
+  <figcaption><strong>● Classificatielaag</strong> &nbsp; <strong>■ LoRA met afdelingsprompt</strong></figcaption>
+  <div class="scroll" tabindex="0" role="region" aria-label="Validatie per 25 stappen">
+    <img src="nimble-validatie.svg" width="960" height="345" alt="De classificatielaag gaat van 17,3% naar 88,2% in 500 stappen. LoRA gaat van 77,9% naar 94,1% in 200 stappen.">
+  </div>
+  <figcaption>Elke 25 stappen is dezelfde set van 1.000 mails gecontroleerd. De grote stippen markeren de beste scores.</figcaption>
+</figure>
+    <p><a href="nimble.html">Bekijk de twee trainingsmethoden, tussenstanden en meetgegevens →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>
