@@ -21,6 +21,7 @@
 <h1>Welke afdeling krijgt de mail?</h1>
 <p class="soort">Text Classification · Jev 1.16 via OpenRouter</p>
 <p>Gebruik dezelfde zeven afdelingen als in de <a href="https://robbertvdzon.github.io/finetunen-ai/">finetuneproef</a>. Bij Jev geef je in elk verzoek een korte omschrijving van elke afdeling mee. Voor deze proef hoef je zelf geen model te trainen.</p>
+<p>Op dezelfde 1.000 testmails koos Jev in <strong>98,6%</strong> van de gevallen de juiste afdeling. Qwen2.5 0,5B met de getrainde classificatielaag haalde <strong>82,3%</strong>. <a href="nimble.html">Vergelijk de scores, snelheid en kosten van alle geteste modellen →</a></p>
 <h3>Je API-sleutel invoeren</h3>
 <p>Voor deze proef heb je <a href="https://openrouter.ai/settings/keys">een OpenRouter-sleutel</a> en <code>jq</code> nodig. Op een Mac installeer je dat laatste met <code>brew install jq</code>. OpenRouter rekent per invoertoken. Bekijk het <a href="https://openrouter.ai/typesafe/jev-1.16">tarief van Jev 1.16</a> en gebruik fictieve teksten, want de invoer gaat naar OpenRouter en TypeSafe.</p>
 <p>Als <code>OPENROUTER_TOKEN</code> of <code>OPENROUTER_API_KEY</code> al is ingesteld, kun je deze stap overslaan. Voer anders het volgende commando uit in Terminal, plak je sleutel en druk op Enter. De sleutel blijft tijdens het plakken onzichtbaar.</p>
