@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=0995549331">
+  <link rel="stylesheet" href="stijl.css?v=0ca3ec23ff">
 </head>
 <body>
 <header>
@@ -119,11 +119,12 @@
     <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor drie taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Text Classification – E-mails automatisch doorsturen</h3>
-    <p>Dit voorbeeld komt uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a>. Een reparatiedienst wil elke mail doorsturen naar een van de zeven afdelingen. Met een speciaal getrainde classificatielaag stuurde Qwen2.5 0,5B <strong>82,3%</strong> van de mails goed door. Op dezelfde 1.000 testmails haalde <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> <strong>98,6%</strong> zonder extra training voor de reparatiedienst. Dat zijn 163 extra mails bij de juiste afdeling. Ook lokaal lukte het om hoger te scoren. Met finetuning ging Nimble van <strong>82,5% naar 95,0%</strong>.</p>
-    <p>Hoe werkt dat met Jev? Bij elke mail stel je dezelfde vraag. ‘Welke afdeling van de reparatiedienst moet deze mail behandelen?’ Je geeft de afdelingen als labels mee en beschrijft kort wat elke afdeling doet. Jev geeft elk label een score. Zo is Planning er voor het wijzigen van bestaande afspraken en Nazorg voor problemen na een reparatie.</p>
+    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord. Bij <strong>Text Classification</strong> krijgt de tekst een label uit een vaste lijst. Vraagt een klant of de monteur een dag later kan komen? Dan kan je code met het label <code>Planning</code> de mail meteen doorsturen.</p>
+    <p>De reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> heeft zeven afdelingen. Op dezelfde 1.000 mails koos de kleine, gefinetunede Qwen in 82,3% van de gevallen de juiste afdeling. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> haalde zonder extra training <strong>98,6%</strong>.</p>
+    <p>Bij Jev geef je per afdeling een korte omschrijving mee. Je krijgt de gekozen afdeling terug én een score voor elke optie. De hoogste score per mail staat vetgedrukt.</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
-      <table class="besluit afdelingen">
-        <caption>Jev 1.16 via OpenRouter · Gemeten scores voor vijf fictieve mails</caption>
+      <table class="afdelingen">
+        <caption>Scores van Jev voor vijf fictieve mails</caption>
         <thead><tr><th scope="col">Mail</th><th scope="col">Inlichtingen</th><th scope="col">Nieuwe reparaties</th><th scope="col">Planning</th><th scope="col">Facturatie</th><th scope="col">Nazorg</th><th scope="col">Onderdelen</th><th scope="col">Klantenservice</th></tr></thead>
         <tbody>
           <tr><th scope="row">Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</th><td>0%</td><td>6%</td><td class="gekozen">92%</td><td>0%</td><td>1%</td><td>0%</td><td>1%</td></tr>
@@ -135,16 +136,16 @@
       </table>
     </div>
     <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
-    <p><a href="afdeling.html">Zelf proberen met de zeven afdelingen →</a><br>
-    <a href="nimble.html">Vergelijk de scores, snelheid en kosten van de modellen →</a></p>
+    <p><a href="afdeling.html">Bekijk de resultaten en probeer zelf een mail te classificeren →</a></p>
 
     <h3>Object Detection – Katten op een foto vinden</h3>
-    <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> alleen <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>. Een prompt is overbodig. Het model geeft per herkend object een label, een score en de coördinaten van een rechthoek terug.</p>
-    <p>In de uitvoer staat twee keer <code>cat</code>. Voor de linkerkat loopt het kader van pixel <code>(13, 52)</code> linksboven tot <code>(314, 470)</code> rechtsonder. Met die twee punten kan je applicatie het kader tekenen.</p>
+    <p>Een chatmodel dat foto’s kan bekijken, kan in woorden beschrijven wat er op de bank ligt. Met <strong>Object Detection</strong> krijg je voor elk herkend object ook de plek in de foto. Je code kan daarmee een kader om elke kat tekenen.</p>
+    <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a> zonder prompt. Het model geeft twee keer het label <code>cat</code> terug, elk met een score en vier coördinaten. Voor de linkerkat loopt het kader van pixel <code>(13, 52)</code> linksboven tot <code>(314, 470)</code> rechtsonder.</p>
     <p><a href="beeld.html">Bekijk de kaders om de katten en probeer een straatfoto →</a></p>
 
     <h3>Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
-    <p>Hoe vaak wordt het Wikipedia-artikel ‘Kerstmis’ op eerste kerstdag bekeken? Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> vier jaar aan dagelijkse paginaweergaven tot en met 23 december. Het model krijgt alleen getallen. Kan het daaruit afleiden dat er een piek aankomt?</p>
+    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Bij <strong>Time Series Forecasting</strong> geef je een reeks metingen in tijdsvolgorde en voorspelt het model de volgende waarden. Je code krijgt getallen terug die je direct in een grafiek kunt zetten.</p>
+    <p>Neem het aantal weergaven van het Wikipedia-artikel ‘Kerstmis’. Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> vier jaar aan dagelijkse paginaweergaven tot en met 23 december. Kan het model uit die reeks afleiden dat er twee dagen later een piek aankomt?</p>
     <p>Voor 25 december 2026 voorspelt Chronos 799 weergaven. Een jaar eerder waren het er 2.018. Op de oefenpagina zie je ook wat het model voor kerst 2025 zou hebben voorspeld en hoe dat uitpakte.</p>
     <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
 

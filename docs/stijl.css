@@ -78,7 +78,7 @@ li::marker { color: var(--green); font-weight: bold; }
 .scroll, pre { overflow-x: auto; }
 .scroll { max-width: 100%; }
 .scroll table { min-width: 30rem; overflow-wrap: normal; }
-.scroll .besluit { min-width: 37rem; }
+.scroll .afdelingen { min-width: 59rem; }
 .scroll #taaktabel { min-width: 44rem; }
 .scroll:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 table { border-collapse: collapse; width: 100%; font-size: .91rem; }
@@ -152,19 +152,18 @@ article > h1 + .soort { margin-top: -1.5rem; }
   .terminal button { display: block; margin: 0 0 .6rem auto; }
 }
 
-.besluit caption { text-align: left; color: var(--teal); font-weight: 650; padding-bottom: .6rem; }
-.besluit th[scope="row"] { background: transparent; font-weight: 400; }
-.besluit tr > :not(:first-child) { width: 11%; text-align: center; font-variant-numeric: tabular-nums; }
-.besluit td span { display: none; }
-.besluit .gekozen { background: var(--teal); color: white; font-weight: 700; }
+.afdelingen { font-size: .85rem; line-height: 1.45; }
+.afdelingen caption { text-align: left; padding-bottom: .5rem; }
+.afdelingen th, .afdelingen td { background: transparent; padding: .65rem .4rem; vertical-align: middle; }
+.afdelingen thead th { font-weight: 600; vertical-align: bottom; border-bottom: 1px solid #97ada6; }
+.afdelingen tbody th { width: 31%; font-weight: 400; }
+.afdelingen tr > :not(:first-child) { text-align: center; font-variant-numeric: tabular-nums; }
+.afdelingen td { color: #536462; }
+.afdelingen .gekozen { color: var(--teal); font-weight: 750; }
 blockquote:has(dl) { font: inherit; }
 blockquote dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin-bottom: 0; }
 blockquote dd { margin: 0; }
 #invoer { width: 100%; font: inherit; color: var(--ink); }
-
-.scroll .afdelingen { min-width: 64rem; }
-.afdelingen tr > :not(:first-child) { width: 10%; }
-.afdelingen th { hyphens: auto; }
 
 .detectie { margin: 1.5rem 0; max-width: 1020px; }
 .detectie.straat { max-width: 870px; }
@@ -190,16 +189,3 @@ blockquote dd { margin: 0; }
 .kerst div:last-of-type i { background: var(--rust); }
 .kerst strong { text-align: right; }
 .kerst figcaption { font-size: .86em; }
-
-.scroll .meting { min-width: 39rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.meting tbody th { background: transparent; font-weight: 500; }
-.meting tr > :not(:first-child) { text-align: right; }
-.meting td:nth-child(2) { color: var(--teal); font-weight: 700; }
-.meting tbody tr:nth-child(even) { background: #ecf1ea; }
-.scroll:has(.meting) { margin-bottom: 1.5rem; }
-
-.nimble { margin-block: 1.6rem; }
-.nimble img { display: block; width: 100%; min-width: 40rem; height: auto; }
-.nimble figcaption { text-align: center; font-size: .9rem; }
-.nimble strong { display: inline-block; color: var(--teal); }
-.nimble strong + strong { color: var(--rust); }

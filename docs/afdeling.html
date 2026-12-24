@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Welke afdeling krijgt de mail? · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
+  <link rel="stylesheet" href="stijl.css?v=0ca3ec23ff">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -19,9 +19,15 @@
 <main>
 <article>
 <h1>Welke afdeling krijgt de mail?</h1>
-<p class="soort">Text Classification · Jev 1.16 via OpenRouter</p>
-<p>Gebruik dezelfde zeven afdelingen als in de <a href="https://robbertvdzon.github.io/finetunen-ai/">finetuneproef</a>. Bij Jev geef je in elk verzoek een korte omschrijving van elke afdeling mee. Voor deze proef hoef je zelf geen model te trainen.</p>
-<p>Op dezelfde 1.000 testmails koos Jev in <strong>98,6%</strong> van de gevallen de juiste afdeling. Qwen2.5 0,5B met de getrainde classificatielaag haalde <strong>82,3%</strong>. <a href="nimble.html">Vergelijk de scores, snelheid en kosten van alle geteste modellen →</a></p>
+<p>Met <strong>Text Classification</strong> deel je een tekst in bij een van de categorieën die je vooraf kiest. Zo’n categorie heet een label. Bij <strong>Text Generation</strong> schrijft het model zelf een antwoord. Voor een reparatiedienst die mails automatisch doorstuurt, is één label vaak al genoeg.</p>
+<p>Neem de mail ‘De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?’ Het woord ‘weer’ wijst op een eerdere reparatie. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> geeft Nazorg de hoogste score (82%). Je code leest de keuze uit <code>choice</code> en kan de mail direct naar Nazorg sturen.</p>
+
+<h2>Hoe snel en hoe vaak goed?</h2>
+<p>Op de <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/duizend/eindtest.jsonl">1.000 testmails</a> uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">finetuneblog</a> koos Jev zonder extra training <strong>986 keer de juiste afdeling (98,6%)</strong>. Via OpenRouter was Jev in deze proef sneller dan de geteste chatmodellen. De mediane tijd per mail was 225 ms voor Jev en 1.635 ms voor Claude Opus 5.6. Opus had 999 mails goed.</p>
+<p>Ook lokaal kun je mails indelen. <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble 9B</a> ging op dezelfde mails van <strong>82,5% zonder finetuning naar 95,0% met finetuning</strong>. Dat zijn 125 extra mails bij de juiste afdeling.</p>
+
+<h2>Zelf proberen met Jev via OpenRouter</h2>
+<p>Je geeft de mail en de omschrijvingen van de zeven afdelingen mee in één verzoek. Je hoeft zelf geen model te trainen.</p>
 <h3>Je API-sleutel invoeren</h3>
 <p>Voor deze proef heb je <a href="https://openrouter.ai/settings/keys">een OpenRouter-sleutel</a> en <code>jq</code> nodig. Op een Mac installeer je dat laatste met <code>brew install jq</code>. OpenRouter rekent per invoertoken. Bekijk het <a href="https://openrouter.ai/typesafe/jev-1.16">tarief van Jev 1.16</a> en gebruik fictieve teksten, want de invoer gaat naar OpenRouter en TypeSafe.</p>
 <p>Als <code>OPENROUTER_TOKEN</code> of <code>OPENROUTER_API_KEY</code> al is ingesteld, kun je deze stap overslaan. Voer anders het volgende commando uit in Terminal, plak je sleutel en druk op Enter. De sleutel blijft tijdens het plakken onzichtbaar.</p>
