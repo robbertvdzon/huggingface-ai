@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoeveel bezoekers komen er morgen? · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Hoeveel bezoekers komen er morgen?</h1>
+<p class="soort">Time Series Forecasting · Chronos-Bolt Tiny op je Mac</p>
+<p>Het is zondagavond. Je hebt vier weken lang bijgehouden hoeveel mensen je website bezoeken. In deze proef gebruik je fictieve aantallen. Elke regel met zeven getallen begint op maandag en eindigt op zondag. In het weekend is het duidelijk rustiger.</p>
+<h3>Voorspel de volgende zeven dagen</h3>
+<p>Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. De eerste keer haalt uv Python en de pakketten op en downloadt de code <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a>. De berekening draait op de CPU van je Mac.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with chronos-forecasting==2.0.1 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
+import torch
+from chronos import BaseChronosPipeline
+
+torch.set_num_threads(1)
+model = BaseChronosPipeline.from_pretrained(
+    "amazon/chronos-bolt-tiny", device_map="cpu"
+)
+bezoekers = torch.tensor([
+    120, 132, 125, 141, 116, 62, 48,
+    127, 139, 128, 136, 121, 57, 51,
+    124, 134, 130, 142, 119, 64, 50,
+    131, 138, 132, 144, 125, 59, 53
+], dtype=torch.float32)
+kwantielen, _ = model.predict_quantiles(
+    bezoekers, prediction_length=7, quantile_levels=[0.1, 0.5, 0.9]
+)
+for dag, waarden in zip("ma di wo do vr za zo".split(), kwantielen[0]):
+    laag, midden, hoog = waarden.round().int().tolist()
+    print(f"{dag}  {midden} bezoekers ({laag}–{hoog})")
+PYTHON</code></pre>
+<h3>Hoe lees je de voorspelling?</h3>
+<p>Met <code>prediction_length=7</code> vraag je zeven stappen vooruit. Eén stap is hier één dag. Per dag zie je de mediaan en tussen haakjes het 10e en 90e percentiel van de voorspelling.</p>
+<pre><code>ma  74 bezoekers (30–112)
+di  96 bezoekers (42–140)
+wo  101 bezoekers (41–148)
+do  104 bezoekers (40–153)
+vr  104 bezoekers (37–153)
+za  89 bezoekers (20–138)
+zo  76 bezoekers (9–125)</code></pre>
+<h3>Hoe goed is die voorspelling?</h3>
+<p>Stel dat er maandag uiteindelijk 126 bezoekers kwamen. Chronos zat er 52 naast. Had je de 131 bezoekers van vorige maandag als voorspelling genomen, dan was de afwijking maar 5.</p>
+<p>Probeer dit met je eigen cijfers. Houd de laatste week apart, laat het model die week voorspellen en vergelijk voor alle zeven dagen de absolute afwijking met die van de week ervoor. Herhaal de proef voor meerdere weken om te zien welke methode meestal beter werkt.</p>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=7e9374dc2c">
+  <link rel="stylesheet" href="stijl.css?v=041c9aa934">
 </head>
 <body>
 <header>
@@ -101,7 +101,7 @@
         <tr><th scope="rowgroup" colspan="4">Tabular · Tabellen en tijdreeksen</th></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></th><td class="aantal"><span>Modellen </span>1.621</td><td>Uit kenmerken een categorie voorspellen</td><td>Uur, weer en dagtype → rustig, normaal of druk.</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="verkeer.html">Verkeer voorspellen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>De laatste zeven dagen aan tellingen → de komende vier kwartieren.</td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Vier weken dagtotalen → zeven voorspellingen. <a href="bezoekers.html">Bezoekersaantallen voorspellen →</a></td></tr>
       </tbody>
       <tbody>
         <tr><th scope="rowgroup" colspan="4">Reinforcement Learning · Acties en robotica</th></tr>
@@ -115,56 +115,42 @@
     </table>
 </div>
 
-    <h2>Hoe werkt een classificatiemodel als Jev?</h2>
-    <p>De meeste frontiermodellen die je via een chat gebruikt, zijn tekstgeneratoren. Vraag je zo’n model wat je met een storingsmail moet doen, dan kan het een advies schrijven. Voor je servicedesksoftware wil je misschien alleen weten of de telefoon van de dienstdoende collega moet overgaan.</p>
-    <p><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16 van TypeSafe</a> is een voorbeeld van een classificatiemodel. Het genereert geen vrije tekst. Je geeft vooraf de mogelijke antwoorden op en Jev kiest er één. Je code kan die keuze direct gebruiken, bijvoorbeeld in een <code>switch</code>.</p>
-    <p>Via de <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API van OpenRouter</a> stuur je de tekst in <code>state</code>. De prompt bestaat uit een vraag (<code>instructions</code>) en een beschrijving per keuze (<code>criteria</code>). Met <code>type: choice</code> krijg je de keuze en de scores voor alle opties terug.</p>
-    <h3>Moet deze mail direct behandeld worden?</h3>
-    <p>Deze servicedesk gebruikt vier prioriteiten. Bij P1 gaat de telefoon van de dienstdoende collega. Een verzoek met P4 kan wachten tot de volgende planningsronde.</p>
-    <blockquote><strong>Welke prioriteit heeft deze mail voor de servicedesk? Beoordeel de impact en de beschikbare uitwijkmogelijkheden.</strong><dl><dt>P1</dt><dd>Direct ingrijpen. Een kritieke dienst ligt stil en er is geen uitwijkmogelijkheid.</dd><dt>P2</dt><dd>Vandaag oppakken. Het werk is ernstig verstoord, maar kan deels doorgaan.</dd><dt>P3</dt><dd>Regulier inplannen. Een beperkt probleem met een bruikbaar alternatief.</dd><dt>P4</dt><dd>Geen storing. Een informatievraag of een verzoek voor later.</dd></dl></blockquote>
-    <div class="scroll" role="region" tabindex="0" aria-label="Prioriteit van een mail">
-<table class="besluit">
-      <caption>Prioriteit · Gemeten scores van Jev 1.16 via OpenRouter</caption>
-      <thead><tr><th scope="col">Binnengekomen mail</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">P4</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Sinds de update valt de enige kassa om de vijf minuten uit. Na een herstart doet hij het weer even.</th><td class="gekozen">92%</td><td>8%</td><td>0%</td><td>0%</td></tr>
-        <tr><th scope="row">Alleen contant betalen lukt nog. Er staat een flinke rij. Kunnen jullie snel komen?</th><td>20%</td><td class="gekozen">63%</td><td>16%</td><td>1%</td></tr>
-        <tr><th scope="row">De bonprinter hapert. We kunnen nog wel digitale bonnen sturen. Kunnen jullie morgen langskomen?</th><td>0%</td><td>7%</td><td class="gekozen">93%</td><td>0%</td></tr>
-        <tr><th scope="row">De kassa is de laatste tijd traag. Kunnen jullie er bij het volgende onderhoud naar kijken?</th><td>0%</td><td>0%</td><td>29%</td><td class="gekozen">71%</td></tr>
-        <tr><th scope="row">De kassa valt telkens uit. Kunnen jullie helpen?</th><td class="gekozen"><span aria-hidden="true">P1</span>62%</td><td><span aria-hidden="true">P2</span>36%</td><td><span aria-hidden="true">P3</span>2%</td><td><span aria-hidden="true">P4</span>0%</td></tr>
-      </tbody>
-    </table>
-</div>
-    <p>Bij de laatste mail is onduidelijk hoeveel kassa’s nog werken. Jev kiest P1 met 62%, terwijl P2 ook 36% krijgt. Je kunt zo’n twijfelgeval aan een medewerker voorleggen. Een nuttige vervolgvraag is dan ‘Kunnen klanten nog ergens afrekenen?’</p>
-    <p><a href="prioriteit.html">Probeer de vier prioriteiten met curl →</a></p>
-    <h3>Welk AI-model krijgt de vraag?</h3>
-    <p>Stel dat je één invoerveld hebt voor alle vragen van je gebruikers. De een wil een afbeelding maken, de ander wil een stuk code laten schrijven. Je laat Jev kiezen uit vier gespecialiseerde modellen. Past de opdracht bij geen van de vier? Dan gaat die naar de algemene tekstgenerator Qwen3.5 9B.</p>
-    <blockquote class="modelkeuze"><strong>Welk model past het best bij het gevraagde resultaat? Kies een specialist als die past. Kies anders Qwen3.5 9B.</strong>
-      <dl>
-        <dt><a href="https://openrouter.ai/baai/bge-m3">BGE-M3</a></dt><dd>Teksten omzetten in vectoren om op betekenis te zoeken of teksten te vergelijken.</dd>
-        <dt><a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a></dt><dd>Een aangeleverde tekst samenvatten of inkorten.</dd>
-        <dt><a href="https://openrouter.ai/qwen/qwen3-coder-next">Qwen3 Coder Next</a></dt><dd>Programmacode schrijven, aanvullen of repareren.</dd>
-        <dt><a href="https://openrouter.ai/google/gemini-2.5-flash-image">Gemini 2.5 Flash Image</a></dt><dd>Een afbeelding maken of bewerken.</dd>
-        <dt><a href="https://openrouter.ai/qwen/qwen3.5-9b">Qwen3.5 9B</a></dt><dd>Algemene tekstgenerator voor alle overige vragen en schrijfopdrachten.</dd>
-      </dl>
-    </blockquote>
-    <div class="scroll" role="region" tabindex="0" aria-label="Modelkeuze">
-      <table class="besluit modelkeuze">
-        <caption>Modelkeuze · Gemeten scores van Jev 1.16 via OpenRouter</caption>
-        <thead><tr><th scope="col">Vraag</th><th scope="col">BGE-M3</th><th scope="col">ScaleDown Summarize</th><th scope="col">Qwen3 Coder Next</th><th scope="col">Gemini 2.5 Flash Image</th><th scope="col">Qwen3.5 9B</th></tr></thead>
+    <h2>Een paar modeltypes in de praktijk</h2>
+    <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor vier taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
+
+    <h3>Text Classification – E-mails automatisch doorsturen</h3>
+    <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">blog over finetunen</a> moest Qwen elke mail van een reparatiedienst naar een van de zeven afdelingen sturen. Voor diezelfde taak kun je een classificatiemodel gebruiken. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> kiest uit de labels die je meegeeft en geeft elk label een score.</p>
+    <p>Bij elke mail stel je dezelfde vraag. ‘Welke afdeling van de reparatiedienst moet deze mail behandelen?’ Bij elk label beschrijf je kort wat die afdeling doet. Zo is Planning er voor het wijzigen van bestaande afspraken en Nazorg voor problemen na een reparatie.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
+      <table class="besluit afdelingen">
+        <caption>Jev 1.16 via OpenRouter · Gemeten scores voor vijf fictieve mails</caption>
+        <thead><tr><th scope="col">Mail</th><th scope="col">Inlichtingen</th><th scope="col">Nieuwe reparaties</th><th scope="col">Planning</th><th scope="col">Facturatie</th><th scope="col">Nazorg</th><th scope="col">Onderdelen</th><th scope="col">Klantenservice</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Zoek in mijn mail naar klachten die lijken op deze en zet de belangrijkste op een rij.</th><td class="gekozen">86%</td><td>2%</td><td>0%</td><td>0%</td><td>12%</td></tr>
-          <tr><th scope="row">Geef de kern van deze mail in één zin en bedenk een onderwerpregel. De monteur is ziek en komt morgen terug.</th><td>0%</td><td class="gekozen">70%</td><td>0%</td><td>0%</td><td>30%</td></tr>
-          <tr><th scope="row">Leg met een Java-voorbeeld uit hoe je dubbele ordernummers verwijdert.</th><td>0%</td><td>0%</td><td class="gekozen">97%</td><td>0%</td><td>3%</td></tr>
-          <tr><th scope="row">Maak een ontwerp voor een poster over de nieuwe openingstijden van onze winkel.</th><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">88%</td><td>12%</td></tr>
-          <tr><th scope="row">Maak van deze werkbon een korte bevestiging voor de klant. Oven gerepareerd, factuur volgt.</th><td>0%</td><td>27%</td><td>0%</td><td>0%</td><td class="gekozen">73%</td></tr>
+          <tr><th scope="row">Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</th><td>0%</td><td>6%</td><td class="gekozen">92%</td><td>0%</td><td>1%</td><td>0%</td><td>1%</td></tr>
+          <tr><th scope="row">Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?</th><td>12%</td><td class="gekozen">63%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>25%</td></tr>
+          <tr><th scope="row">De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</th><td>3%</td><td>0%</td><td>0%</td><td>7%</td><td class="gekozen">82%</td><td>0%</td><td>8%</td></tr>
+          <tr><th scope="row">Kan ik bij jullie ook terecht voor een nieuwe pomp?</th><td>34%</td><td>5%</td><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">61%</td><td>0%</td></tr>
+          <tr><th scope="row">De reparatie is nog niet betaald. Wanneer komt de monteur terug?</th><td>0%</td><td>0%</td><td>19%</td><td class="gekozen">44%</td><td>1%</td><td>0%</td><td>36%</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Waarom krijgt de tekstgenerator bij de laatste vraag 73% en het samenvattingsmodel 27%? Beide kunnen de werkbon inkorten. De klant wil ook een bevestiging ontvangen. Jev kiest hier voor Qwen3.5 9B. Bij de tweede vraag, die expliciet om de kern van een mail vraagt, kiest Jev juist voor ScaleDown Summarize.</p>
-    <p>Jev geeft de modelnaam terug in <code>choice</code>. Je applicatie roept vervolgens zelf het gekozen model aan.</p>
-    <p><a href="route.html">Probeer de modelrouter met curl →</a></p>
-    <p>De percentages zijn de afgeronde waarden uit <code>probabilities</code> voor deze tien fictieve teksten. De voorbeelden zijn gekozen om ook twijfelgevallen te laten zien. Een score van 93% bij één mail zegt niets over het percentage mails dat Jev in de praktijk goed indeelt. Test je eigen regels met berichten waarvan de juiste uitkomst bekend is.</p>
+    <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
+    <p><a href="afdeling.html">Zelf proberen met de zeven afdelingen →</a></p>
+
+    <h3>Sentence Similarity – Zoeken op betekenis</h3>
+    <p>Hoe vind je alle mails over het verzetten van een afspraak? Geef <a href="https://huggingface.co/BAAI/bge-m3">BGE-M3</a> de zoektekst ‘De afspraak met de monteur verzetten naar een andere dag’ en drie mails. Voor elke tekst krijg je een lijst van 1.024 getallen terug, een <em>embedding</em>.</p>
+    <p>Je code vergelijkt de embedding van de zoektekst met die van elke mail. ‘Kan de monteur een dag later komen?’ kwam bij de proef via OpenRouter met een score van 0,80 bovenaan, ook al komt het woord ‘verzetten’ er nergens in voor.</p>
+    <p><a href="zoeken.html">Zelf de drie mails op betekenis sorteren →</a></p>
+
+    <h3>Object Detection – Katten op een foto vinden</h3>
+    <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> alleen <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>. Een prompt is overbodig. Het model geeft per herkend object een label, een score en de coördinaten van een rechthoek terug.</p>
+    <p>In de uitvoer staat twee keer <code>cat</code>. Voor de linkerkat loopt het kader van pixel <code>(13, 52)</code> linksboven tot <code>(314, 470)</code> rechtsonder. Met die twee punten kan je applicatie het kader tekenen.</p>
+    <p><a href="beeld.html">Zelf de katten op de foto aanwijzen →</a></p>
+
+    <h3>Time Series Forecasting – Hoeveel bezoekers komen er morgen?</h3>
+    <p>Stel dat je elke dag de bezoekers van je website telt. Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> de 28 dagtotalen van de afgelopen vier weken, in de juiste volgorde. Vraag zeven stappen vooruit en je krijgt een voorspelling voor elke dag van de komende week.</p>
+    <p>Bij onze fictieve tellingen voorspelde het model 74 bezoekers voor maandag. De vier eerdere maandagen trokken er steeds minstens 120. Zou je dichter bij de werkelijke uitkomst zitten als je gewoon het aantal van vorige maandag overneemt?</p>
+    <p><a href="bezoekers.html">Zelf een week voorspellen en de uitkomst controleren →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>

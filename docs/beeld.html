@@ -19,8 +19,23 @@
 <main>
 <article>
 <h1>Katten op een foto aanwijzen</h1>
-<p class="soort">Beeld en tekst · Ollama en REST</p>
-<p>Waar staan de twee katten op <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>? Via Ollama kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> de kaders laten beschrijven. De taak op Hugging Face heet Image-Text-to-Text. Voor een gespecialiseerd Object Detection-model kun je de proef met DETR onderaan gebruiken.</p><h3>Eenmalig op je Mac</h3>
+<p class="soort">Object Detection · DETR op je Mac</p>
+<p>Geef DETR <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">de foto van de katten</a>. Het model herkent ook andere objecten op de foto. Zoek in de uitvoer naar de twee regels met het label <code>cat</code>.</p>
+<p>Voor deze proef gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
+from transformers import pipeline
+detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
+    model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
+url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png"
+for item in detecteer(url, threshold=0.8):
+    print(item["label"], item["box"])
+PYTHON</code></pre>
+<p><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> levert rechtstreeks objecten en kaders in pixels. Dit draait via Transformers. De drempel van 0,8 bepaalt welke objecten je te zien krijgt.</p>
+<pre><code>cat {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
+cat {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
+<p>Meet vanaf de linkerbovenhoek van de foto. De x-as loopt naar rechts en de y-as naar beneden. Het eerste kader begint 13 pixels van links en 52 pixels van boven.</p>
+<details><summary>Vergelijk met Qwen via Ollama en REST</summary><p class="soort">Beeld en tekst · Ollama en REST</p>
+<p>Waar staan de twee katten op <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>? Via Ollama kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> de kaders laten beschrijven. De taak op Hugging Face heet Image-Text-to-Text. </p><h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
 <p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
@@ -60,17 +75,7 @@ base64 &lt; "$foto" | tr -d '\n' | jq -Rs '{
     }
   ]
 }</code></pre>
-<p>Per kader zie je links, boven, rechts en onder. Het eerste kader begint bij 543, dus op ongeveer 54% van de breedte. Dat is de rechterkat. Qwen genereert deze getallen. Controleer de kaders op de foto.</p><details><summary>Object Detection met DETR in pixels</summary>
-<p>Voor deze vergelijking gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
-<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
-from transformers import pipeline
-detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
-    model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
-url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png"
-for item in detecteer(url, threshold=0.8):
-    print(item["label"], item["box"])
-PYTHON</code></pre>
-<p><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> levert rechtstreeks objecten en kaders in pixels. Dit draait via Transformers. De drempel van 0,8 bepaalt welke objecten je te zien krijgt.</p></details>
+<p>Per kader zie je links, boven, rechts en onder. Het eerste kader begint bij 543, dus op ongeveer 54% van de breedte. Dat is de rechterkat. Qwen genereert deze getallen. Controleer de kaders op de foto.</p></details>
 
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>

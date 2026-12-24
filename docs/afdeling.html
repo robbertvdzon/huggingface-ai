@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welke afdeling krijgt de mail? · Robbert van der Zon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
+  <script defer src="kopieer.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><span>R<b>⁄</b>Z</span> Robbert van der Zon</a>
+  <nav aria-label="Blog">
+    <a href="./">Artikel</a>
+    <a href="taken.html">Voorbeelden</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Welke afdeling krijgt de mail?</h1>
+<p class="soort">Text Classification · Jev 1.16 via OpenRouter</p>
+<p>Gebruik dezelfde zeven afdelingen als in de <a href="https://robbertvdzon.github.io/finetunen-ai/">finetuneproef</a>. Bij Jev geef je in elk verzoek een korte omschrijving van elke afdeling mee. Voor deze proef hoef je zelf geen model te trainen.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Voor deze proef heb je <a href="https://openrouter.ai/settings/keys">een OpenRouter-sleutel</a> en <code>jq</code> nodig. Op een Mac installeer je dat laatste met <code>brew install jq</code>. OpenRouter rekent per invoertoken. Bekijk het <a href="https://openrouter.ai/typesafe/jev-1.16">tarief van Jev 1.16</a> en gebruik fictieve teksten, want de invoer gaat naar OpenRouter en TypeSafe.</p>
+<p>Als <code>OPENROUTER_TOKEN</code> of <code>OPENROUTER_API_KEY</code> al is ingesteld, kun je deze stap overslaan. Voer anders het volgende commando uit in Terminal, plak je sleutel en druk op Enter. De sleutel blijft tijdens het plakken onzichtbaar.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_TOKEN</code></pre>
+<h3>Kies een mail</h3>
+<p>Het commando verandert mee met je keuze. Voer het in hetzelfde Terminal-venster uit. De mail staat in <code>state</code>, de instructie in <code>instructions</code> en de zeven afdelingen in <code>criteria</code>.</p>
+<label for="invoer">Mail aan de reparatiedienst</label>
+<select id="invoer">
+  <option value="Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?">1. Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</option>
+  <option value="Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?">2. Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?</option>
+  <option value="De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?">3. De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</option>
+  <option value="Kan ik bij jullie ook terecht voor een nieuwe pomp?">4. Kan ik bij jullie ook terecht voor een nieuwe pomp?</option>
+  <option value="De reparatie is nog niet betaald. Wanneer komt de monteur terug?">5. De reparatie is nog niet betaald. Wanneer komt de monteur terug?</option>
+</select>
+<pre class="terminal"><code id="opdracht">curl -sS https://openrouter.ai/api/v1/decisions \
+  -H "Authorization: Bearer ${OPENROUTER_TOKEN:-${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}}" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "typesafe/jev-1.16",
+    "state": "Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?",
+    "questions": {
+      "afdeling": {
+        "type": "choice",
+        "instructions": "Welke afdeling van de reparatiedienst moet deze mail behandelen?",
+        "criteria": {
+          "Inlichtingen": "Diensten, prijzen en voorwaarden",
+          "Nieuwe reparaties": "Een eerste reparatie of bezoek aanvragen",
+          "Planning": "Een bestaande afspraak wijzigen",
+          "Facturatie": "Facturen, betalingen en terugbetalingen",
+          "Nazorg": "Problemen na een eerdere reparatie",
+          "Onderdelen": "Een los onderdeel bestellen of ruilen",
+          "Klantenservice": "Vragen voor meerdere afdelingen"
+        }
+      }
+    }
+  }' | jq -e '
+  if .error then error(.error.message)
+  else .answers.afdeling | {
+    keuze: .choice,
+    percentages: (.probabilities | with_entries(.value |= (. * 100 | round)))
+  } end'</code></pre>
+<script>
+  const invoer = document.querySelector('#invoer');
+  const opdracht = document.querySelector('#opdracht');
+  const sjabloon = opdracht.textContent;
+  function kiesVoorbeeld() {
+    opdracht.textContent = sjabloon.replace(JSON.stringify(invoer.options[0].value), JSON.stringify(invoer.value));
+  }
+  invoer.addEventListener('change', kiesVoorbeeld);
+  kiesVoorbeeld();
+</script>
+<h3>Hoe lees je de uitkomst?</h3>
+<p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
+<p>Kies de vijfde mail. In de proef kreeg Facturatie 44% en Klantenservice 36%. Verwijder daarna in <code>state</code> de zin over de betaling en voer het commando nog eens uit. Welke afdeling krijgt nu de hoogste score?</p>
+<p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
+</article>
+</main>
+<footer>Robbert van der Zon · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a></footer>
+</body>
+</html>

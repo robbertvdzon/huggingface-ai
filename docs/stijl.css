@@ -162,9 +162,6 @@ blockquote dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem
 blockquote dd { margin: 0; }
 #invoer { width: 100%; font: inherit; color: var(--ink); }
 
-.scroll .besluit.modelkeuze { min-width: 53rem; }
-.modelkeuze tr > :not(:first-child) { width: 13%; }
-@media (max-width: 640px) {
-  .modelkeuze dl { display: block; }
-  .modelkeuze dt { margin-top: .75rem; }
-}
+.scroll .afdelingen { min-width: 64rem; }
+.afdelingen tr > :not(:first-child) { width: 10%; }
+.afdelingen th { hyphens: auto; }

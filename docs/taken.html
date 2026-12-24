@@ -18,8 +18,13 @@
 <main>
 <article>
 <h1>AI-modellen <em>zelf proberen</em></h1>
-<p>Alle negen voorbeelden draaien lokaal op je Mac. Je stuurt vanuit Terminal een REST-verzoek met <code>curl</code>. Zeven voorbeelden gebruiken Ollama. Voor Fill-Mask en verkeersdrukte start je een andere lokale server. Voor de lokale voorbeelden heb je geen account of API-sleutel nodig. Sentiment bepalen, zoeken op betekenis, code aanvullen en een werkbon inkorten kunnen ook via OpenRouter met een API-sleutel.</p>
+<p>Kies een proef en kopieer de commando’s naar Terminal op je Mac. Bij elk voorbeeld staat welke software je nodig hebt. Voor OpenRouter heb je een API-sleutel nodig. De lokale voorbeelden werken zonder account.</p>
 <ul class="proeven">
+  <li>
+    <div class="taaknaam"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5h20v14H2z M2 5l10 8L22 5"/></svg>Text Classification</div>
+    <h2><a href="afdeling.html">Mails doorsturen</a></h2>
+    <p><b>OpenRouter · REST</b><br>Laat Jev kiezen uit de zeven afdelingen van de reparatiedienst.</p>
+  </li>
   <li>
     <div class="taaknaam">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h3m12 0h3M3 19h13M10 9H9v6h1m4-6h1v6h-1"/></svg>
@@ -58,7 +63,7 @@
       Beeldherkenning
     </div>
     <h2><a href="beeld.html">Katten op een foto vinden</a></h2>
-    <p><b>Ollama · REST</b><br>Laat Qwen twee katten aanwijzen. Vergelijk de kaders met die van een Object Detection-model.</p>
+    <p><b>DETR of Ollama · lokaal</b><br>Vind de kaders van twee katten met DETR en vergelijk ze met de uitvoer van Qwen.</p>
   </li>
   <li>
     <div class="taaknaam">
@@ -91,6 +96,11 @@
     </div>
     <h2><a href="verkeer.html">Verkeersdrukte voorspellen</a></h2>
     <p><b>FastAPI · REST</b><br>Voorspel de verkeersdrukte voor een werkdag en een weekenddag met een regressiemodel.</p>
+  </li>
+  <li>
+    <div class="taaknaam"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18M5 16l4-7 4 5 7-10"/></svg>Time Series Forecasting</div>
+    <h2><a href="bezoekers.html">Bezoekers voorspellen</a></h2>
+    <p><b>Chronos-Bolt Tiny · lokaal</b><br>Voorspel zeven dagen op basis van vier weken aan bezoekersaantallen.</p>
   </li>
 </ul>
 </article>
