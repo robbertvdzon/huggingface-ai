@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=041c9aa934">
+  <link rel="stylesheet" href="stijl.css?v=c183cfbf1d">
 </head>
 <body>
 <header>
@@ -101,7 +101,7 @@
         <tr><th scope="rowgroup" colspan="4">Tabular · Tabellen en tijdreeksen</th></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></th><td class="aantal"><span>Modellen </span>1.621</td><td>Uit kenmerken een categorie voorspellen</td><td>Uur, weer en dagtype → rustig, normaal of druk.</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="verkeer.html">Verkeer voorspellen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Vier weken dagtotalen → zeven voorspellingen. <a href="bezoekers.html">Bezoekersaantallen voorspellen →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Vier jaar dagcijfers → een voorspelling voor kerst. <a href="bezoekers.html">Kerstdrukte voorspellen →</a></td></tr>
       </tbody>
       <tbody>
         <tr><th scope="rowgroup" colspan="4">Reinforcement Learning · Acties en robotica</th></tr>
@@ -116,7 +116,7 @@
 </div>
 
     <h2>Een paar modeltypes in de praktijk</h2>
-    <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor vier taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
+    <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor drie taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Text Classification – E-mails automatisch doorsturen</h3>
     <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">blog over finetunen</a> moest Qwen elke mail van een reparatiedienst naar een van de zeven afdelingen sturen. Voor diezelfde taak kun je een classificatiemodel gebruiken. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> kiest uit de labels die je meegeeft en geeft elk label een score.</p>
@@ -137,20 +137,15 @@
     <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
     <p><a href="afdeling.html">Zelf proberen met de zeven afdelingen →</a></p>
 
-    <h3>Sentence Similarity – Zoeken op betekenis</h3>
-    <p>Hoe vind je alle mails over het verzetten van een afspraak? Geef <a href="https://huggingface.co/BAAI/bge-m3">BGE-M3</a> de zoektekst ‘De afspraak met de monteur verzetten naar een andere dag’ en drie mails. Voor elke tekst krijg je een lijst van 1.024 getallen terug, een <em>embedding</em>.</p>
-    <p>Je code vergelijkt de embedding van de zoektekst met die van elke mail. ‘Kan de monteur een dag later komen?’ kwam bij de proef via OpenRouter met een score van 0,80 bovenaan, ook al komt het woord ‘verzetten’ er nergens in voor.</p>
-    <p><a href="zoeken.html">Zelf de drie mails op betekenis sorteren →</a></p>
-
     <h3>Object Detection – Katten op een foto vinden</h3>
     <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> alleen <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>. Een prompt is overbodig. Het model geeft per herkend object een label, een score en de coördinaten van een rechthoek terug.</p>
     <p>In de uitvoer staat twee keer <code>cat</code>. Voor de linkerkat loopt het kader van pixel <code>(13, 52)</code> linksboven tot <code>(314, 470)</code> rechtsonder. Met die twee punten kan je applicatie het kader tekenen.</p>
-    <p><a href="beeld.html">Zelf de katten op de foto aanwijzen →</a></p>
+    <p><a href="beeld.html">Bekijk de kaders om de katten en probeer een straatfoto →</a></p>
 
-    <h3>Time Series Forecasting – Hoeveel bezoekers komen er morgen?</h3>
-    <p>Stel dat je elke dag de bezoekers van je website telt. Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> de 28 dagtotalen van de afgelopen vier weken, in de juiste volgorde. Vraag zeven stappen vooruit en je krijgt een voorspelling voor elke dag van de komende week.</p>
-    <p>Bij onze fictieve tellingen voorspelde het model 74 bezoekers voor maandag. De vier eerdere maandagen trokken er steeds minstens 120. Zou je dichter bij de werkelijke uitkomst zitten als je gewoon het aantal van vorige maandag overneemt?</p>
-    <p><a href="bezoekers.html">Zelf een week voorspellen en de uitkomst controleren →</a></p>
+    <h3>Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
+    <p>Hoe vaak wordt het Wikipedia-artikel ‘Kerstmis’ op eerste kerstdag bekeken? Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> vier jaar aan dagelijkse paginaweergaven tot en met 23 december. Het model krijgt alleen getallen. Kan het daaruit afleiden dat er een piek aankomt?</p>
+    <p>Voor 25 december 2026 voorspelt Chronos 799 weergaven. Een jaar eerder waren het er 2.018. Op de oefenpagina zie je ook wat het model voor kerst 2025 zou hebben voorspeld en hoe dat uitpakte.</p>
+    <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>
@@ -170,6 +165,8 @@
     <dl class="filters">
       <dt>One-click Deployment · Waar staat die optie?</dt>
       <dd>Open <a href="https://huggingface.co/models">Models</a>, kies boven de filters het tabblad <strong>Other</strong> en scrol langs Inference Providers. Vlak boven Misc staat het kopje <strong>One-click Deployment</strong>. Je klikt op een van de opties eronder, bijvoorbeeld <a href="https://huggingface.co/models?other=endpoints_compatible">Inference Endpoints</a>. Zo vind je modellen waarvoor je zelf een betaalde server kunt starten. Wil je alleen een bestaande API aanroepen? Gebruik dan <strong>Inference Available</strong>.</dd>
+      <dt>Languages · In welke taal werk je?</dt>
+      <dd>Kies <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl">Dutch</a>. Op de peildatum bleven van 460.167 modellen voor Text Generation nog 1.763 over. Met <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl&amp;inference_provider=all">Inference Available</a> erbij waren het er drie. Het taalfilter gebruikt de tags van de maker. Probeer ook meertalige modellen zonder die tag op dezelfde Nederlandse mail.</dd>
       <dt>Libraries · Welke software kan de bestanden lezen?</dt>
       <dd>Gebruik je Transformers zoals in de BERTje-proef, kies dan <a href="https://huggingface.co/models?library=transformers">Transformers</a>. Voor een model in de browser kun je zoeken op <a href="https://huggingface.co/models?library=transformers.js">Transformers.js</a>. Hier staan ook bestandsformaten zoals GGUF en Safetensors. Roep je alleen een externe API aan, laat dit filter dan leeg.</dd>
       <dt>Apps · Waar wil je het model openen?</dt>
@@ -179,7 +176,13 @@
       <dt>Model Tree · Waar komt deze versie vandaan?</dt>
       <dd>Met <strong>Base</strong> zoek je het oorspronkelijke model. <strong>Finetunes</strong> zijn verder getrainde versies. <strong>Adapters</strong> bevatten aanpassingen waarvoor je ook het bijbehorende basismodel nodig hebt. <strong>Quantizations</strong> gebruiken minder bits per gewicht en vragen daardoor vaak minder geheugen.</dd>
     </dl>
-    <h3>OpenRouter, Hugging Face of Ollama?</h3>
+    <p>Zoek je een model voor persoonsgegevens? Combineer <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl">Token Classification en Dutch</a> en zoek binnen die selectie op <code>PII</code>.</p>
+    <figure class="scherm">
+      <a href="filters.png"><img src="filters.png" alt="Taakfilter en taal links, modelnaam en zoekresultaten rechts." loading="lazy"></a>
+      <figcaption>Hugging Face Models. Kies de taak (1) en de taal (2). Met een deel van de modelnaam (3) beperk je de resultaten (4). Klik voor de volledige grootte.</figcaption>
+    </figure>
+    <p>Controleer ook de labels. Het <a href="https://huggingface.co/Davlan/xlm-roberta-base-ner-hrl">meertalige model van Davlan</a> herkent personen, organisaties en locaties. Voor e-mailadressen heb je bijvoorbeeld het label <code>EMAIL</code> nodig. Zoek eens naar <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl&amp;search=nl-lokaal">nl-lokaal</a>.</p>
+    <h2>OpenRouter, Hugging Face of Ollama?</h2>
     <p>Neem <a href="https://huggingface.co/Qwen/Qwen3-14B">Qwen3 14B</a>. Dezelfde modelnaam ziet er bij elke dienst net iets anders uit. Zo controleer je of je het model daar ook echt kunt gebruiken.</p>
     <ol class="keuze">
       <li><strong>Via je bestaande OpenRouter-account.</strong> Zoek in <a href="https://openrouter.ai/models">Models</a> op <code>Qwen3 14B</code>. Open <a href="https://openrouter.ai/qwen/qwen3-14b">de modelpagina</a>, vergelijk onder Providers de tokenprijzen en de tijd tot het eerste token. Kopieer <code>qwen/qwen3-14b</code> naar het veld <code>model</code> in je HTTP-verzoek. Het Hugging Face-filter voor providers toont een andere selectie.</li>
@@ -187,15 +190,6 @@
       <li><strong>Lokaal via Ollama.</strong> Zoek in de <a href="https://ollama.com/library/qwen3:14b">Ollama-bibliotheek</a> naar de juiste modelgrootte. Met Ollama geïnstalleerd start je dit model vanuit Terminal met <code>ollama run qwen3:14b</code>. Controleer vooraf de downloadgrootte en houd extra geheugen vrij voor het gesprek. Zoek je op de Hub, combineer dan <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;apps=ollama">Text Generation en Apps → Ollama</a>. Bij geschikte GGUF-bestanden vind je het commando onder <a href="https://huggingface.co/docs/hub/ollama">Use this model → Ollama</a>.</li>
     </ol>
     <p>Een gespecialiseerd model zoals BERTje kun je ook rechtstreeks met de bibliotheek Transformers laden. Voor het <a href="fill-mask.html">invullen van een ontbrekend woord op je Mac</a> heb je dan geen externe server nodig.</p>
-    <h3>Hoe filter je op Nederlands?</h3>
-    <p>Kies <strong>Languages → Dutch</strong>. Op de peildatum bleven van de 460.167 resultaten voor Text Generation nog <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl">1.763 met de tag Dutch</a> over. Met het filter <a href="https://huggingface.co/models?pipeline_tag=text-generation&amp;language=nl&amp;inference_provider=all">Inference Providers</a> erbij bleven er drie over. De filters werken samen.</p>
-    <p>Het taalfilter kijkt naar de metadata. Een meertalig model kan prima Nederlands schrijven terwijl de tag ontbreekt. Probeer daarom ook een zoekopdracht zonder taalfilter. Geef kandidaten dezelfde Nederlandse klantmail en controleer of ze bijvoorbeeld een gevraagde datum bewaren en geen afspraak toezeggen.</p>
-    <p>Voor het aanwijzen van persoonsgegevens kies je <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl">Token Classification en Dutch</a>. Zoek binnen die selectie op <code>PII</code> (persoonlijk identificeerbare informatie) of een deel van een modelnaam.</p>
-    <figure class="scherm">
-      <a href="filters.png"><img src="filters.png" alt="Taakfilter en taal links, modelnaam en zoekresultaten rechts." loading="lazy"></a>
-      <figcaption>Hugging Face Models. Kies de taak (1) en de taal (2). Met een deel van de modelnaam (3) beperk je de resultaten (4). Klik voor de volledige grootte.</figcaption>
-    </figure>
-    <p>Controleer ook de labels. Het <a href="https://huggingface.co/Davlan/xlm-roberta-base-ner-hrl">meertalige model van Davlan</a> herkent personen, organisaties en locaties. Voor e-mailadressen heb je bijvoorbeeld het label <code>EMAIL</code> nodig. Zoek eens naar <a href="https://huggingface.co/models?pipeline_tag=token-classification&amp;language=nl&amp;search=nl-lokaal">nl-lokaal</a>.</p>
     <h2 id="modelkaart">Wat staat er allemaal op zo’n modelkaart?</h2>
     <p>Bekijk voor een voorbeeld van sentimentanalyse <a href="https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment">nlptown/bert-base-multilingual-uncased-sentiment</a>. Dat lijkt wel wat op een GitHub-repository. Voor de schuine streep staat de eigenaar, erachter de naam van de repository. Die hele combinatie gebruik je in je code. De <em>Model card</em> is de README van het model.</p>
     <figure class="scherm">

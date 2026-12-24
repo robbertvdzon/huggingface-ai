@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Katten op een foto aanwijzen · Robbert van der Zon</title>
+  <title>Objecten op een foto herkennen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=a39811d287">
+  <link rel="stylesheet" href="stijl.css?v=c183cfbf1d">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -18,22 +18,64 @@
 </header>
 <main>
 <article>
-<h1>Katten op een foto aanwijzen</h1>
+<h1>Wat herkent een model op een foto?</h1>
 <p class="soort">Object Detection · DETR op je Mac</p>
-<p>Geef DETR <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">de foto van de katten</a>. Het model herkent ook andere objecten op de foto. Zoek in de uitvoer naar de twee regels met het label <code>cat</code>.</p>
-<p>Voor deze proef gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
+<p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> een foto en je krijgt per object een label, een score en vier coördinaten. De browser tekent er hieronder een kader mee. Je hebt geen prompt nodig.</p>
+<h2>Waar liggen de twee katten?</h2>
+<figure class="detectie katten">
+  <div class="paar">
+    <div><strong>Origineel</strong><img width="640" height="480" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png" alt="Twee katten op een bank met afstandsbedieningen"></div>
+    <div><strong>Alleen de katten</strong>
+      <div class="kaders">
+        <img width="640" height="480" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png" alt="Twee katten op een bank met afstandsbedieningen">
+        <span class="kader cat" style="left:2.031%;top:10.833%;width:47.031%;height:87.083%" title="kat · 99,88%"><b>kat</b></span>
+        <span class="kader cat" style="left:53.906%;top:4.792%;width:46.094%;height:71.875%" title="kat · 99,87%"><b>kat</b></span>
+      </div>
+    </div>
+  </div>
+  <figcaption>Foto van <a href="https://huggingface.co/datasets/huggingface/documentation-images/blob/main/coco_sample.png">de Hugging Face-documentatie (COCO)</a> · 640 × 480 pixels</figcaption>
+</figure>
+<p>Voor deze vergelijking zie je alleen de resultaten met het label <code>cat</code>. DETR herkent ook de bank en twee afstandsbedieningen.</p>
+<pre><code>cat 0.9988 {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
+cat 0.9987 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
+<p>De oorsprong ligt linksboven in de foto. Het kader van de linkerkat begint 13 pixels naar rechts en 52 pixels naar beneden. Het eindigt bij (314, 470). Op een kleiner scherm schalen de kaders mee met de foto.</p>
+<h2>Wat valt er op in deze straat?</h2>
+<p>Hoeveel mensen zie je bij de bus? Kijk ook eens naar de linkerrand van de foto.</p>
+<figure class="detectie straat">
+  <div class="paar">
+    <div><strong>Origineel</strong><img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Voetgangers op de stoep voor een stadsbus"></div>
+    <div><strong>Alle zes detecties</strong>
+      <div class="kaders">
+        <img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Voetgangers op de stoep voor een stadsbus">
+        <span class="kader tie" style="left:34.321%;top:43.981%;width:2.222%;height:4.815%" title="stropdas · 85,64%"><b>stropdas</b></span>
+        <span class="kader person" style="left:27.284%;top:37.500%;width:15.062%;height:41.944%" title="persoon · 99,90%"><b>persoon</b></span>
+        <span class="kader person" style="left:82.469%;top:36.481%;width:17.407%;height:45.556%" title="persoon · 99,94%"><b>persoon</b></span>
+        <span class="kader person" style="left:0.000%;top:51.481%;width:9.136%;height:30.000%" title="persoon · 98,62%"><b>persoon</b></span>
+        <span class="kader person" style="left:6.790%;top:36.852%;width:23.210%;height:46.944%" title="persoon · 99,96%"><b>persoon</b></span>
+        <span class="kader bus" style="left:4.074%;top:21.296%;width:95.309%;height:47.037%" title="bus · 99,96%"><b>bus</b></span>
+      </div>
+    </div>
+  </div>
+  <figcaption>Foto van <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">Ultralytics</a> · 810 × 1080 pixels</figcaption>
+</figure>
+<p>Hetzelfde model vindt een bus, vier personen en een stropdas. Het kleine oranje kader valt binnen een groter kader. Een object kan dus onderdeel zijn van een ander object. De stropdas kreeg een score van 0,8564. Verhoog je de drempel van 0,8 naar 0,9, dan verdwijnt alleen die detectie.</p>
+<h2>Probeer beide foto’s op je Mac</h2>
+<p>Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. De eerste keer worden het model en de benodigde pakketten gedownload. De code haalt beide foto’s op en toont de labels, scores en coördinaten op je Mac.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
+import torch
 from transformers import pipeline
+torch.set_num_threads(1)
 detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
     model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
-url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png"
-for item in detecteer(url, threshold=0.8):
-    print(item["label"], item["box"])
+fotos = {
+    "Katten": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png",
+    "Straat": "https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg"
+}
+for naam, url in fotos.items():
+    print(naam)
+    for item in detecteer(url, threshold=0.8):
+        print(item["label"], round(item["score"], 4), item["box"])
 PYTHON</code></pre>
-<p><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> levert rechtstreeks objecten en kaders in pixels. Dit draait via Transformers. De drempel van 0,8 bepaalt welke objecten je te zien krijgt.</p>
-<pre><code>cat {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
-cat {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
-<p>Meet vanaf de linkerbovenhoek van de foto. De x-as loopt naar rechts en de y-as naar beneden. Het eerste kader begint 13 pixels van links en 52 pixels van boven.</p>
 <details><summary>Vergelijk met Qwen via Ollama en REST</summary><p class="soort">Beeld en tekst · Ollama en REST</p>
 <p>Waar staan de twee katten op <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>? Via Ollama kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> de kaders laten beschrijven. De taak op Hugging Face heet Image-Text-to-Text. </p><h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hoeveel bezoekers komen er morgen? · Robbert van der Zon</title>
+  <title>Kerstmis voorspellen met Chronos · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=c8fda72931">
+  <link rel="stylesheet" href="stijl.css?v=c183cfbf1d">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -18,44 +18,73 @@
 </header>
 <main>
 <article>
-<h1>Hoeveel bezoekers komen er morgen?</h1>
+<h1>Hoe vaak wordt ‘Kerstmis’ bekeken met kerst?</h1>
 <p class="soort">Time Series Forecasting · Chronos-Bolt Tiny op je Mac</p>
-<p>Het is zondagavond. Je hebt vier weken lang bijgehouden hoeveel mensen je website bezoeken. In deze proef gebruik je fictieve aantallen. Elke regel met zeven getallen begint op maandag en eindigt op zondag. In het weekend is het duidelijk rustiger.</p>
-<h3>Voorspel de volgende zeven dagen</h3>
-<p>Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. De eerste keer haalt uv Python en de pakketten op en downloadt de code <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a>. De berekening draait op de CPU van je Mac.</p>
+<p>Op 23 december 2026 werd het Nederlandse Wikipedia-artikel <a href="https://nl.wikipedia.org/wiki/Kerstmis">Kerstmis</a> 2.613 keer bekeken. Wat verwacht je voor eerste kerstdag? We geven <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> de dagelijkse aantallen van vier jaar en laten het model vier dagen vooruitkijken.</p>
+<h2>De afgelopen vier kerstdagen</h2>
+<p>Dit zijn de paginaweergaven op 25 december. Eén bezoeker kan de pagina meerdere keren openen. De telling komt uit de <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/nl.wikipedia.org/all-access/user/Kerstmis/daily/20211224/20261223">Wikimedia Pageviews API</a> en omvat alle apparaten met het filter <code>user</code>.</p>
+<figure class="kerst" aria-label="Paginaweergaven op eerste kerstdag">
+  <div><span>2022</span><i style="width:85.58%"></i><strong>5.135</strong></div>
+  <div><span>2023</span><i style="width:96.75%"></i><strong>5.805</strong></div>
+  <div><span>2024</span><i style="width:66.45%"></i><strong>3.987</strong></div>
+  <div><span>2025</span><i style="width:33.63%"></i><strong>2.018</strong></div>
+  <div><span>2026</span><i style="width:13.32%"></i><strong>799</strong></div>
+  <figcaption>Groen toont de tellingen. Oranje toont de voorspelling voor 25 december 2026.</figcaption>
+</figure>
+<h2>Ziet het model de kerstpiek aankomen?</h2>
+<p>Chronos voorspelt <strong>799 weergaven op 25 december 2026</strong>. Dat is opvallend laag. Het model krijgt alleen 1.461 getallen op volgorde. Het krijgt geen kalender, paginatitel of uitleg over feestdagen. Een jaarlijks patroon kan het alleen uit de reeks zelf halen.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Voorspelling voor kerst 2026">
+<table><thead><tr><th>December 2026</th><th>Voorspelling</th><th>10e–90e percentiel</th><th>Zelfde dag in 2025</th></tr></thead>
+<tbody><tr><td>24 december</td><td>994</td><td>523–1.757</td><td>1.934</td></tr>
+<tr><td>25 december</td><td>799</td><td>365–1.566</td><td>2.018</td></tr>
+<tr><td>26 december</td><td>663</td><td>280–1.398</td><td>894</td></tr>
+<tr><td>27 december</td><td>582</td><td>240–1.286</td><td>408</td></tr></tbody></table></div>
+<p>De voorspelling is de mediaan. De derde kolom geeft aan waar volgens het model de middelste 80% van de mogelijke uitkomsten ligt. Om te zien hoe betrouwbaar dat is, kunnen we de klok een jaar terugzetten.</p>
+<h2>Terug naar 23 december 2025</h2>
+<p>Voor deze controle verschuiven we de vier jaar invoer precies een jaar terug. Nu eindigt de reeks op 23 december 2025. De cijfers van 24 tot en met 27 december houden we apart. Als eenvoudige vergelijking gebruiken we telkens het aantal van dezelfde datum een jaar eerder.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Controle voor kerst 2025">
+<table><thead><tr><th>December 2025</th><th>Chronos</th><th>Zelfde dag in 2024</th><th>Werkelijk in 2025</th></tr></thead>
+<tbody><tr><td>24 december</td><td>906</td><td>4.096</td><td>1.934</td></tr>
+<tr><td>25 december</td><td>779</td><td>3.987</td><td>2.018</td></tr>
+<tr><td>26 december</td><td>696</td><td>1.838</td><td>894</td></tr>
+<tr><td>27 december</td><td>660</td><td>723</td><td>408</td></tr></tbody></table></div>
+<p>Op eerste kerstdag voorspelde Chronos 779 weergaven. Het werden er 2.018, zelfs meer dan de bovengrens van 1.396. Toch zat Chronos op elk van deze vier dagen dichter bij de werkelijke telling dan de schatting op basis van 2024. Eén kerstperiode is te weinig om te weten of dat meestal zo is.</p>
+<h2>Zelf beide proeven uitvoeren</h2>
+<p>De <a href="kerstmis.csv">vaste kopie van de dagcijfers</a> loopt van 24 december 2021 tot en met 23 december 2026. Zo kun je beide voorspellingen herhalen. Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. Het model draait op de CPU van je Mac.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with chronos-forecasting==2.0.1 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
 import torch
+import requests
+from datetime import date, timedelta
 from chronos import BaseChronosPipeline
+
+url = "https://robbertvdzon.github.io/huggingface-ai/kerstmis.csv"
+antwoord = requests.get(url, timeout=60)
+antwoord.raise_for_status()
+reeks = {}
+for regel in antwoord.text.splitlines()[1:]:
+    datum, aantal = regel.split(",")
+    reeks[date.fromisoformat(datum)] = int(aantal)
 
 torch.set_num_threads(1)
 model = BaseChronosPipeline.from_pretrained(
     "amazon/chronos-bolt-tiny", device_map="cpu"
 )
-bezoekers = torch.tensor([
-    120, 132, 125, 141, 116, 62, 48,
-    127, 139, 128, 136, 121, 57, 51,
-    124, 134, 130, 142, 119, 64, 50,
-    131, 138, 132, 144, 125, 59, 53
-], dtype=torch.float32)
-kwantielen, _ = model.predict_quantiles(
-    bezoekers, prediction_length=7, quantile_levels=[0.1, 0.5, 0.9]
-)
-for dag, waarden in zip("ma di wo do vr za zo".split(), kwantielen[0]):
-    laag, midden, hoog = waarden.round().int().tolist()
-    print(f"{dag}  {midden} bezoekers ({laag}–{hoog})")
+for jaar in (2025, 2026):
+    kerst = date(jaar, 12, 24)
+    dagen = [kerst - timedelta(days=i) for i in range(1461, 0, -1)]
+    invoer = torch.tensor([reeks[d] for d in dagen],
+                          dtype=torch.float32)
+    kwantielen, _ = model.predict_quantiles(
+        invoer, prediction_length=4, quantile_levels=[0.1, 0.5, 0.9]
+    )
+    for i, cijfers in enumerate(kwantielen[0]):
+        dag = kerst + timedelta(days=i)
+        laag, midden, hoog = cijfers.round().int().tolist()
+        echt = reeks.get(dag, "onbekend")
+        vorig = reeks[dag.replace(year=jaar - 1)]
+        print(dag, midden, laag, hoog, vorig, echt)
 PYTHON</code></pre>
-<h3>Hoe lees je de voorspelling?</h3>
-<p>Met <code>prediction_length=7</code> vraag je zeven stappen vooruit. Eén stap is hier één dag. Per dag zie je de mediaan en tussen haakjes het 10e en 90e percentiel van de voorspelling.</p>
-<pre><code>ma  74 bezoekers (30–112)
-di  96 bezoekers (42–140)
-wo  101 bezoekers (41–148)
-do  104 bezoekers (40–153)
-vr  104 bezoekers (37–153)
-za  89 bezoekers (20–138)
-zo  76 bezoekers (9–125)</code></pre>
-<h3>Hoe goed is die voorspelling?</h3>
-<p>Stel dat er maandag uiteindelijk 126 bezoekers kwamen. Chronos zat er 52 naast. Had je de 131 bezoekers van vorige maandag als voorspelling genomen, dan was de afwijking maar 5.</p>
-<p>Probeer dit met je eigen cijfers. Houd de laatste week apart, laat het model die week voorspellen en vergelijk voor alle zeven dagen de absolute afwijking met die van de week ervoor. Herhaal de proef voor meerdere weken om te zien welke methode meestal beter werkt.</p>
+<p>Elke regel toont de datum, de mediaan, het 10e en het 90e percentiel, het aantal van een jaar eerder en de werkelijke telling. Voor kerst 2026 staat daar <code>onbekend</code> omdat de opgeslagen reeks op 23 december stopt. Zodra Wikimedia ze heeft verwerkt, kun je <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/nl.wikipedia.org/all-access/user/Kerstmis/daily/20261224/20261227">de vier werkelijke dagcijfers ophalen</a>.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>
