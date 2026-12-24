@@ -119,8 +119,8 @@
     <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor drie taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Text Classification – E-mails automatisch doorsturen</h3>
-    <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">blog over finetunen</a> moest Qwen elke mail van een reparatiedienst naar een van de zeven afdelingen sturen. Voor diezelfde taak kun je een classificatiemodel gebruiken. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> kiest uit de labels die je meegeeft en geeft elk label een score.</p>
-    <p>Bij elke mail stel je dezelfde vraag. ‘Welke afdeling van de reparatiedienst moet deze mail behandelen?’ Bij elk label beschrijf je kort wat die afdeling doet. Zo is Planning er voor het wijzigen van bestaande afspraken en Nazorg voor problemen na een reparatie.</p>
+    <p>Dit voorbeeld komt uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a>. Een reparatiedienst wil elke mail doorsturen naar een van de zeven afdelingen. Met een speciaal getrainde classificatielaag stuurde Qwen2.5 0,5B <strong>82,3%</strong> van de mails goed door. Op dezelfde 1.000 testmails haalde <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> <strong>98,6%</strong> zonder extra training voor de reparatiedienst. Alleen al door een ander model te kiezen kwamen zo 163 extra mails bij de juiste afdeling terecht.</p>
+    <p>Hoe werkt dat met Jev? Bij elke mail stel je dezelfde vraag. ‘Welke afdeling van de reparatiedienst moet deze mail behandelen?’ Je geeft de afdelingen als labels mee en beschrijft kort wat elke afdeling doet. Jev geeft elk label een score. Zo is Planning er voor het wijzigen van bestaande afspraken en Nazorg voor problemen na een reparatie.</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
       <table class="besluit afdelingen">
         <caption>Jev 1.16 via OpenRouter · Gemeten scores voor vijf fictieve mails</caption>
@@ -135,7 +135,8 @@
       </table>
     </div>
     <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
-    <p><a href="afdeling.html">Zelf proberen met de zeven afdelingen →</a></p>
+    <p><a href="afdeling.html">Zelf proberen met de zeven afdelingen →</a><br>
+    <a href="nimble.html">Vergelijk de scores, snelheid en kosten van de modellen →</a></p>
 
     <h3>Object Detection – Katten op een foto vinden</h3>
     <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> alleen <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>. Een prompt is overbodig. Het model geeft per herkend object een label, een score en de coördinaten van een rechthoek terug.</p>
@@ -146,62 +147,6 @@
     <p>Hoe vaak wordt het Wikipedia-artikel ‘Kerstmis’ op eerste kerstdag bekeken? Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> vier jaar aan dagelijkse paginaweergaven tot en met 23 december. Het model krijgt alleen getallen. Kan het daaruit afleiden dat er een piek aankomt?</p>
     <p>Voor 25 december 2026 voorspelt Chronos 799 weergaven. Een jaar eerder waren het er 2.018. Op de oefenpagina zie je ook wat het model voor kerst 2025 zou hebben voorspeld en hoe dat uitpakte.</p>
     <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
-
-    <h2>Welk model stuurt de meeste mails goed door?</h2>
-    <p>Terug naar de reparatiedienst. Hoe vaak kiest een classificatiemodel als Jev de juiste afdeling? En wat levert het op als je dezelfde vraag aan een groot chatmodel stelt? Alle modellen kregen dezelfde <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/duizend/eindtest.jsonl">1.000 fictieve mails</a> uit de eindtest van de finetuneblog. Per mail is er één juiste afdeling. Ook een antwoord dat de code niet kan uitlezen telt als fout.</p>
-
-    <h3>Lokaal op de Mac</h3>
-    <p>Met een getrainde classificatielaag stuurt de kleine Qwen 544 mails meer naar de juiste afdeling dan de standaardversie. Daarmee komt hij op twee mails na gelijk met <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a>. Het verschil in snelheid is een stuk groter. De helft van de mails was met de classificatielaag binnen 64 milliseconden verwerkt. Bij Nimble duurde dat 1,7 seconde.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Eindtest op de Mac">
-      <table class="meting">
-        <thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Tijd per mail</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Nimble 9B</th><td>82,5%</td><td>825</td><td>175</td><td>1.702 ms</td></tr>
-          <tr><th scope="row">Qwen3.5 9B · soepel</th><td>76,9%</td><td>769</td><td>231</td><td>3.777 ms</td></tr>
-          <tr><th scope="row">Qwen2.5 0,5B + classificatielaag</th><td>82,3%</td><td>823</td><td>177</td><td>64 ms</td></tr>
-          <tr><th scope="row">Qwen2.5 0,5B · standaard</th><td>27,9%</td><td>279</td><td>721</td><td>52 ms</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Via OpenRouter</h3>
-    <p>Jev maakte 14 fouten, Claude Opus maar één. Voor die 13 extra goed bezorgde mails betaal je in deze proef ongeveer $ 1,92 meer. Jev was met 225 milliseconden per mail de snelste van de vier modellen via OpenRouter.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Eindtest OpenRouter">
-      <table class="meting">
-        <thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Tijd per mail</th><th scope="col">Kosten per 1.000</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Jev 1.16</th><td>98,6%</td><td>986</td><td>14</td><td>225 ms</td><td>$ 0,0107</td></tr>
-          <tr><th scope="row">Qwen3.5 9B · soepel</th><td>92,3%</td><td>923</td><td>77</td><td>737 ms</td><td>$ 0,0291</td></tr>
-          <tr><th scope="row">Qwen3.5 9B · strikt</th><td>57,5%</td><td>575</td><td>425</td><td>1.827 ms</td><td>$ 0,0467</td></tr>
-          <tr><th scope="row">Qwen2.5 72B · strikt</th><td>91,9%</td><td>919</td><td>81</td><td>577 ms</td><td>$ 0,1014</td></tr>
-          <tr><th scope="row">Claude Opus 5.6 · strikt</th><td>99,9%</td><td>999</td><td>1</td><td>1.635 ms</td><td>$ 1,9355</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p>Met dezelfde instructie en dezelfde soepele uitleesregel scoorde Qwen3.5 9B via Ollama 76,9% en via OpenRouter 92,3%. De modelnaam alleen zegt dus weinig over wat je in je eigen applicatie mag verwachten. Waar het verschil precies vandaan komt, is in deze proef niet onderzocht.</p>
-    <p><strong>Waarom staat Qwen3.5 twee keer in de OpenRouter-tabel?</strong> Stel dat het antwoord luidt ‘Deze mail hoort bij planning.’ Bij <strong>strikt</strong> moet het antwoord met het trefwoord beginnen. De code keurt deze zin dus af. Bij <strong>soepel</strong> telt het eerste geldige trefwoord in de tekst. Dan krijgt Planning de mail. Dat kan ook misgaan, bijvoorbeeld bij ‘Geen planning, maar een vraag over geld.’</p>
-    <p>In de strikte proef kon de code 389 antwoorden van Qwen3.5 niet uitlezen. Dat verklaart een groot deel van de fouten. Bij Jev krijg je de gekozen afdeling direct als veld terug. <a href="afdeling.html">Probeer het met een eigen mail →</a></p>
-
-    <details>
-      <summary>Hoe zijn de score, tijd en kosten gemeten?</summary>
-      <p><strong>Opdracht.</strong> Jev en Nimble kregen de zeven afdelingen met een korte omschrijving. De chatmodellen kregen dezelfde instructie om een trefwoord te kiezen. De strikte controle accepteert ook ‘Trefwoord’ gevolgd door een dubbele punt en de keuze. De twee proeven met Qwen3.5 via OpenRouter zijn apart uitgevoerd. Bij een afgebroken antwoord zonder bruikbare keuze kreeg het model een nieuwe aanvraag met een hogere tokenlimiet. Dat was bij Qwen3.5 via Ollama voor 527 mails nodig. Die extra tijd telt mee.</p>
-      <p><strong>Lokale test.</strong> Nimble en Qwen3.5 draaiden via Ollama op een Mac met M1 Max en 64 GB geheugen. De twee Qwen2.5-scores komen uit de <a href="https://robbertvdzon.github.io/finetunen-ai/methoden/">eerdere test met MLX</a>. De standaardversie koos uit zeven mogelijke vervolgtokens. Bij de andere versie koos een apart getrainde laag de afdeling.</p>
-      <p><strong>Tijd per mail.</strong> De tabellen tonen de mediaan voor dezelfde 100 mails, één voor één verwerkt. Bij OpenRouter telt de netwerktijd mee. De oorspronkelijke Qwen2.5-test verwerkte meerdere mails tegelijk. Bij de losse tijdmeting weken 6 van de 100 keuzes van de standaardversie en 5 van de classificatielaag af van die eerdere test. De tabel behoudt de oorspronkelijke scores over alle 1.000 mails.</p>
-      <p><strong>Kosten.</strong> De bedragen zijn de door OpenRouter gerapporteerde kosten voor de 1.000 mails, inclusief herhaalde aanvragen en exclusief de aparte tijdmeting. De resultaten gelden voor deze mails, instructies en instellingen.</p>
-    </details>
-
-    <h3>Hoeveel beter wordt Nimble door finetuning?</h3>
-    <p>Stel dat je al een paar duizend mails hebt waarvan je weet welke afdeling ze heeft afgehandeld. Kan Nimble daarvan leren? Op 1.000 aparte validatiemails koos Nimble met de afdelingsprompt vóór het trainen 779 keer goed. Na 200 stappen met LoRA waren dat er <strong>941</strong>. Dat zijn 162 extra mails bij de juiste afdeling. De hoogste score kwam iets eerder, bij stap 175. Toen gingen 953 van de 1.000 mails goed.</p>
-    <p>De 82,5% in de lokale tabel komt uit de eindtest. Voor de grafiek zijn andere mails gebruikt, zodat je tijdens het trainen kunt volgen welke versie het beste werkt. Beide getrainde varianten moeten de eindtest nog doen.</p>
-    <figure class="nimble">
-  <figcaption><strong>● Classificatielaag</strong> &nbsp; <strong>■ LoRA met afdelingsprompt</strong></figcaption>
-  <div class="scroll" tabindex="0" role="region" aria-label="Validatie per 25 stappen">
-    <img src="nimble-validatie.svg" width="960" height="345" alt="De classificatielaag gaat van 17,3% naar 88,2% in 500 stappen. LoRA gaat van 77,9% naar 94,1% in 200 stappen.">
-  </div>
-  <figcaption>Elke 25 stappen is dezelfde set van 1.000 mails gecontroleerd. De grote stippen markeren de beste scores.</figcaption>
-</figure>
-    <p><a href="nimble.html">Bekijk de twee trainingsmethoden, tussenstanden en meetgegevens →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat een klant een afspraak wil verzetten. Voor een conceptantwoord kun je beginnen met <a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a>. Dat levert ruim 460.000 resultaten op. Je kunt die lijst snel inkorten als je al weet waar je het model wilt gebruiken.</p>

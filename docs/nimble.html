@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nimble finetunen · Robbert van der Zon</title>
+  <title>Welk model stuurt de meeste mails goed door? · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=0995549331">
 </head>
@@ -17,9 +17,53 @@
 </header>
 <main>
 <article>
-<h1>Nimble <em>finetunen</em></h1>
+<h1>Welk model stuurt de meeste mails <em>goed door?</em></h1>
+<p>In de <a href="https://robbertvdzon.github.io/finetunen-ai/">blog over finetunen</a> leerde een kleine Qwen de mails van een reparatiedienst over zeven afdelingen te verdelen. Wat gebeurt er als je voor diezelfde taak een ander model kiest?</p>
+<p>Alle modellen in de twee tabellen hieronder kregen dezelfde <a href="https://robbertvdzon.github.io/finetunen-ai/qwen/data/duizend/eindtest.jsonl">1.000 fictieve mails</a> uit de eindtest. Per mail is er één juiste afdeling. Ook een antwoord dat de code niet kan uitlezen telt als fout.</p>
+<h3>Lokaal op de Mac</h3>
+<p>Met een getrainde classificatielaag stuurt de kleine Qwen 544 mails meer naar de juiste afdeling dan de standaardversie. Daarmee komt hij op twee mails na gelijk met <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a>. Het verschil in snelheid is een stuk groter. De helft van de mails was met de classificatielaag binnen 64 milliseconden verwerkt. Bij Nimble duurde dat 1,7 seconde.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Eindtest op de Mac">
+  <table class="meting">
+    <thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Tijd per mail</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nimble 9B</th><td>82,5%</td><td>825</td><td>175</td><td>1.702 ms</td></tr>
+      <tr><th scope="row">Qwen3.5 9B · soepel</th><td>76,9%</td><td>769</td><td>231</td><td>3.777 ms</td></tr>
+      <tr><th scope="row">Qwen2.5 0,5B + classificatielaag</th><td>82,3%</td><td>823</td><td>177</td><td>64 ms</td></tr>
+      <tr><th scope="row">Qwen2.5 0,5B · standaard</th><td>27,9%</td><td>279</td><td>721</td><td>52 ms</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Via OpenRouter</h3>
+<p>Jev maakte 14 fouten, Claude Opus maar één. Voor die 13 extra goed bezorgde mails betaal je in deze proef ongeveer $ 1,92 meer. Jev was met 225 milliseconden per mail de snelste van de vier modellen via OpenRouter.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Eindtest OpenRouter">
+  <table class="meting">
+    <thead><tr><th scope="col">Model</th><th scope="col">Score</th><th scope="col">Goed</th><th scope="col">Fout</th><th scope="col">Tijd per mail</th><th scope="col">Kosten per 1.000</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jev 1.16</th><td>98,6%</td><td>986</td><td>14</td><td>225 ms</td><td>$ 0,0107</td></tr>
+      <tr><th scope="row">Qwen3.5 9B · soepel</th><td>92,3%</td><td>923</td><td>77</td><td>737 ms</td><td>$ 0,0291</td></tr>
+      <tr><th scope="row">Qwen3.5 9B · strikt</th><td>57,5%</td><td>575</td><td>425</td><td>1.827 ms</td><td>$ 0,0467</td></tr>
+      <tr><th scope="row">Qwen2.5 72B · strikt</th><td>91,9%</td><td>919</td><td>81</td><td>577 ms</td><td>$ 0,1014</td></tr>
+      <tr><th scope="row">Claude Opus 5.6 · strikt</th><td>99,9%</td><td>999</td><td>1</td><td>1.635 ms</td><td>$ 1,9355</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Met dezelfde instructie en dezelfde soepele uitleesregel scoorde Qwen3.5 9B via Ollama 76,9% en via OpenRouter 92,3%. De modelnaam alleen zegt dus weinig over wat je in je eigen applicatie mag verwachten. Waar het verschil precies vandaan komt, is in deze proef niet onderzocht.</p>
+<p><strong>Waarom staat Qwen3.5 twee keer in de OpenRouter-tabel?</strong> Stel dat het antwoord luidt ‘Deze mail hoort bij planning.’ Bij <strong>strikt</strong> moet het antwoord met het trefwoord beginnen. De code keurt deze zin dus af. Bij <strong>soepel</strong> telt het eerste geldige trefwoord in de tekst. Dan krijgt Planning de mail. Dat kan ook misgaan, bijvoorbeeld bij ‘Geen planning, maar een vraag over geld.’</p>
+<p>In de strikte proef kon de code 389 antwoorden van Qwen3.5 niet uitlezen. Dat verklaart een groot deel van de fouten. Bij Jev krijg je de gekozen afdeling direct als veld terug. <a href="afdeling.html">Probeer het met een eigen mail →</a></p>
+
+<details>
+  <summary>Hoe zijn de score, tijd en kosten gemeten?</summary>
+  <p><strong>Opdracht.</strong> Jev en Nimble kregen de zeven afdelingen met een korte omschrijving. De chatmodellen kregen dezelfde instructie om een trefwoord te kiezen. De strikte controle accepteert ook ‘Trefwoord’ gevolgd door een dubbele punt en de keuze. De twee proeven met Qwen3.5 via OpenRouter zijn apart uitgevoerd. Bij een afgebroken antwoord zonder bruikbare keuze kreeg het model een nieuwe aanvraag met een hogere tokenlimiet. Dat was bij Qwen3.5 via Ollama voor 527 mails nodig. Die extra tijd telt mee.</p>
+  <p><strong>Lokale test.</strong> Nimble en Qwen3.5 draaiden via Ollama op een Mac met M1 Max en 64 GB geheugen. De twee Qwen2.5-scores komen uit de <a href="https://robbertvdzon.github.io/finetunen-ai/methoden/">eerdere test met MLX</a>. De standaardversie koos uit zeven mogelijke vervolgtokens. Bij de andere versie koos een apart getrainde laag de afdeling.</p>
+  <p><strong>Tijd per mail.</strong> De tabellen tonen de mediaan voor dezelfde 100 mails, één voor één verwerkt. Bij OpenRouter telt de netwerktijd mee. De oorspronkelijke Qwen2.5-test verwerkte meerdere mails tegelijk. Bij de losse tijdmeting weken 6 van de 100 keuzes van de standaardversie en 5 van de classificatielaag af van die eerdere test. De tabel behoudt de oorspronkelijke scores over alle 1.000 mails.</p>
+  <p><strong>Kosten.</strong> De bedragen zijn de door OpenRouter gerapporteerde kosten voor de 1.000 mails, inclusief herhaalde aanvragen en exclusief de aparte tijdmeting. De resultaten gelden voor deze mails, instructies en instellingen.</p>
+</details>
+
+<h2>Hoeveel beter wordt Nimble door finetuning?</h2>
 <p>‘De monteur is gisteren geweest, maar de machine lekt nog steeds.’ Wie alleen het woord ‘lekt’ oppikt, kan denken aan een nieuwe reparatie. De woorden ‘gisteren geweest’ maken het verschil. Deze mail hoort bij Nazorg. Hoe goed leert <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble 9B</a> dat soort onderscheid te maken als je voorbeelden geeft?</p>
-<p>De twee proeven gebruiken dezelfde volgorde van trainingsmails, acht per stap. Na 200 stappen hebben beide varianten 1.600 mails gezien. LoRA met de afdelingsprompt scoort dan <strong>94,1%</strong> en de nieuwe classificatielaag <strong>83,7%</strong>. De aanpak én de invoer verschillen. Hoeveel van het verschil alleen door LoRA komt, kun je hieruit niet afleiden.</p>
+<p>Voor de volgende twee proeven meten we de voortgang op 1.000 aparte validatiemails. Beide proeven gebruiken dezelfde volgorde van trainingsmails, acht per stap. Na 200 stappen hebben beide varianten 1.600 mails gezien. LoRA met de afdelingsprompt scoort dan <strong>94,1%</strong> en de nieuwe classificatielaag <strong>83,7%</strong>. De aanpak én de invoer verschillen. Hoeveel van het verschil alleen door LoRA komt, kun je hieruit niet afleiden.</p>
 <figure class="nimble">
   <figcaption><strong>● Classificatielaag</strong> &nbsp; <strong>■ LoRA met afdelingsprompt</strong></figcaption>
   <div class="scroll" tabindex="0" role="region" aria-label="Validatie per 25 stappen">
