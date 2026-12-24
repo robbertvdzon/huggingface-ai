@@ -190,3 +190,10 @@ blockquote dd { margin: 0; }
 .kerst div:last-of-type i { background: var(--rust); }
 .kerst strong { text-align: right; }
 .kerst figcaption { font-size: .86em; }
+
+.scroll .meting { min-width: 39rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meting tbody th { background: transparent; font-weight: 500; }
+.meting tr > :not(:first-child) { text-align: right; }
+.meting td:nth-child(2) { color: var(--teal); font-weight: 700; }
+.meting tbody tr:nth-child(even) { background: #ecf1ea; }
+.scroll:has(.meting) { margin-bottom: 1.5rem; }
