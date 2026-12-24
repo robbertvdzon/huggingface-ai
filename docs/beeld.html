@@ -21,6 +21,7 @@
 <h1>Wat herkent een model op een foto?</h1>
 <p class="soort">Object Detection · DETR op je Mac</p>
 <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> een foto en je krijgt per object een label, een score en vier coördinaten. De browser tekent er hieronder een kader mee. Je hebt geen prompt nodig.</p>
+<p>Voor de twee losse commando’s heb je <a href="https://docs.astral.sh/uv/">uv</a> nodig. Installeer het zo nodig met <code>brew install uv</code>. Plak het commando van je keuze in Terminal. De eerste keer download je ook het model en de benodigde pakketten.</p>
 <h2>Waar liggen de twee katten?</h2>
 <figure class="detectie katten">
   <div class="paar">
@@ -39,6 +40,20 @@
 <pre><code>cat 0.9988 {'xmin': 13, 'ymin': 52, 'xmax': 314, 'ymax': 470}
 cat 0.9987 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
 <p>De oorsprong ligt linksboven in de foto. Het kader van de linkerkat begint 13 pixels naar rechts en 52 pixels naar beneden. Het eindigt bij (314, 470). Op een kleiner scherm schalen de kaders mee met de foto.</p>
+<h3>Probeer de kattenfoto op je Mac</h3>
+<p>Dit commando toont alleen de katten. Verwijder de regels met <code>if</code> en <code>continue</code> om ook de andere objecten te zien.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
+import torch
+from transformers import pipeline
+torch.set_num_threads(1)
+detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
+    model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
+url = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png"
+for item in detecteer(url, threshold=0.8):
+    if item["label"] != "cat":
+        continue
+    print(item["label"], round(item["score"], 4), item["box"])
+PYTHON</code></pre>
 <h2>Wat valt er op in deze straat?</h2>
 <p>Hoeveel mensen zie je bij de bus? Kijk ook eens naar de linkerrand van de foto.</p>
 <figure class="detectie straat">
@@ -59,66 +74,18 @@ cat 0.9987 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
   <figcaption>Foto van <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">Ultralytics</a> · 810 × 1080 pixels</figcaption>
 </figure>
 <p>Hetzelfde model vindt een bus, vier personen en een stropdas. Het kleine oranje kader valt binnen een groter kader. Een object kan dus onderdeel zijn van een ander object. De stropdas kreeg een score van 0,8564. Verhoog je de drempel van 0,8 naar 0,9, dan verdwijnt alleen die detectie.</p>
-<h2>Probeer beide foto’s op je Mac</h2>
-<p>Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. De eerste keer worden het model en de benodigde pakketten gedownload. De code haalt beide foto’s op en toont de labels, scores en coördinaten op je Mac.</p>
+<h3>Probeer de straatfoto op je Mac</h3>
+<p>Dit commando laat alle objecten met een score vanaf 0,8 zien. Verander <code>threshold=0.8</code> in <code>threshold=0.9</code> om het verschil te zien.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
 import torch
 from transformers import pipeline
 torch.set_num_threads(1)
 detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
     model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
-fotos = {
-    "Katten": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png",
-    "Straat": "https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg"
-}
-for naam, url in fotos.items():
-    print(naam)
-    for item in detecteer(url, threshold=0.8):
-        print(item["label"], round(item["score"], 4), item["box"])
+url = "https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg"
+for item in detecteer(url, threshold=0.8):
+    print(item["label"], round(item["score"], 4), item["box"])
 PYTHON</code></pre>
-<details><summary>Vergelijk met Qwen via Ollama en REST</summary><p class="soort">Beeld en tekst · Ollama en REST</p>
-<p>Waar staan de twee katten op <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a>? Via Ollama kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> de kaders laten beschrijven. De taak op Hugging Face heet Image-Text-to-Text. </p><h3>Eenmalig op je Mac</h3>
-<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
-<pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
-<p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
-<h3>De lokale REST-aanroep</h3>
-<p>Het commando haalt de foto op en zet die met <code>base64</code> om in tekst voor het veld <code>images</code>. De vraag gebruikt een schaal van 0 tot 1.000 voor beide assen.</p><pre class="terminal"><code>foto=$(mktemp)
-curl -fsSL https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png -o "$foto" &amp;&amp;
-base64 &lt; "$foto" | tr -d '\n' | jq -Rs '{
-  model: "qwen3.5:9b",
-  images: [.],
-  stream: false,
-  think: false,
-  options: {temperature: 0},
-  format: "json",
-  prompt: "Locate each cat. Return JSON with key cats, an array of bounding boxes [xmin,ymin,xmax,ymax] normalized to 0-1000."
-}' | curl -fsS http://localhost:11434/api/generate \
-  -H 'Content-Type: application/json' --data-binary @- |
-  jq '.response | fromjson'</code></pre>
-<h3>Waar staan de katten?</h3><pre><code>{
-  "cats": [
-    {
-      "bbox_2d": [
-        543,
-        56,
-        998,
-        775
-      ],
-      "label": "cat"
-    },
-    {
-      "bbox_2d": [
-        10,
-        123,
-        495,
-        985
-      ],
-      "label": "cat"
-    }
-  ]
-}</code></pre>
-<p>Per kader zie je links, boven, rechts en onder. Het eerste kader begint bij 543, dus op ongeveer 54% van de breedte. Dat is de rechterkat. Qwen genereert deze getallen. Controleer de kaders op de foto.</p></details>
-
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>
