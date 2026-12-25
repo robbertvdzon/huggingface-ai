@@ -189,3 +189,41 @@ blockquote dd { margin: 0; }
 .kerst div:last-of-type i { background: var(--rust); }
 .kerst strong { text-align: right; }
 .kerst figcaption { font-size: .86em; }
+
+/* De drie voorbeelden tonen dezelfde route van invoer naar uitvoer. */
+.modelproef {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 24%) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.4rem 0;
+  padding: 1.3rem clamp(1rem, 3vw, 2.4rem);
+  border-block: 1px solid var(--line);
+  background: #fffdf8;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.modelproef .soort-io { display: block; font-size: .78rem; font-weight: 700; color: var(--teal); margin-bottom: .65rem; }
+.modelproef .modelnaam { display: flex; align-items: center; gap: .55rem; text-align: center; color: var(--rust); }
+.modelnaam::before, .modelnaam::after { content: ""; height: 1px; background: currentColor; flex: 1; }
+.modelnaam::after { height: 12px; clip-path: polygon(0 45%, calc(100% - 3px) 45%, calc(100% - 8px) 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, calc(100% - 8px) 100%, calc(100% - 3px) 55%, 0 55%); }
+.modelnaam a { color: inherit; max-width: 8em; font-weight: 700; }
+.modelproef q { display: block; font: 1.32rem/1.35 Georgia, serif; margin-bottom: .6rem; }
+.modelproef img { display: block; width: 100%; height: auto; }
+.modelproef .reeks { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .45rem .8rem; font-variant-numeric: tabular-nums; }
+.dagcijfers .reeks { grid-template-columns: 4.1em 1fr 3em; }
+.dagcijfers .reeks > :nth-child(3n) { text-align: right; }
+.reeks i { height: .55rem; background: var(--teal); }
+.reeks i.klein { opacity: .48; }
+.reeks i.voorspeld { background: var(--rust); }
+.modelproef .data { display: block; margin-top: .55rem; font: .85rem/1.55 var(--mono); }
+.voorbeeldmails { margin-block: 1rem; background: transparent; padding: 0; border: 0; }
+.voorbeeldmails summary { color: var(--teal); }
+.voorbeeldmails[open] summary { margin-bottom: 1rem; }
+@media (max-width: 820px) {
+  .modelproef { grid-template-columns: 1fr; gap: 1rem; }
+  .modelproef .modelnaam { justify-content: center; gap: .7rem; }
+  .modelnaam a { max-width: none; }
+  .modelnaam::before, .modelnaam::after { content: "↓"; flex: none; clip-path: none; background: transparent; height: auto; font-size: 1.25rem; }
+  .modelproef .foto { max-width: 24rem; width: 100%; margin-inline: auto; }
+}

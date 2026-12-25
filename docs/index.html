@@ -6,7 +6,7 @@
   <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
   <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=0ca3ec23ff">
+  <link rel="stylesheet" href="stijl.css?v=eb54341dff">
 </head>
 <body>
 <header>
@@ -29,10 +29,100 @@
   </section>
   <article>
     <h2 id="modellen">Welke soorten modellen zijn er?</h2>
-    <p>Hugging Face onderscheidt <strong>52 taken</strong> onder <a href="https://huggingface.co/models">Models → Tasks</a>. Een <em>task</em> is de klus die je een model wilt laten uitvoeren. De taak vertelt je wat je aan het model meegeeft en wat je als resultaat kunt verwachten.</p>
-    <p>Neem de mail ‘Kan de monteur een dag later komen?’ Wil je die doorsturen naar de juiste afdeling? Dan zoek je op <strong>Text Classification</strong>. Een model dat de afdelingen kent, geeft voor elke afdeling een score. Je code kan vervolgens de afdeling met de hoogste score kiezen, bijvoorbeeld Planning.</p>
-    <p>Wil je een antwoord op diezelfde mail laten schrijven? Dan zoek je op <strong>Text Generation</strong>. Die taak ken je waarschijnlijk al van chatmodellen zoals Qwen. Ook een model dat een regel code afmaakt valt in deze categorie.</p>
-    <p>Voor een plaatje van twee katten op de bank gebruik je <strong>Text-to-Image</strong>. Heb je de foto al? <strong>Image Classification</strong> kan de foto het label ‘kat’ geven. <strong>Object Detection</strong> geeft per kat de coördinaten van een kader terug. Met die getallen kan je applicatie beide katten aanwijzen.</p>
+    <p>Als je regelmatig ChatGPT, Claude of Qwen gebruikt, ben je waarschijnlijk gewend dat je een AI-model een vraag stelt en een tekstueel antwoord terugkrijgt.</p>
+    <p>Er zijn echter ook modellen die op een heel andere manier werken. Je hoeft ze soms niet eens een vraag te stellen. Je geeft ze bijvoorbeeld een stuk tekst en krijgt een lijst met percentages terug. Of je geeft ze een foto en krijgt de coördinaten terug van de objecten die het model op de foto herkent.</p>
+    <p>Als softwareontwikkelaar maakt dat verschil. De manier waarop je zo’n model aanroept, welke gegevens je meegeeft en het formaat van het resultaat kunnen per model verschillen.</p>
+    <p>Hugging Face noemt dit <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
+
+    <h3>Text Classification – E-mails automatisch doorsturen</h3>
+    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. Bij <strong>Text Classification</strong> kiest het een label uit een lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
+    <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
+      <div>
+        <span class="soort-io">Invoer · mail en zeven afdelingen</span>
+        <q>De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</q>
+        <small>Bij elke afdeling geef je een korte omschrijving mee.</small>
+      </div>
+      <div class="modelnaam"><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a></div>
+      <div>
+        <span class="soort-io">Uitvoer · keuze en scores</span>
+        <div class="reeks">
+          <strong>Nazorg</strong><i style="width:82%"></i><strong>82%</strong>
+          <span>Klantenservice</span><i class="klein" style="width:8%"></i><span>8%</span>
+          <span>Facturatie</span><i class="klein" style="width:7%"></i><span>7%</span>
+          <span>Inlichtingen</span><i class="klein" style="width:3%"></i><span>3%</span>
+        </div>
+        <small>De overige drie afdelingen scoren afgerond 0%.</small>
+      </div>
+    </figure>
+    <p>Je code kan de mail meteen naar Nazorg sturen. Liggen de twee hoogste scores dicht bij elkaar, dan kun je een medewerker laten meekijken.</p>
+    <details class="voorbeeldmails">
+      <summary>Bekijk de scores voor alle zeven afdelingen bij vijf voorbeeldmails</summary>
+    <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
+      <table class="afdelingen">
+        <caption>Scores van Jev voor vijf fictieve mails</caption>
+        <thead><tr><th scope="col">Mail</th><th scope="col">Inlichtingen</th><th scope="col">Nieuwe reparaties</th><th scope="col">Planning</th><th scope="col">Facturatie</th><th scope="col">Nazorg</th><th scope="col">Onderdelen</th><th scope="col">Klantenservice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</th><td>0%</td><td>6%</td><td class="gekozen">92%</td><td>0%</td><td>1%</td><td>0%</td><td>1%</td></tr>
+          <tr><th scope="row">Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?</th><td>12%</td><td class="gekozen">63%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>25%</td></tr>
+          <tr><th scope="row">De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</th><td>3%</td><td>0%</td><td>0%</td><td>7%</td><td class="gekozen">82%</td><td>0%</td><td>8%</td></tr>
+          <tr><th scope="row">Kan ik bij jullie ook terecht voor een nieuwe pomp?</th><td>34%</td><td>5%</td><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">61%</td><td>0%</td></tr>
+          <tr><th scope="row">De reparatie is nog niet betaald. Wanneer komt de monteur terug?</th><td>0%</td><td>0%</td><td>19%</td><td class="gekozen">44%</td><td>1%</td><td>0%</td><td>36%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
+    </details>
+    <p>Op dezelfde 1.000 testmails koos de kleine, gefinetunede Qwen in 82,3% van de gevallen de juiste afdeling. Jev haalde zonder extra training <strong>98,6%</strong>. Ook lokaal lukte het om hoger te scoren. Met finetuning ging Nimble van <strong>82,5% naar 95,0%</strong>.</p>
+    <p><a href="afdeling.html">Probeer zelf een mail te classificeren →</a></p>
+
+    <h3>Object Detection – Katten op een foto vinden</h3>
+    <p>Een chatmodel dat foto’s kan bekijken, kan in woorden beschrijven wat er op de bank ligt. Met <strong>Object Detection</strong> krijg je per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie precies aangeven waar de katten liggen.</p>
+    <figure class="modelproef" aria-label="DETR vindt twee katten op de bank">
+      <div class="foto">
+        <span class="soort-io">Invoer · foto zonder prompt</span>
+        <img width="640" height="480" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png" alt="Twee katten op een bank met afstandsbedieningen">
+      </div>
+      <div class="modelnaam"><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a></div>
+      <div class="foto">
+        <span class="soort-io">Uitvoer · labels, scores en coördinaten</span>
+        <div class="kaders">
+          <img width="640" height="480" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png" alt="Twee katten op een bank met afstandsbedieningen">
+        <span class="kader cat" style="left:2.031%;top:10.833%;width:47.031%;height:87.083%" title="kat · 99,88%"><b>cat · 99,88%</b></span>
+        <span class="kader cat" style="left:53.906%;top:4.792%;width:46.094%;height:71.875%" title="kat · 99,87%"><b>cat · 99,87%</b></span>
+        </div>
+      </div>
+    </figure>
+    <p>In de uitvoer staat twee keer <code>cat</code>. Voor de linkerkat krijg je de punten <code>(13, 52)</code> en <code>(314, 470)</code>. De browser tekent daarmee het gele kader, van linksboven naar rechtsonder.</p>
+    <p><a href="beeld.html">Probeer het met de katten en een straatfoto →</a></p>
+
+    <h3>Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
+    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Bij <strong>Time Series Forecasting</strong> geef je een reeks metingen in tijdsvolgorde en voorspelt het model de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
+    <figure class="modelproef dagcijfers" aria-label="Chronos voorspelt de weergaven voor vier dagen in december 2026">
+      <div>
+        <span class="soort-io">Invoer · vier jaar aan dagcijfers</span>
+        <div class="reeks">
+          <span>20 dec.</span><i style="width:15.96%"></i><span>417</span>
+          <span>21 dec.</span><i style="width:15.08%"></i><span>394</span>
+          <span>22 dec.</span><i style="width:18.48%"></i><span>483</span>
+          <span>23 dec.</span><i style="width:100%"></i><span>2.613</span>
+        </div>
+        <code class="data">[…, 417, 394, 483, 2613]</code>
+      </div>
+      <div class="modelnaam"><a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a></div>
+      <div>
+        <span class="soort-io">Uitvoer · vier voorspelde dagcijfers</span>
+        <div class="reeks">
+          <span>24 dec.</span><i class="voorspeld" style="width:38.04%"></i><span>994</span>
+          <strong>25 dec.</strong><i class="voorspeld" style="width:30.58%"></i><strong>799</strong>
+          <span>26 dec.</span><i class="voorspeld" style="width:25.37%"></i><span>663</span>
+          <span>27 dec.</span><i class="voorspeld" style="width:22.27%"></i><span>582</span>
+        </div>
+        <code class="data">[994, 799, 663, 582]</code>
+      </div>
+    </figure>
+    <p>Chronos krijgt alleen de 1.461 getallen. De datums staan erbij voor de lezer. Voor 25 december 2026 voorspelt het model 799 weergaven. Een jaar eerder waren het er 2.018.</p>
+    <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
+
     <h2 id="taken">Overzicht van alle verschillende tasks op Hugging Face</h2>
     <p>Hugging Face groepeert de 52 taken in zeven categorieën. Zoek je iets met tekst, begin dan bij <strong>Natural Language Processing</strong>. Voor foto’s en video’s kijk je bij <strong>Computer Vision</strong>. Wil je bijvoorbeeld een vraag stellen over een foto, dan combineer je beeld en tekst en kom je uit bij <strong>Multimodal</strong>.</p>
     <p>De aantallen komen uit de zoekresultaten per taak op <time datetime="2026-12-23">23 december 2026</time>. Elke modelpagina telt mee, ook een afgeleide versie of een compactere kopie. Klik op een taaknaam voor de actuele lijst. De <a href="taken.html">praktijkvoorbeelden</a> staan op een aparte pagina.</p>
@@ -114,40 +204,6 @@
       </tbody>
     </table>
 </div>
-
-    <h2>Een paar modeltypes in de praktijk</h2>
-    <p>Bij een chatmodel typ je een vraag en krijg je tekst terug. Hoe werkt dat bij de andere taken uit het overzicht? Heb je bijvoorbeeld een prompt nodig om twee katten op een foto aan te wijzen? Hieronder zie je voor drie taken wat je aan het model meegeeft en wat je code terugkrijgt.</p>
-
-    <h3>Text Classification – E-mails automatisch doorsturen</h3>
-    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord. Bij <strong>Text Classification</strong> krijgt de tekst een label uit een vaste lijst. Vraagt een klant of de monteur een dag later kan komen? Dan kan je code met het label <code>Planning</code> de mail meteen doorsturen.</p>
-    <p>De reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> heeft zeven afdelingen. Op dezelfde 1.000 mails koos de kleine, gefinetunede Qwen in 82,3% van de gevallen de juiste afdeling. <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a> haalde zonder extra training <strong>98,6%</strong>.</p>
-    <p>Bij Jev geef je per afdeling een korte omschrijving mee. Je krijgt de gekozen afdeling terug én een score voor elke optie. De hoogste score per mail staat vetgedrukt.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
-      <table class="afdelingen">
-        <caption>Scores van Jev voor vijf fictieve mails</caption>
-        <thead><tr><th scope="col">Mail</th><th scope="col">Inlichtingen</th><th scope="col">Nieuwe reparaties</th><th scope="col">Planning</th><th scope="col">Facturatie</th><th scope="col">Nazorg</th><th scope="col">Onderdelen</th><th scope="col">Klantenservice</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</th><td>0%</td><td>6%</td><td class="gekozen">92%</td><td>0%</td><td>1%</td><td>0%</td><td>1%</td></tr>
-          <tr><th scope="row">Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?</th><td>12%</td><td class="gekozen">63%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>25%</td></tr>
-          <tr><th scope="row">De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</th><td>3%</td><td>0%</td><td>0%</td><td>7%</td><td class="gekozen">82%</td><td>0%</td><td>8%</td></tr>
-          <tr><th scope="row">Kan ik bij jullie ook terecht voor een nieuwe pomp?</th><td>34%</td><td>5%</td><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">61%</td><td>0%</td></tr>
-          <tr><th scope="row">De reparatie is nog niet betaald. Wanneer komt de monteur terug?</th><td>0%</td><td>0%</td><td>19%</td><td class="gekozen">44%</td><td>1%</td><td>0%</td><td>36%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
-    <p><a href="afdeling.html">Bekijk de resultaten en probeer zelf een mail te classificeren →</a></p>
-
-    <h3>Object Detection – Katten op een foto vinden</h3>
-    <p>Een chatmodel dat foto’s kan bekijken, kan in woorden beschrijven wat er op de bank ligt. Met <strong>Object Detection</strong> krijg je voor elk herkend object ook de plek in de foto. Je code kan daarmee een kader om elke kat tekenen.</p>
-    <p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/coco_sample.png">deze foto</a> zonder prompt. Het model geeft twee keer het label <code>cat</code> terug, elk met een score en vier coördinaten. Voor de linkerkat loopt het kader van pixel <code>(13, 52)</code> linksboven tot <code>(314, 470)</code> rechtsonder.</p>
-    <p><a href="beeld.html">Bekijk de kaders om de katten en probeer een straatfoto →</a></p>
-
-    <h3>Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
-    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Bij <strong>Time Series Forecasting</strong> geef je een reeks metingen in tijdsvolgorde en voorspelt het model de volgende waarden. Je code krijgt getallen terug die je direct in een grafiek kunt zetten.</p>
-    <p>Neem het aantal weergaven van het Wikipedia-artikel ‘Kerstmis’. Geef <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> vier jaar aan dagelijkse paginaweergaven tot en met 23 december. Kan het model uit die reeks afleiden dat er twee dagen later een piek aankomt?</p>
-    <p>Voor 25 december 2026 voorspelt Chronos 799 weergaven. Een jaar eerder waren het er 2.018. Op de oefenpagina zie je ook wat het model voor kerst 2025 zou hebben voorspeld en hoe dat uitpakte.</p>
-    <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat je een model zoekt dat op basis van een tekst een video kan maken, of een model dat gespecialiseerd is in het vertalen van teksten.</p>
