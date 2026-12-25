@@ -44,7 +44,8 @@
     <p>Voordat we alle 52 taken op een rij zetten, bekijken we drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification – E-mails automatisch doorsturen</h3>
-    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. <a href="https://openrouter.ai/typesafe/jev-1.16">TypeSafe Jev 1.16</a> (via OpenRouter) en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke-Nimble-9B van Bespoke Labs</a> zijn voorbeelden van modellen voor <strong>Text Classification</strong>. Zo’n model kiest voor elke mail een label uit een vaste lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
+    <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een taalmodel natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
+    <p><a href="https://openrouter.ai/typesafe/jev-1.16">TypeSafe Jev 1.16</a> en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke-Nimble-9B van Bespoke Labs</a> zijn voorbeelden van dit soort modellen. Je geeft de e-mail en de mogelijke categorieën mee en krijgt voor iedere categorie een score terug.</p>
     <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
       <div>
         <span class="soort-io">Invoer · mail en zeven afdelingen</span>
