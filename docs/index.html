@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hoe vind je een AI-model op Hugging Face? · Robbert van der Zon</title>
-  <meta name="description" content="Vind een model voor tekst, beeld of geluid. Leer de filters van Hugging Face kennen, probeer modellen lokaal en download de testdata van BANKING77.">
+  <title>Heb je altijd een frontiermodel nodig? · Robbert van der Zon</title>
+  <meta name="description" content="Hoe vind je het juiste AI-model voor je toepassing? Ontdek alternatieven voor frontiermodellen met Hugging Face en OpenRouter en probeer ze zelf.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=eb54341dff">
+  <link rel="stylesheet" href="stijl.css?v=29507bfb6b">
 </head>
 <body>
 <header>
@@ -19,13 +19,20 @@
 <main>
   <section class="hero">
     <div>
-      <h1>Hoe vind je een AI‑model op <em>Hugging Face?</em></h1>
-      <p>Voor mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">blog over finetunen</a> wilde ik binnenkomende mails automatisch naar de juiste afdeling sturen. Aan Qwen kon ik gewoon vragen bij welke afdeling een mail thuishoorde. Maar Qwen is gemaakt om tekst te genereren. Zou een model dat speciaal is getraind om teksten in te delen het beter doen?</p>
-      <p>Op Hugging Face staan ruim drie miljoen AI-modellen. Hoe vind je daartussen het model dat het beste past bij wat je wilt bouwen? Dat ben ik gaan uitzoeken.</p>
+      <h1>Heb je altijd een <em>frontiermodel</em> nodig?</h1>
+      <p class="subkop">Hoe vind je het juiste AI-model voor je toepassing?</p>
+      <p>Als softwareontwikkelaar gebruik ik dagelijks AI-modellen zoals Claude en GPT om software te ontwikkelen. De krachtigste modellen van dit moment worden ook wel <em>frontiermodellen</em> genoemd.</p>
+      <p>Als ik zelf een applicatie bouw waarin ik AI gebruik, dan merk ik dat ik al snel geneigd ben om modellen van OpenAI en Anthropic te gebruiken, waarbij ik dan zoek naar het snelste en goedkoopste model dat de taak goed genoeg kan uitvoeren.</p>
     </div>
     <figure>
       <a href="https://huggingface.co/models"><img src="huggingface-tasks.png" width="439" height="445" alt="Hugging Face Models met het tabblad Tasks en de filters voor multimodale modellen."></a>
     </figure>
+    <div class="intro">
+      <p>Maar eigenlijk kies ik dan steeds voor hetzelfde soort model. Een model waar ik een prompt in stop en een tekstueel antwoord uit terugkrijg. Eventueel via een agent of een harnas zoals Claude Code of Codex.</p>
+      <p>Terwijl er ook heel andere soorten AI-modellen bestaan. Modellen die bijvoorbeeld speciaal gemaakt zijn om gesproken taal om te zetten naar tekst, of om te bepalen in hoeverre twee teksten inhoudelijk op elkaar lijken.</p>
+      <p>In <a href="https://robbertvdzon.github.io/finetunen-ai/">mijn vorige blog</a> werkte ik een voorbeeld uit van een applicatie die e-mails automatisch naar de juiste afdeling stuurde. Maar is een model dat tekst genereert daarvoor eigenlijk wel de beste keuze?</p>
+      <p>Ik ben eens gaan uitzoeken welke soorten AI-modellen er zijn, hoe je ze kunt vinden en hoe je ze vanuit je eigen applicatie gebruikt. Ik gebruik hiervoor Hugging Face en OpenRouter.</p>
+    </div>
   </section>
   <article>
     <h2 id="modellen">Welke soorten modellen zijn er?</h2>
