@@ -34,8 +34,10 @@
     <p>Als softwareontwikkelaar maakt dat verschil. De manier waarop je zo’n model aanroept, welke gegevens je meegeeft en het formaat van het resultaat kunnen per model verschillen.</p>
     <p>Hugging Face noemt dit <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
 
-    <h3>Text Classification – E-mails automatisch doorsturen</h3>
-    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. Bij <strong>Text Classification</strong> kiest het een label uit een lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
+    <p>Voordat we alle 52 taken op een rij zetten, bekijken we drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
+
+    <h3>Voorbeeld 1 · Text Classification – E-mails automatisch doorsturen</h3>
+    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. Jev 1.16 is een model voor <strong>Text Classification</strong>. Het kiest voor elke mail een label uit een vaste lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
     <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
       <div>
         <span class="soort-io">Invoer · mail en zeven afdelingen</span>
@@ -75,8 +77,8 @@
     <p>Op dezelfde 1.000 testmails koos de kleine, gefinetunede Qwen in 82,3% van de gevallen de juiste afdeling. Jev haalde zonder extra training <strong>98,6%</strong>. Ook lokaal lukte het om hoger te scoren. Met finetuning ging Nimble van <strong>82,5% naar 95,0%</strong>.</p>
     <p><a href="afdeling.html">Probeer zelf een mail te classificeren →</a></p>
 
-    <h3>Object Detection – Katten op een foto vinden</h3>
-    <p>Een chatmodel dat foto’s kan bekijken, kan in woorden beschrijven wat er op de bank ligt. Met <strong>Object Detection</strong> krijg je per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie precies aangeven waar de katten liggen.</p>
+    <h3>Voorbeeld 2 · Object Detection – Katten op een foto vinden</h3>
+    <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. DETR is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie precies aangeven waar de katten liggen.</p>
     <figure class="modelproef" aria-label="DETR vindt twee katten op de bank">
       <div class="foto">
         <span class="soort-io">Invoer · foto zonder prompt</span>
@@ -95,8 +97,8 @@
     <p>In de uitvoer staat twee keer <code>cat</code>. Voor de linkerkat krijg je de punten <code>(13, 52)</code> en <code>(314, 470)</code>. De browser tekent daarmee het gele kader, van linksboven naar rechtsonder.</p>
     <p><a href="beeld.html">Probeer het met de katten en een straatfoto →</a></p>
 
-    <h3>Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
-    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Bij <strong>Time Series Forecasting</strong> geef je een reeks metingen in tijdsvolgorde en voorspelt het model de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
+    <h3>Voorbeeld 3 · Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
+    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Chronos-Bolt Tiny is een model voor <strong>Time Series Forecasting</strong>. Het krijgt een reeks metingen in tijdsvolgorde en voorspelt de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
     <figure class="modelproef dagcijfers" aria-label="Chronos voorspelt de weergaven voor vier dagen in december 2026">
       <div>
         <span class="soort-io">Invoer · vier jaar aan dagcijfers</span>
