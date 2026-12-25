@@ -37,7 +37,7 @@
     <p>Voordat we alle 52 taken op een rij zetten, bekijken we drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification – E-mails automatisch doorsturen</h3>
-    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. Jev 1.16 is een model voor <strong>Text Classification</strong>. Het kiest voor elke mail een label uit een vaste lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
+    <p>Bij <strong>Text Generation</strong> schrijft het model een antwoord op een mail. <a href="https://openrouter.ai/typesafe/jev-1.16">TypeSafe Jev 1.16</a> (via OpenRouter) en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke-Nimble-9B van Bespoke Labs</a> zijn voorbeelden van modellen voor <strong>Text Classification</strong>. Zo’n model kiest voor elke mail een label uit een vaste lijst. Voor de reparatiedienst uit de <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> zijn die labels de zeven afdelingen.</p>
     <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
       <div>
         <span class="soort-io">Invoer · mail en zeven afdelingen</span>
@@ -78,7 +78,7 @@
     <p><a href="afdeling.html">Probeer zelf een mail te classificeren →</a></p>
 
     <h3>Voorbeeld 2 · Object Detection – Katten op een foto vinden</h3>
-    <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. DETR is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie precies aangeven waar de katten liggen.</p>
+    <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie precies aangeven waar de katten liggen.</p>
     <figure class="modelproef" aria-label="DETR vindt twee katten op de bank">
       <div class="foto">
         <span class="soort-io">Invoer · foto zonder prompt</span>
@@ -98,7 +98,7 @@
     <p><a href="beeld.html">Probeer het met de katten en een straatfoto →</a></p>
 
     <h3>Voorbeeld 3 · Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
-    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. Chronos-Bolt Tiny is een model voor <strong>Time Series Forecasting</strong>. Het krijgt een reeks metingen in tijdsvolgorde en voorspelt de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
+    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny van Amazon</a> is een model voor <strong>Time Series Forecasting</strong>. Het krijgt een reeks metingen in tijdsvolgorde en voorspelt de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
     <figure class="modelproef dagcijfers" aria-label="Chronos voorspelt de weergaven voor vier dagen in december 2026">
       <div>
         <span class="soort-io">Invoer · vier jaar aan dagcijfers</span>
