@@ -6,7 +6,7 @@
   <title>Heb je altijd een frontiermodel nodig? · Robbert van der Zon</title>
   <meta name="description" content="Hoe vind je het juiste AI-model voor je toepassing? Ontdek alternatieven voor frontiermodellen met Hugging Face en OpenRouter en probeer ze zelf.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=stroom1">
+  <link rel="stylesheet" href="stijl.css?v=modelkeuze1">
 </head>
 <body>
 <header>
@@ -41,7 +41,7 @@
     <p>Als softwareontwikkelaar maakt dat verschil. De manier waarop je zo’n model aanroept, welke gegevens je meegeeft en het formaat van het resultaat kunnen per model verschillen.</p>
     <p>Hugging Face noemt dit <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
 
-    <p>Voordat we alle 52 taken op een rij zetten, bekijken we drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
+    <p>We beginnen met drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification – E-mails automatisch doorsturen</h3>
     <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een taalmodel natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
@@ -121,87 +121,114 @@
     </figure>
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
-    <h2 id="taken">Overzicht van alle verschillende tasks op Hugging Face</h2>
-    <p>Hugging Face groepeert de 52 taken in zeven categorieën. Zoek je iets met tekst, begin dan bij <strong>Natural Language Processing</strong>. Voor foto’s en video’s kijk je bij <strong>Computer Vision</strong>. Wil je bijvoorbeeld een vraag stellen over een foto, dan combineer je beeld en tekst en kom je uit bij <strong>Multimodal</strong>.</p>
-    <p>De aantallen komen uit de zoekresultaten per taak op <time datetime="2026-12-23">23 december 2026</time>. Elke modelpagina telt mee, ook een afgeleide versie of een compactere kopie. Klik op een taaknaam voor de actuele lijst. De <a href="taken.html">praktijkvoorbeelden</a> staan op een aparte pagina.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Alle taken op Hugging Face">
-<table id="taaktabel" aria-labelledby="taken">
-      <thead><tr><th scope="col">Task op Hugging Face</th><th scope="col" class="aantal">Modellen</th><th scope="col">Wat doet het model?</th><th scope="col">Voorbeeld</th></tr></thead>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Natural Language Processing · Taal</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></th><td class="aantal"><span>Modellen </span>132.443</td><td>Een hele tekst indelen</td><td>Is deze review positief of negatief? <a href="sentiment.html">Sentiment meten →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></th><td class="aantal"><span>Modellen </span>32.373</td><td>Stukjes tekst een label geven</td><td>‘Bel 06-12345678’ → PHONE bij het nummer. <a href="mail.html">Contactgegevens vinden →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=table-question-answering">Table Question Answering</a></th><td class="aantal"><span>Modellen </span>191</td><td>Een vraag over een tabel beantwoorden</td><td>Welke maand had de meeste storingen?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=question-answering">Question Answering</a></th><td class="aantal"><span>Modellen </span>14.465</td><td>Een antwoord vinden in een passage</td><td>Wanneer werd de bakkerij geopend? → 1924</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=zero-shot-classification">Zero-Shot Classification</a></th><td class="aantal"><span>Modellen </span>1.146</td><td>Een tekst indelen met labels die je bij de aanroep meegeeft</td><td>‘De oven lekt’ → storing, uit de opties storing en factuur.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a></th><td class="aantal"><span>Modellen </span>20.209</td><td>Tekst vertalen</td><td>‘Afspraak verzetten’ → ‘Reschedule appointment’</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></th><td class="aantal"><span>Modellen </span>3.124</td><td>De kern van een tekst opschrijven</td><td>Een lange werkbon → één zin met de vervolgafspraak. <a href="samenvatten.html">Een werkbon inkorten →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=feature-extraction">Feature Extraction</a></th><td class="aantal"><span>Modellen </span>23.274</td><td>Kenmerken van tekst als getallen teruggeven</td><td>Van een zin naar vectoren per token. Je kunt ze combineren tot één vector voor de zin. <a href="zoeken.html">Vectoren gebruiken →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a></th><td class="aantal"><span>Modellen </span>460.167</td><td>Tekst of code aanvullen</td><td>Na ‘return a +’ stelt het model ‘ b’ voor. <a href="code.html">Code aanvullen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></th><td class="aantal"><span>Modellen </span>18.738</td><td>Een ontbrekend stukje tekst voorspellen</td><td>‘De monteur komt [MASK] langs.’ → ‘even’. <a href="fill-mask.html">Test BERTje op je Mac →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=sentence-similarity">Sentence Similarity</a></th><td class="aantal"><span>Modellen </span>21.172</td><td>Meten hoeveel twee teksten op elkaar lijken</td><td>Welke mail lijkt het meest op ‘afspraak verzetten’? <a href="zoeken.html">Zoeken op betekenis →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-ranking">Text Ranking</a></th><td class="aantal"><span>Modellen </span>1.730</td><td>Kandidaten op relevantie voor een vraag sorteren</td><td>Zet de tien zoekresultaten over de bakkerij op volgorde.</td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Multimodal · Meerdere soorten invoer</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=audio-text-to-text">Audio-Text-to-Text</a></th><td class="aantal"><span>Modellen </span>543</td><td>Een opname en een instructie verwerken</td><td>‘Welke afspraak hoor je?’ plus een telefoongesprek → ‘donderdag’.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-text-to-text">Image-Text-to-Text</a></th><td class="aantal"><span>Modellen </span>58.279</td><td>Met een foto en instructie tekst maken</td><td>‘Schrijf een advertentie voor deze fiets’ plus een foto → verkooptekst.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-text-to-image">Image-Text-to-Image</a></th><td class="aantal"><span>Modellen </span>1.153</td><td>Een afbeelding aanpassen met een instructie</td><td>‘Maak het kozijn groen’ plus een foto → bewerkte foto.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-text-to-video">Image-Text-to-Video</a></th><td class="aantal"><span>Modellen </span>482</td><td>Een afbeelding met een instructie in beweging brengen</td><td>Een havenfoto en ‘laat de boot wegvaren’ → filmpje.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=visual-question-answering">Visual Question Answering</a></th><td class="aantal"><span>Modellen </span>1.014</td><td>Een vraag over een afbeelding beantwoorden</td><td>‘Hoeveel katten liggen op de bank?’ → twee.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=document-question-answering">Document Question Answering</a></th><td class="aantal"><span>Modellen </span>254</td><td>Informatie uit een documentafbeelding halen</td><td>‘Wat is het totaalbedrag?’ plus een factuurscan → € 89.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=video-text-to-text">Video-Text-to-Text</a></th><td class="aantal"><span>Modellen </span>677</td><td>Een video met een vraag of opdracht verwerken</td><td>‘Wanneer rijdt de trein weg?’ → een tijdstip in de opname.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=visual-document-retrieval">Visual Document Retrieval</a></th><td class="aantal"><span>Modellen </span>229</td><td>Relevante documentpagina’s terugvinden op basis van hun beeld</td><td>Zoek de pagina met de plattegrond tussen duizend scans.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=any-to-any">Any-to-Any</a></th><td class="aantal"><span>Modellen </span>12.602</td><td>Verschillende invoer- en uitvoervormen combineren</td><td>Een gesproken vraag over een foto → een gesproken antwoord en tekst.</td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Computer Vision · Beeld en video</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=depth-estimation">Depth Estimation</a></th><td class="aantal"><span>Modellen </span>1.043</td><td>Afstand per pixel schatten</td><td>Welke auto op de foto staat het dichtst bij de camera?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-classification">Image Classification</a></th><td class="aantal"><span>Modellen </span>32.036</td><td>Een hele afbeelding indelen</td><td>Staat op deze foto een fiets of een auto?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></th><td class="aantal"><span>Modellen </span>8.481</td><td>Objecten herkennen en aanwijzen</td><td>Twee katten → twee rechthoeken met coördinaten. <a href="beeld.html">De katten opsporen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-segmentation">Image Segmentation</a></th><td class="aantal"><span>Modellen </span>4.798</td><td>Pixels indelen naar object of soort</td><td>Welke pixels horen bij de weg en welke bij de stoep?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-image">Text-to-Image</a></th><td class="aantal"><span>Modellen </span>115.500</td><td>Een afbeelding maken van een beschrijving</td><td>‘Een fiets in de sneeuw’ → illustratie.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-to-text">Image-to-Text</a></th><td class="aantal"><span>Modellen </span>2.906</td><td>Een afbeelding omzetten naar tekst</td><td>Een foto → ‘Twee katten op een bank’.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-to-image">Image-to-Image</a></th><td class="aantal"><span>Modellen </span>5.340</td><td>Een afbeelding omzetten in een andere afbeelding</td><td>Een onscherpe foto → een scherpere versie.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-to-video">Image-to-Video</a></th><td class="aantal"><span>Modellen </span>2.270</td><td>Een afbeelding als begin van een video gebruiken</td><td>Een stilstaand strandbeeld → bewegende golven.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=unconditional-image-generation">Unconditional Image Generation</a></th><td class="aantal"><span>Modellen </span>2.905</td><td>Een nieuw beeld maken zonder opdracht of voorbeeldfoto</td><td>Een model dat op bloemen is getraind maakt een nieuwe bloem.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=video-classification">Video Classification</a></th><td class="aantal"><span>Modellen </span>2.375</td><td>Een videofragment indelen</td><td>Welke sport is dit? → schaatsen.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-video">Text-to-Video</a></th><td class="aantal"><span>Modellen </span>3.462</td><td>Een video maken van een beschrijving</td><td>‘Een tram rijdt de straat in’ → filmpje.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=zero-shot-image-classification">Zero-Shot Image Classification</a></th><td class="aantal"><span>Modellen </span>2.388</td><td>Een foto indelen met zelf opgegeven labels</td><td>Kies uit ‘winkel’, ‘school’ en ‘woonhuis’.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=mask-generation">Mask Generation</a></th><td class="aantal"><span>Modellen </span>452</td><td>De omtrek van een geselecteerd object bepalen</td><td>Klik op een fiets → een masker voor die fiets.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=zero-shot-object-detection">Zero-Shot Object Detection</a></th><td class="aantal"><span>Modellen </span>160</td><td>Objecten zoeken met zelf opgegeven namen</td><td>Zoek ‘rode rugzak’ → kaders om de gevonden rugzakken.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-3d">Text-to-3D</a></th><td class="aantal"><span>Modellen </span>180</td><td>Een ruimtelijk model maken van een beschrijving</td><td>‘Houten stoel’ → een draaibaar 3D-object.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-to-3d">Image-to-3D</a></th><td class="aantal"><span>Modellen </span>1.127</td><td>Een ruimtelijk model schatten uit een foto</td><td>Een foto van een vaas → een 3D-vorm.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=image-feature-extraction">Image Feature Extraction</a></th><td class="aantal"><span>Modellen </span>2.145</td><td>Beeldkenmerken omzetten in getallen</td><td>Vind archieffoto’s die op dezelfde gevel lijken.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=keypoint-detection">Keypoint Detection</a></th><td class="aantal"><span>Modellen </span>643</td><td>Herkenbare punten in een beeld lokaliseren</td><td>Geef de positie van de schouders en ellebogen.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=video-to-video">Video-to-Video</a></th><td class="aantal"><span>Modellen </span>538</td><td>Een bestaande video bewerken</td><td>Een korrelige opname → een versie met minder ruis.</td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Audio · Geluid</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-speech">Text-to-Speech</a></th><td class="aantal"><span>Modellen </span>13.176</td><td>Tekst laten uitspreken</td><td>Een artikel → een voorgelezen versie.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=text-to-audio">Text-to-Audio</a></th><td class="aantal"><span>Modellen </span>3.937</td><td>Geluid maken van een beschrijving</td><td>‘Regen op een dakraam’ → geluidsfragment.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">Automatic Speech Recognition</a></th><td class="aantal"><span>Modellen </span>42.981</td><td>Gesproken woorden uitschrijven</td><td>Een opgenomen interview → transcriptie.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=audio-to-audio">Audio-to-Audio</a></th><td class="aantal"><span>Modellen </span>2.315</td><td>Een opname bewerken</td><td>Een gesprek met achtergrondruis → schoner geluid.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=audio-classification">Audio Classification</a></th><td class="aantal"><span>Modellen </span>5.912</td><td>Geluid indelen</td><td>Een sirene of een claxon?</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=voice-activity-detection">Voice Activity Detection</a></th><td class="aantal"><span>Modellen </span>498</td><td>Bepalen wanneer iemand spreekt</td><td>In een opname is van seconde 4 tot 12 spraak te horen.</td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Tabular · Tabellen en tijdreeksen</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></th><td class="aantal"><span>Modellen </span>1.621</td><td>Uit kenmerken een categorie voorspellen</td><td>Uur, weer en dagtype → rustig, normaal of druk.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="verkeer.html">Verkeer voorspellen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Een jaar aan uurcijfers → de stroomvraag van morgen. <a href="bezoekers.html">Stroomvraag voorspellen →</a></td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Reinforcement Learning · Acties en robotica</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=reinforcement-learning">Reinforcement Learning</a></th><td class="aantal"><span>Modellen </span>83.098</td><td>Met beloningen leren welke actie in een situatie werkt</td><td>Een spelpositie → de volgende zet.</td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=robotics">Robotics</a></th><td class="aantal"><span>Modellen </span>44.861</td><td>Waarnemingen omzetten in acties voor een robot</td><td>Camerabeeld en grijperpositie → beweging om een blok op te pakken.</td></tr>
-      </tbody>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="4">Other · Overige taken</th></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=graph-ml">Graph Machine Learning</a></th><td class="aantal"><span>Modellen </span>237</td><td>Voorspellingen doen op basis van knopen en verbindingen</td><td>Welke twee personen in een bestaande graaf hebben mogelijk een relatie?</td></tr>
-      </tbody>
-    </table>
-</div>
+    <h2 id="taken">40 toepassingen op Hugging Face en OpenRouter</h2>
+    <p>Wil je een e-mail doorsturen naar de juiste afdeling? Dan wil je per afdeling een score. Wil je alvast een antwoord opstellen? Dan wil je tekst. Dezelfde mail gaat erin, maar je zoekt twee verschillende modellen.</p>
+    <p>Op <strong>Hugging Face</strong> kies je onder <em>Tasks</em> wat het model moet doen. Op <strong>OpenRouter</strong> lees je de pijl als <em>invoer → uitvoer</em>. Vink links bij <em>Input modalities</em> de invoer aan en kies boven de resultaten het tabblad dat onder de pijl staat. Voor het doorsturen van een mail kies je bijvoorbeeld links <em>Text</em> en bovenaan <em>Decisions</em>.</p>
+    <p>Klik op een link om de modellen met die filters te bekijken. Bij ‘via prompt’ beschrijf je de taak in je opdracht. Een streepje betekent dat OpenRouter geen rechtstreeks filter voor die specifieke uitkomst heeft. Controleer op de modelpagina of het model de taak aankan.</p>
+
+    <h3 id="groep-1">Tekst schrijven en begrijpen</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-1">
+      <table class="modelkeuze" aria-labelledby="groep-1">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een regel code aanvullen</th><td><a href="https://huggingface.co/models?pipeline_tag=text-generation">Text Generation</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text</small></td></tr>
+          <tr><th scope="row">Een foutmelding vertalen</th><td><a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een werkbon samenvatten</th><td><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een antwoord zoeken in een handleiding</th><td><a href="https://huggingface.co/models?pipeline_tag=question-answering">Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een ontbrekend woord invullen</th><td><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></td><td>—<small>specifieke maskerscore</small></td></tr>
+          <tr><th scope="row">Alle namen in een mail markeren</th><td><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></td><td>—<small>labels per token</small></td></tr>
+          <tr><th scope="row">Een mail doorsturen naar een afdeling</th><td><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Text → Decisions</a><small>Tabblad Decisions</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-2">Zoeken en documenten</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-2">
+      <table class="modelkeuze" aria-labelledby="groep-2">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een tekst omzetten in een vector</th><td><a href="https://huggingface.co/models?pipeline_tag=feature-extraction">Feature Extraction</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=embeddings">Text → Embeddings</a><small>Tabblad Retrieval</small></td></tr>
+          <tr><th scope="row">Twee meldingen op betekenis vergelijken</th><td><a href="https://huggingface.co/models?pipeline_tag=sentence-similarity">Sentence Similarity</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=embeddings">Text → Embeddings</a><small>Tabblad Retrieval · zelf vectoren vergelijken</small></td></tr>
+          <tr><th scope="row">Zoekresultaten op relevantie sorteren</th><td><a href="https://huggingface.co/models?pipeline_tag=text-ranking">Text Ranking</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=rerank">Text → Rerank</a><small>Tabblad Retrieval</small></td></tr>
+          <tr><th scope="row">Het factuurnummer op een scan lezen</th><td><a href="https://huggingface.co/models?pipeline_tag=document-question-answering">Document Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=text">Image + Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een pagina met een bepaalde tekening vinden</th><td><a href="https://huggingface.co/models?pipeline_tag=visual-document-retrieval">Visual Document Retrieval</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=embeddings">Image → Embeddings</a><small>Tabblad Retrieval · zelf vectoren vergelijken</small></td></tr>
+          <tr><th scope="row">Een vraag over een tabel beantwoorden</th><td><a href="https://huggingface.co/models?pipeline_tag=table-question-answering">Table Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-3">Beeld herkennen</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-3">
+      <table class="modelkeuze" aria-labelledby="groep-3">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een productfoto indelen</th><td><a href="https://huggingface.co/models?pipeline_tag=image-classification">Image Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">Image → Decisions</a><small>Tabblad Decisions</small></td></tr>
+          <tr><th scope="row">Alle fietsen op een straatfoto omkaderen</th><td><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></td><td>—<small>aparte detectietaak</small></td></tr>
+          <tr><th scope="row">De weg pixel voor pixel markeren</th><td><a href="https://huggingface.co/models?pipeline_tag=image-segmentation">Image Segmentation</a></td><td>—<small>label per pixel</small></td></tr>
+          <tr><th scope="row">De afstand tot objecten schatten</th><td><a href="https://huggingface.co/models?pipeline_tag=depth-estimation">Depth Estimation</a></td><td>—<small>dieptekaart</small></td></tr>
+          <tr><th scope="row">Vragen hoeveel stoelen op een foto staan</th><td><a href="https://huggingface.co/models?pipeline_tag=visual-question-answering">Visual Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=text">Image + Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een bijschrift voor een foto maken</th><td><a href="https://huggingface.co/models?pipeline_tag=image-to-text">Image-to-Text</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=text">Image + Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Vergelijkbare productfoto’s zoeken</th><td><a href="https://huggingface.co/models?pipeline_tag=image-feature-extraction">Image Feature Extraction</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=embeddings">Image → Embeddings</a><small>Tabblad Retrieval · zelf vectoren vergelijken</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-4">Beeld en video maken</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-4">
+      <table class="modelkeuze" aria-labelledby="groep-4">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een illustratie maken uit een beschrijving</th><td><a href="https://huggingface.co/models?pipeline_tag=text-to-image">Text-to-Image</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=image">Text → Image</a><small>Tabblad Image</small></td></tr>
+          <tr><th scope="row">Een foto omzetten naar een schets</th><td><a href="https://huggingface.co/models?pipeline_tag=image-to-image">Image-to-Image</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=image">Image + Text → Image</a><small>Tabblad Image</small></td></tr>
+          <tr><th scope="row">Een video maken op basis van tekst</th><td><a href="https://huggingface.co/models?pipeline_tag=text-to-video">Text-to-Video</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=video">Text → Video</a><small>Tabblad Video</small></td></tr>
+          <tr><th scope="row">Een foto tot leven brengen</th><td><a href="https://huggingface.co/models?pipeline_tag=image-to-video">Image-to-Video</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=video">Image → Video</a><small>Tabblad Video</small></td></tr>
+          <tr><th scope="row">Een bestaande video bewerken</th><td><a href="https://huggingface.co/models?pipeline_tag=video-to-video">Video-to-Video</a></td><td><a href="https://openrouter.ai/models?input_modalities=video,text&amp;output_modalities=video">Video + Text → Video</a><small>Tabblad Video</small></td></tr>
+          <tr><th scope="row">Een videofragment beschrijven</th><td><a href="https://huggingface.co/models?pipeline_tag=video-text-to-text">Video-Text-to-Text</a></td><td><a href="https://openrouter.ai/models?input_modalities=video,text&amp;output_modalities=text">Video + Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-5">Spraak en geluid</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-5">
+      <table class="modelkeuze" aria-labelledby="groep-5">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een vergadering uitschrijven</th><td><a href="https://huggingface.co/models?pipeline_tag=automatic-speech-recognition">Automatic Speech Recognition</a></td><td><a href="https://openrouter.ai/models?input_modalities=audio&amp;output_modalities=transcription">Audio → Text (transcript)</a><small>Tabblad Audio · Transcription</small></td></tr>
+          <tr><th scope="row">Een nieuwsbericht laten voorlezen</th><td><a href="https://huggingface.co/models?pipeline_tag=text-to-speech">Text-to-Speech</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=speech">Text → Speech</a><small>Tabblad Audio · Speech</small></td></tr>
+          <tr><th scope="row">Geluid maken bij een beschrijving</th><td><a href="https://huggingface.co/models?pipeline_tag=text-to-audio">Text-to-Audio</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=audio">Text → Audio</a><small>Tabblad Audio</small></td></tr>
+          <tr><th scope="row">Actiepunten uit een opname halen</th><td><a href="https://huggingface.co/models?pipeline_tag=audio-text-to-text">Audio-Text-to-Text</a></td><td><a href="https://openrouter.ai/models?input_modalities=audio,text&amp;output_modalities=text">Audio + Text → Text</a><small>Tabblad Text · via prompt</small></td></tr>
+          <tr><th scope="row">Een geluidsfragment indelen</th><td><a href="https://huggingface.co/models?pipeline_tag=audio-classification">Audio Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=audio&amp;output_modalities=decisions">Audio → Decisions</a><small>Tabblad Decisions</small></td></tr>
+          <tr><th scope="row">De tijdstippen van spraak bepalen</th><td><a href="https://huggingface.co/models?pipeline_tag=voice-activity-detection">Voice Activity Detection</a></td><td>—<small>spraakdetectie</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-6">Kiezen uit eigen categorieën</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-6">
+      <table class="modelkeuze" aria-labelledby="groep-6">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Een ticket indelen met zelfgekozen labels</th><td><a href="https://huggingface.co/models?pipeline_tag=zero-shot-classification">Zero-Shot Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Text → Decisions</a><small>Tabblad Decisions</small></td></tr>
+          <tr><th scope="row">Een foto indelen met eigen labels</th><td><a href="https://huggingface.co/models?pipeline_tag=zero-shot-image-classification">Zero-Shot Image Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">Image → Decisions</a><small>Tabblad Decisions</small></td></tr>
+          <tr><th scope="row">Alleen de opgegeven objecten lokaliseren</th><td><a href="https://huggingface.co/models?pipeline_tag=zero-shot-object-detection">Zero-Shot Object Detection</a></td><td>—<small>kaders per object</small></td></tr>
+          <tr><th scope="row">Een sport in een video herkennen</th><td><a href="https://huggingface.co/models?pipeline_tag=video-classification">Video Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=video&amp;output_modalities=decisions">Video → Decisions</a><small>Tabblad Decisions</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="groep-7">Voorspellen met gegevens</h3>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-7">
+      <table class="modelkeuze" aria-labelledby="groep-7">
+        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">De stroomvraag van morgen voorspellen</th><td><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></td><td>—<small>tijdreeks</small></td></tr>
+          <tr><th scope="row">Een woningprijs schatten</th><td><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></td><td>—<small>regressie</small></td></tr>
+          <tr><th scope="row">Voorspellen of een klant opzegt</th><td><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></td><td>—<small>tabel met kenmerken</small></td></tr>
+          <tr><th scope="row">Voorspellen welke knopen verbonden raken</th><td><a href="https://huggingface.co/models?pipeline_tag=graph-ml">Graph Machine Learning</a></td><td>—<small>graaf als invoer</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Wil je zelf met een model aan de slag? Bij de <a href="taken.html">praktijkvoorbeelden</a> vind je de commando’s voor je Mac.</p>
 
     <h2 id="zoeken">Hoe kies je een model voor je taak?</h2>
     <p>Stel dat je een model zoekt dat op basis van een tekst een video kan maken, of een model dat gespecialiseerd is in het vertalen van teksten.</p>

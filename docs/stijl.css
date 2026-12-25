@@ -82,7 +82,6 @@ li::marker { color: var(--green); font-weight: bold; }
 .scroll { max-width: 100%; }
 .scroll table { min-width: 30rem; overflow-wrap: normal; }
 .scroll .afdelingen { min-width: 59rem; }
-.scroll #taaktabel { min-width: 44rem; }
 .scroll:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 table { border-collapse: collapse; width: 100%; font-size: .91rem; }
 th, td { padding: .85rem .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -116,11 +115,6 @@ article section[id] { scroll-margin-top: 1rem; }
 blockquote { margin: 1.5rem 0; border-left: 4px solid #d69535; padding: 1rem 1.4rem; background: var(--white); font: 1.2rem/1.5 Georgia, serif; }
 nav a[aria-current] { text-decoration: underline; }
 
-#taaktabel th[scope="rowgroup"] { background: var(--green); color: white; }
-#taaktabel th[scope="row"] { background: transparent; font-weight: 600; width: 25%; }
-#taaktabel .aantal { width: 11%; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-#taaktabel .aantal span { display: none; }
-#taaktabel td:nth-child(3) { width: 27%; }
 .filters dt { margin-top: 1.3rem; }
 .filters dd { max-width: 90ch; }
 .providers { max-width: 457px; margin-inline: 0; }
@@ -233,3 +227,9 @@ blockquote dd { margin: 0; }
 .stroom img { display: block; width: 100%; min-width: 650px; height: auto; }
 .scroll .uurwaarden { min-width: 38rem; font-variant-numeric: tabular-nums; }
 .uurwaarden :is(th,td):not(:first-child) { text-align: right; }
+
+.scroll .modelkeuze { min-width: 46rem; table-layout: fixed; }
+.modelkeuze th:first-child { width: 34%; }
+.modelkeuze th:nth-child(2) { width: 30%; }
+.modelkeuze th[scope="row"] { background: transparent; font-weight: 400; }
+.modelkeuze small { display: block; margin-top: .2rem; }
