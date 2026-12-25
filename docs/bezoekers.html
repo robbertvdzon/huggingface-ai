@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kerstmis voorspellen met Chronos · Robbert van der Zon</title>
+  <title>Elektriciteitsverbruik voorspellen met Chronos-2 · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=c183cfbf1d">
+  <link rel="stylesheet" href="stijl.css?v=stroom1">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -18,73 +18,101 @@
 </header>
 <main>
 <article>
-<h1>Hoe vaak wordt ‘Kerstmis’ bekeken met kerst?</h1>
-<p class="soort">Time Series Forecasting · Chronos-Bolt Tiny op je Mac</p>
-<p>Op 23 december 2026 werd het Nederlandse Wikipedia-artikel <a href="https://nl.wikipedia.org/wiki/Kerstmis">Kerstmis</a> 2.613 keer bekeken. Wat verwacht je voor eerste kerstdag? We geven <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a> de dagelijkse aantallen van vier jaar en laten het model vier dagen vooruitkijken.</p>
-<h2>De afgelopen vier kerstdagen</h2>
-<p>Dit zijn de paginaweergaven op 25 december. Eén bezoeker kan de pagina meerdere keren openen. De telling komt uit de <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/nl.wikipedia.org/all-access/user/Kerstmis/daily/20211224/20261223">Wikimedia Pageviews API</a> en omvat alle apparaten met het filter <code>user</code>.</p>
-<figure class="kerst" aria-label="Paginaweergaven op eerste kerstdag">
-  <div><span>2022</span><i style="width:85.58%"></i><strong>5.135</strong></div>
-  <div><span>2023</span><i style="width:96.75%"></i><strong>5.805</strong></div>
-  <div><span>2024</span><i style="width:66.45%"></i><strong>3.987</strong></div>
-  <div><span>2025</span><i style="width:33.63%"></i><strong>2.018</strong></div>
-  <div><span>2026</span><i style="width:13.32%"></i><strong>799</strong></div>
-  <figcaption>Groen toont de tellingen. Oranje toont de voorspelling voor 25 december 2026.</figcaption>
-</figure>
-<h2>Ziet het model de kerstpiek aankomen?</h2>
-<p>Chronos voorspelt <strong>799 weergaven op 25 december 2026</strong>. Dat is opvallend laag. Het model krijgt alleen 1.461 getallen op volgorde. Het krijgt geen kalender, paginatitel of uitleg over feestdagen. Een jaarlijks patroon kan het alleen uit de reeks zelf halen.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Voorspelling voor kerst 2026">
-<table><thead><tr><th>December 2026</th><th>Voorspelling</th><th>10e–90e percentiel</th><th>Zelfde dag in 2025</th></tr></thead>
-<tbody><tr><td>24 december</td><td>994</td><td>523–1.757</td><td>1.934</td></tr>
-<tr><td>25 december</td><td>799</td><td>365–1.566</td><td>2.018</td></tr>
-<tr><td>26 december</td><td>663</td><td>280–1.398</td><td>894</td></tr>
-<tr><td>27 december</td><td>582</td><td>240–1.286</td><td>408</td></tr></tbody></table></div>
-<p>De voorspelling is de mediaan. De derde kolom geeft aan waar volgens het model de middelste 80% van de mogelijke uitkomsten ligt. Om te zien hoe betrouwbaar dat is, kunnen we de klok een jaar terugzetten.</p>
-<h2>Terug naar 23 december 2025</h2>
-<p>Voor deze controle verschuiven we de vier jaar invoer precies een jaar terug. Nu eindigt de reeks op 23 december 2025. De cijfers van 24 tot en met 27 december houden we apart. Als eenvoudige vergelijking gebruiken we telkens het aantal van dezelfde datum een jaar eerder.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Controle voor kerst 2025">
-<table><thead><tr><th>December 2025</th><th>Chronos</th><th>Zelfde dag in 2024</th><th>Werkelijk in 2025</th></tr></thead>
-<tbody><tr><td>24 december</td><td>906</td><td>4.096</td><td>1.934</td></tr>
-<tr><td>25 december</td><td>779</td><td>3.987</td><td>2.018</td></tr>
-<tr><td>26 december</td><td>696</td><td>1.838</td><td>894</td></tr>
-<tr><td>27 december</td><td>660</td><td>723</td><td>408</td></tr></tbody></table></div>
-<p>Op eerste kerstdag voorspelde Chronos 779 weergaven. Het werden er 2.018, zelfs meer dan de bovengrens van 1.396. Toch zat Chronos op elk van deze vier dagen dichter bij de werkelijke telling dan de schatting op basis van 2024. Eén kerstperiode is te weinig om te weten of dat meestal zo is.</p>
-<h2>Zelf beide proeven uitvoeren</h2>
-<p>De <a href="kerstmis.csv">vaste kopie van de dagcijfers</a> loopt van 24 december 2021 tot en met 23 december 2026. Zo kun je beide voorspellingen herhalen. Installeer zo nodig <a href="https://docs.astral.sh/uv/">uv</a> met <code>brew install uv</code>. Plak het hele blok in Terminal. Het model draait op de CPU van je Mac.</p>
-<pre class="terminal"><code>uv run --python 3.12 --with chronos-forecasting==2.0.1 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
-import torch
-import requests
-from datetime import date, timedelta
-from chronos import BaseChronosPipeline
+<h1>Hoeveel stroom heeft Nederland <em>op 1 oktober</em> nodig?</h1>
+<p class="soort">Time Series Forecasting · Amazon Chronos-2 op je Mac</p>
+<p>Stel dat je op 30 september wilt weten wanneer de stroomvraag morgen het hoogst is. Wordt het ’s ochtends, als bedrijven opstarten, of ’s avonds, als veel mensen rond dezelfde tijd koken? We laten <a href="https://huggingface.co/amazon/chronos-2">Amazon Chronos-2</a> voor elk uur een voorspelling doen en vergelijken die met de cijfers die later zijn gepubliceerd.</p>
+<figure class="stroom">
+      <strong>Nederland · woensdag 1 oktober 2025</strong>
+      <div class="legenda"><span>Werkelijk</span><span>Voorspeld</span>Gemiddelde stroomvraag per uur in MW</div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Grafiek van de stroomvraag per uur">
+        <img src="stroom.svg" width="920" height="390" alt="De voorspelling volgt de ochtendpiek om 08.00 uur en de avondpiek om 19.00 uur. Rond het middaguur ligt de voorspelling te hoog.">
+      </div>
+      <figcaption>De piek viel zoals voorspeld om 19.00 uur. De grootste afwijking zat om 13.00 uur, toen het model de vraag met 534 MW overschatte.</figcaption>
+    </figure>
+<h2>Wat geef je het model mee?</h2>
+<p>Voor de voorspelling van 08.00 uur gebruiken we de stroomvraag en buitentemperatuur om acht uur op elk van de 365 voorgaande dagen, van 1 oktober 2024 tot en met 30 september 2025. De weekdag geven we als getal mee. Voor de volgende ochtend weet het model dat het woensdag is en dat er om acht uur bij De Bilt 6,7 °C wordt verwacht. Het voorspelt 14.780 MW. In werkelijkheid was het 14.880 MW.</p>
+<p>Dat doen we voor alle 24 uren. Eén lange reeks van 8.760 uur past niet in de standaardinvoer van 8.192 waarden. Daarom krijgt Chronos-2 in één aanroep 24 aparte reeksen van 365 dagen. Voor elke reeks voorspelt het één volgende waarde. Bij de overgang naar wintertijd middelen we het dubbele uur. Bij de zomertijd schatten we het ontbrekende uur uit de twee aangrenzende uren.</p>
+<h2>Voorspelling en werkelijkheid per uur</h2>
+<p>De gemiddelde absolute afwijking was <b>202 MW</b>. Als we de afwijking per uur delen door de werkelijke vraag in dat uur en deze percentages middelen, komen we uit op <b>1,56%</b>. Dit resultaat geldt voor deze ene dag.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Stroomvraag per uur"><table class="uurwaarden"><thead><tr><th>Uur</th><th>Verwachte temperatuur</th><th>Voorspeld (MW)</th><th>Werkelijk (MW)</th><th>Verschil (MW)</th></tr></thead><tbody><tr><td>00:00</td><td>10,3 °C</td><td>11.740</td><td>11.789</td><td>−48</td></tr><tr><td>01:00</td><td>9,6 °C</td><td>11.233</td><td>11.313</td><td>−80</td></tr><tr><td>02:00</td><td>9,3 °C</td><td>10.917</td><td>11.138</td><td>−221</td></tr><tr><td>03:00</td><td>9,3 °C</td><td>10.795</td><td>10.947</td><td>−152</td></tr><tr><td>04:00</td><td>8,7 °C</td><td>10.750</td><td>10.930</td><td>−180</td></tr><tr><td>05:00</td><td>8,4 °C</td><td>11.088</td><td>11.312</td><td>−224</td></tr><tr><td>06:00</td><td>8,2 °C</td><td>12.322</td><td>12.527</td><td>−206</td></tr><tr><td>07:00</td><td>7,5 °C</td><td>14.111</td><td>14.237</td><td>−126</td></tr><tr><td>08:00</td><td>6,7 °C</td><td>14.780</td><td>14.880</td><td>−100</td></tr><tr><td>09:00</td><td>8,4 °C</td><td>14.584</td><td>14.430</td><td>+154</td></tr><tr><td>10:00</td><td>10,2 °C</td><td>14.069</td><td>13.814</td><td>+255</td></tr><tr><td>11:00</td><td>12,2 °C</td><td>13.823</td><td>13.476</td><td>+347</td></tr><tr><td>12:00</td><td>13,9 °C</td><td>13.661</td><td>13.205</td><td>+456</td></tr><tr><td>13:00</td><td>15,1 °C</td><td>13.683</td><td>13.149</td><td>+534</td></tr><tr><td>14:00</td><td>15,8 °C</td><td>13.462</td><td>12.960</td><td>+502</td></tr><tr><td>15:00</td><td>15,8 °C</td><td>13.490</td><td>13.098</td><td>+393</td></tr><tr><td>16:00</td><td>15,8 °C</td><td>13.789</td><td>13.402</td><td>+387</td></tr><tr><td>17:00</td><td>15,6 °C</td><td>14.691</td><td>14.527</td><td>+164</td></tr><tr><td>18:00</td><td>14,9 °C</td><td>14.951</td><td>14.860</td><td>+91</td></tr><tr><td>19:00</td><td>13,4 °C</td><td>15.379</td><td>15.331</td><td>+48</td></tr><tr><td>20:00</td><td>12,4 °C</td><td>15.088</td><td>14.994</td><td>+94</td></tr><tr><td>21:00</td><td>12,3 °C</td><td>14.281</td><td>14.269</td><td>+12</td></tr><tr><td>22:00</td><td>11,7 °C</td><td>13.442</td><td>13.432</td><td>+10</td></tr><tr><td>23:00</td><td>10,9 °C</td><td>12.595</td><td>12.536</td><td>+59</td></tr></tbody></table></div>
+<small>Een plus betekent dat de voorspelling te hoog was. Verschillen zijn berekend vóór afronding. De tijd geeft het begin van het uur aan.</small>
 
-url = "https://robbertvdzon.github.io/huggingface-ai/kerstmis.csv"
-antwoord = requests.get(url, timeout=60)
-antwoord.raise_for_status()
-reeks = {}
-for regel in antwoord.text.splitlines()[1:]:
-    datum, aantal = regel.split(",")
-    reeks[date.fromisoformat(datum)] = int(aantal)
+<h2>Zelf proberen op je Mac</h2>
+<p>Op een Mac met Apple Silicon kun je de proef lokaal draaien. Je hebt geen account of API-sleutel nodig. Open Terminal. Heb je <a href="https://docs.astral.sh/uv/">uv</a> nog niet, installeer het dan met <a href="https://brew.sh/">Homebrew</a>. Met uv haal je straks Python en de benodigde bibliotheken op voor deze proef.</p>
+<pre class="terminal"><code>brew install uv</code></pre>
+<h3>1. Haal de gegevens op</h3>
+<p>Het eerste bestand bevat <a href="stroom-jaar.csv">de uurwaarden van het afgelopen jaar</a>. In het tweede staan <a href="stroom-oktober.csv">de verwachte temperatuur en de werkelijke stroomvraag op 1 oktober</a>. Gebruik een lege map <code>stroomproef</code> in je thuismap. Bij een volgende uitvoering worden de bestanden met dezelfde naam vervangen.</p>
+<pre class="terminal"><code>mkdir -p ~/stroomproef &amp;&amp; cd ~/stroomproef
+bron=https://robbertvdzon.github.io/huggingface-ai
+curl -fsSL "$bron/stroom-jaar.csv" -o jaar.csv &amp;&amp;
+curl -fsSL "$bron/stroom-oktober.csv" -o oktober.csv</code></pre>
+<h3>2. Voorspel de 24 uur en teken de grafiek</h3>
+<p>Plak dit blok in één keer in Terminal. Het maakt <code>voorspel.py</code> en voert het uit. De eerste keer downloadt uv de bibliotheken en haalt het script <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a> op. De berekening draait op de CPU van je Mac.</p>
+<p><code>jaar.iloc[uur::24]</code> pakt steeds hetzelfde uur van de dag. Alleen de temperatuur en de weekdag gaan als extra gegevens mee. Met <code>prediction_length=1</code> vraag je per reeks om de volgende dag. Het kwantiel 0,5 geeft de mediaan. Pas na de voorspelling gebruiken we de kolom <code>werkelijk</code>.</p>
+<pre class="terminal"><code>cd ~/stroomproef || return
+cat &gt; voorspel.py &lt;&lt;'PYTHON'
+if __name__ == "__main__":
+    import pandas as pd
+    import torch
+    from chronos import Chronos2Pipeline
+    import matplotlib.pyplot as plt
 
-torch.set_num_threads(1)
-model = BaseChronosPipeline.from_pretrained(
-    "amazon/chronos-bolt-tiny", device_map="cpu"
-)
-for jaar in (2025, 2026):
-    kerst = date(jaar, 12, 24)
-    dagen = [kerst - timedelta(days=i) for i in range(1461, 0, -1)]
-    invoer = torch.tensor([reeks[d] for d in dagen],
-                          dtype=torch.float32)
-    kwantielen, _ = model.predict_quantiles(
-        invoer, prediction_length=4, quantile_levels=[0.1, 0.5, 0.9]
+    torch.set_num_threads(3)
+    model = Chronos2Pipeline.from_pretrained(
+        "amazon/chronos-2", device_map="cpu",
+        revision="915ec4364a8c2ad819c5cbfaf17fb092943969b0"
     )
-    for i, cijfers in enumerate(kwantielen[0]):
-        dag = kerst + timedelta(days=i)
-        laag, midden, hoog = cijfers.round().int().tolist()
-        echt = reeks.get(dag, "onbekend")
-        vorig = reeks[dag.replace(year=jaar - 1)]
-        print(dag, midden, laag, hoog, vorig, echt)
-PYTHON</code></pre>
-<p>Elke regel toont de datum, de mediaan, het 10e en het 90e percentiel, het aantal van een jaar eerder en de werkelijke telling. Voor kerst 2026 staat daar <code>onbekend</code> omdat de opgeslagen reeks op 23 december stopt. Zodra Wikimedia ze heeft verwerkt, kun je <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/nl.wikipedia.org/all-access/user/Kerstmis/daily/20261224/20261227">de vier werkelijke dagcijfers ophalen</a>.</p>
+    jaar = pd.read_csv("jaar.csv", parse_dates=["tijd"])
+    dag = pd.read_csv("oktober.csv", parse_dates=["tijd"])
+
+    def extra(rijen):
+        return {
+            "temp": rijen.temp.to_numpy("float32"),
+            "weekdag": rijen.tijd.dt.weekday.to_numpy("float32")
+        }
+
+    invoer = []
+    for uur in range(24):
+        reeks = jaar.iloc[uur::24]
+        invoer.append({
+            "target": reeks.mw.to_numpy("float32"),
+            "past_covariates": extra(reeks),
+            "future_covariates": extra(dag.iloc[uur:uur+1])
+        })
+
+    uitkomst, _ = model.predict_quantiles(
+        invoer, prediction_length=1, quantile_levels=[0.5], batch_size=96
+    )
+    dag["voorspeld"] = [waarde.item() for waarde in uitkomst]
+    dag["verschil"] = dag.voorspeld - dag.werkelijk
+    fout = dag.verschil.abs()
+    print(dag.round(1).to_string(index=False))
+    print(f"Gemiddelde absolute afwijking: {fout.mean():.0f} MW")
+    print(f"Gemiddelde procentuele fout: {(fout / dag.werkelijk).mean():.2%}")
+    dag.to_csv("resultaat.csv", index=False)
+
+    plt.figure(figsize=(10, 4))
+    plt.plot(dag.index, dag.werkelijk, "o-", color="#00675e", label="Werkelijk")
+    plt.plot(dag.index, dag.voorspeld, "o--", color="#b64022", label="Voorspeld")
+    plt.xticks(range(24))
+    plt.xlabel("Uur op 1 oktober 2025")
+    plt.ylabel("Stroomvraag in MW")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("stroom.png", dpi=150)
+PYTHON
+
+uv run --no-project --python 3.12 \
+  --with chronos-forecasting==2.0.1 --with torch==2.8.0 \
+  --with transformers==4.57.3 --with pandas==3.1.2 \
+  --with matplotlib voorspel.py</code></pre>
+<h3>3. Bekijk de uitkomst</h3>
+<p>Terminal toont alle 24 regels en de gemiddelde afwijking. Open de grafiek en de tabel met deze twee commando’s.</p>
+<pre class="terminal"><code>open ~/stroomproef/stroom.png
+open ~/stroomproef/resultaat.csv</code></pre>
+<p>Controleer bijvoorbeeld de avondpiek. Om 19.00 uur voorspelde het model 15.379 MW en was de werkelijke vraag 15.331 MW. Kleine afrondingsverschillen zijn mogelijk.</p>
+<h2>Waar komen de cijfers vandaan?</h2>
+<p>De <a href="https://www.entsoe.eu/data/power-stats/">Nederlandse uurcijfers van ENTSO-E</a> zijn achteraf gepubliceerd en kunnen zijn bijgesteld. De stroomvraag van 1 oktober is alleen voor de vergelijking gebruikt. Voor de temperatuur bij De Bilt gebruikten we <a href="https://open-meteo.com/en/docs/historical-forecast-api">historische ECMWF-modelgegevens</a> en voor 1 oktober de <a href="https://open-meteo.com/en/docs/single-runs-api">weersverwachting van 30 september om 12.00 UTC</a> via Open-Meteo. De temperatuur is voor één locatie bij De Bilt. De historische temperaturen zijn modelwaarden. De proef gebruikt geen finetuning.</p>
 <p><a class="cta" href="taken.html">← Alle voorbeelden</a></p>
 </article>
 </main>

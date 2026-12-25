@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" font-size="16" fill="#132d31" viewBox="0 0 920 390" role="img" aria-label="Stroomvraag in Nederland met een ochtendpiek om acht uur en een avondpiek om zeven uur">
+<path stroke="#d7ddda" d="M80 337.0H885"/>
+<text x="68" y="342.0" text-anchor="end">10.000</text>
+<path stroke="#d7ddda" d="M80 287.0H885"/>
+<text x="68" y="292.0" text-anchor="end">11.000</text>
+<path stroke="#d7ddda" d="M80 237.0H885"/>
+<text x="68" y="242.0" text-anchor="end">12.000</text>
+<path stroke="#d7ddda" d="M80 187.0H885"/>
+<text x="68" y="192.0" text-anchor="end">13.000</text>
+<path stroke="#d7ddda" d="M80 137.0H885"/>
+<text x="68" y="142.0" text-anchor="end">14.000</text>
+<path stroke="#d7ddda" d="M80 87.0H885"/>
+<text x="68" y="92.0" text-anchor="end">15.000</text>
+<path stroke="#d7ddda" d="M80 37.0H885"/>
+<text x="68" y="42.0" text-anchor="end">16.000</text>
+<text x="80" y="365" text-anchor="middle">00:00</text>
+<text x="150" y="365" text-anchor="middle">02:00</text>
+<text x="220" y="365" text-anchor="middle">04:00</text>
+<text x="290" y="365" text-anchor="middle">06:00</text>
+<text x="360" y="365" text-anchor="middle">08:00</text>
+<text x="430" y="365" text-anchor="middle">10:00</text>
+<text x="500" y="365" text-anchor="middle">12:00</text>
+<text x="570" y="365" text-anchor="middle">14:00</text>
+<text x="640" y="365" text-anchor="middle">16:00</text>
+<text x="710" y="365" text-anchor="middle">18:00</text>
+<text x="780" y="365" text-anchor="middle">20:00</text>
+<text x="850" y="365" text-anchor="middle">22:00</text>
+<polyline points="80,247.56099999999998 115,271.33900000000006 150,280.094625 185,289.660125 220,290.488125 255,271.39225 290,210.6295 325,125.13562499999998 360,92.99224999999996 395,115.491625 430,146.30262499999998 465,163.18950000000004 500,176.77299999999994 535,179.55887499999997 570,188.98687499999997 605,182.12487499999997 640,166.891125 675,110.63737499999996 710,94.00325000000001 745,70.43112499999995 780,87.27987499999998 815,123.54512499999998 850,165.38950000000003 885,210.20637500000004" stroke-linejoin="round" fill="none" stroke="#00675e" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="80" cy="247.56099999999998" r="3" fill="#00675e"/>
+<circle cx="115" cy="271.33900000000006" r="3" fill="#00675e"/>
+<circle cx="150" cy="280.094625" r="3" fill="#00675e"/>
+<circle cx="185" cy="289.660125" r="3" fill="#00675e"/>
+<circle cx="220" cy="290.488125" r="3" fill="#00675e"/>
+<circle cx="255" cy="271.39225" r="3" fill="#00675e"/>
+<circle cx="290" cy="210.6295" r="3" fill="#00675e"/>
+<circle cx="325" cy="125.13562499999998" r="3" fill="#00675e"/>
+<circle cx="360" cy="92.99224999999996" r="3" fill="#00675e"/>
+<circle cx="395" cy="115.491625" r="3" fill="#00675e"/>
+<circle cx="430" cy="146.30262499999998" r="3" fill="#00675e"/>
+<circle cx="465" cy="163.18950000000004" r="3" fill="#00675e"/>
+<circle cx="500" cy="176.77299999999994" r="3" fill="#00675e"/>
+<circle cx="535" cy="179.55887499999997" r="3" fill="#00675e"/>
+<circle cx="570" cy="188.98687499999997" r="3" fill="#00675e"/>
+<circle cx="605" cy="182.12487499999997" r="3" fill="#00675e"/>
+<circle cx="640" cy="166.891125" r="3" fill="#00675e"/>
+<circle cx="675" cy="110.63737499999996" r="3" fill="#00675e"/>
+<circle cx="710" cy="94.00325000000001" r="3" fill="#00675e"/>
+<circle cx="745" cy="70.43112499999995" r="3" fill="#00675e"/>
+<circle cx="780" cy="87.27987499999998" r="3" fill="#00675e"/>
+<circle cx="815" cy="123.54512499999998" r="3" fill="#00675e"/>
+<circle cx="850" cy="165.38950000000003" r="3" fill="#00675e"/>
+<circle cx="885" cy="210.20637500000004" r="3" fill="#00675e"/>
+<polyline points="80,249.97587890625 115,275.337451171875 150,291.142626953125 185,297.274853515625 220,299.507568359375 255,282.615478515625 290,220.907275390625 325,131.431298828125 360,98.015771484375 395,107.81645507812499 430,133.54228515625 465,145.84091796874998 500,153.95634765625 535,152.848779296875 570,163.90048828124998 605,162.49448242187498 640,147.555322265625 675,102.432763671875 710,89.441796875 745,68.05263671874997 780,82.58974609375 815,122.96372070312498 850,164.907373046875 885,207.23554687499998" stroke-linejoin="round" fill="none" stroke="#b64022" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="80" cy="249.97587890625" r="3" fill="#b64022"/>
+<circle cx="115" cy="275.337451171875" r="3" fill="#b64022"/>
+<circle cx="150" cy="291.142626953125" r="3" fill="#b64022"/>
+<circle cx="185" cy="297.274853515625" r="3" fill="#b64022"/>
+<circle cx="220" cy="299.507568359375" r="3" fill="#b64022"/>
+<circle cx="255" cy="282.615478515625" r="3" fill="#b64022"/>
+<circle cx="290" cy="220.907275390625" r="3" fill="#b64022"/>
+<circle cx="325" cy="131.431298828125" r="3" fill="#b64022"/>
+<circle cx="360" cy="98.015771484375" r="3" fill="#b64022"/>
+<circle cx="395" cy="107.81645507812499" r="3" fill="#b64022"/>
+<circle cx="430" cy="133.54228515625" r="3" fill="#b64022"/>
+<circle cx="465" cy="145.84091796874998" r="3" fill="#b64022"/>
+<circle cx="500" cy="153.95634765625" r="3" fill="#b64022"/>
+<circle cx="535" cy="152.848779296875" r="3" fill="#b64022"/>
+<circle cx="570" cy="163.90048828124998" r="3" fill="#b64022"/>
+<circle cx="605" cy="162.49448242187498" r="3" fill="#b64022"/>
+<circle cx="640" cy="147.555322265625" r="3" fill="#b64022"/>
+<circle cx="675" cy="102.432763671875" r="3" fill="#b64022"/>
+<circle cx="710" cy="89.441796875" r="3" fill="#b64022"/>
+<circle cx="745" cy="68.05263671874997" r="3" fill="#b64022"/>
+<circle cx="780" cy="82.58974609375" r="3" fill="#b64022"/>
+<circle cx="815" cy="122.96372070312498" r="3" fill="#b64022"/>
+<circle cx="850" cy="164.907373046875" r="3" fill="#b64022"/>
+<circle cx="885" cy="207.23554687499998" r="3" fill="#b64022"/>
+</svg>

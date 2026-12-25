@@ -6,7 +6,7 @@
   <title>Heb je altijd een frontiermodel nodig? · Robbert van der Zon</title>
   <meta name="description" content="Hoe vind je het juiste AI-model voor je toepassing? Ontdek alternatieven voor frontiermodellen met Hugging Face en OpenRouter en probeer ze zelf.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=29507bfb6b">
+  <link rel="stylesheet" href="stijl.css?v=stroom1">
 </head>
 <body>
 <header>
@@ -109,33 +109,17 @@
     <p>Op deze <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">foto van Ultralytics</a> herkent DETR een bus, vier personen en zelfs een stropdas. Voor de bus geeft het model het label <code>bus</code>, een score van 99,96% en de punten <code>(33, 230)</code> en <code>(805, 738)</code>. Met die twee hoeken tekent de browser het blauwe kader.</p>
     <p><a href="beeld.html">Probeer het met de straatfoto en een foto van twee katten →</a></p>
 
-    <h3>Voorbeeld 3 · Time Series Forecasting – Hoe druk wordt het met kerst?</h3>
-    <p>Een tekstgenerator voorspelt welk stukje tekst volgt. <a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny van Amazon</a> is een model voor <strong>Time Series Forecasting</strong>. Het krijgt een reeks metingen in tijdsvolgorde en voorspelt de volgende waarden. Neem de dagelijkse weergaven van het Wikipedia-artikel ‘Kerstmis’. Ziet het model de kerstpiek aankomen?</p>
-    <figure class="modelproef dagcijfers" aria-label="Chronos voorspelt de weergaven voor vier dagen in december 2026">
-      <div>
-        <span class="soort-io">Invoer · vier jaar aan dagcijfers</span>
-        <div class="reeks">
-          <span>20 dec.</span><i style="width:15.96%"></i><span>417</span>
-          <span>21 dec.</span><i style="width:15.08%"></i><span>394</span>
-          <span>22 dec.</span><i style="width:18.48%"></i><span>483</span>
-          <span>23 dec.</span><i style="width:100%"></i><span>2.613</span>
-        </div>
-        <code class="data">[…, 417, 394, 483, 2613]</code>
+    <h3>Voorbeeld 3 · Time Series Forecasting – Het elektriciteitsverbruik van morgen voorspellen</h3>
+    <p>Hoeveel elektriciteit heeft Nederland morgen om acht uur ’s ochtends nodig? Met een model voor <strong>Time Series Forecasting</strong> kun je toekomstige waarden voorspellen op basis van historische gegevens. Voor dit voorbeeld geven we <a href="https://huggingface.co/amazon/chronos-2">Amazon Chronos-2</a> een jaar aan Nederlandse stroomgegevens en buitentemperaturen, aangevuld met de dag van de week en de weersverwachting voor morgen. We laten het model voor ieder uur van 1 oktober 2025 een voorspelling doen en vergelijken die met het werkelijke verbruik. De gemiddelde absolute afwijking is die dag <strong>1,56%</strong>.</p>
+    <figure class="stroom">
+      <strong>Nederland · woensdag 1 oktober 2025</strong>
+      <div class="legenda"><span>Werkelijk</span><span>Voorspeld</span>Gemiddelde stroomvraag per uur in MW</div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Grafiek van de stroomvraag per uur">
+        <img src="stroom.svg" width="920" height="390" alt="De voorspelling volgt de ochtendpiek om 08.00 uur en de avondpiek om 19.00 uur. Rond het middaguur ligt de voorspelling te hoog.">
       </div>
-      <div class="modelnaam"><a href="https://huggingface.co/amazon/chronos-bolt-tiny">Chronos-Bolt Tiny</a></div>
-      <div>
-        <span class="soort-io">Uitvoer · vier voorspelde dagcijfers</span>
-        <div class="reeks">
-          <span>24 dec.</span><i class="voorspeld" style="width:38.04%"></i><span>994</span>
-          <strong>25 dec.</strong><i class="voorspeld" style="width:30.58%"></i><strong>799</strong>
-          <span>26 dec.</span><i class="voorspeld" style="width:25.37%"></i><span>663</span>
-          <span>27 dec.</span><i class="voorspeld" style="width:22.27%"></i><span>582</span>
-        </div>
-        <code class="data">[994, 799, 663, 582]</code>
-      </div>
+      <figcaption>De piek viel zoals voorspeld om 19.00 uur. De grootste afwijking zat om 13.00 uur, toen het model de vraag met 534 MW overschatte.</figcaption>
     </figure>
-    <p>Chronos krijgt alleen de 1.461 getallen. De datums staan erbij voor de lezer. Voor 25 december 2026 voorspelt het model 799 weergaven. Een jaar eerder waren het er 2.018.</p>
-    <p><a href="bezoekers.html">Zelf kerst voorspellen met de cijfers van Wikipedia →</a></p>
+    <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
     <h2 id="taken">Overzicht van alle verschillende tasks op Hugging Face</h2>
     <p>Hugging Face groepeert de 52 taken in zeven categorieën. Zoek je iets met tekst, begin dan bij <strong>Natural Language Processing</strong>. Voor foto’s en video’s kijk je bij <strong>Computer Vision</strong>. Wil je bijvoorbeeld een vraag stellen over een foto, dan combineer je beeld en tekst en kom je uit bij <strong>Multimodal</strong>.</p>
@@ -205,7 +189,7 @@
         <tr><th scope="rowgroup" colspan="4">Tabular · Tabellen en tijdreeksen</th></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></th><td class="aantal"><span>Modellen </span>1.621</td><td>Uit kenmerken een categorie voorspellen</td><td>Uur, weer en dagtype → rustig, normaal of druk.</td></tr>
         <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></th><td class="aantal"><span>Modellen </span>862</td><td>Uit kenmerken een getal voorspellen</td><td>Een regenachtige werkdag om 8 uur → 166 voertuigen in de simulatie. <a href="verkeer.html">Verkeer voorspellen →</a></td></tr>
-        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Vier jaar dagcijfers → een voorspelling voor kerst. <a href="bezoekers.html">Kerstdrukte voorspellen →</a></td></tr>
+        <tr><th scope="row"><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></th><td class="aantal"><span>Modellen </span>1.326</td><td>Een meetreeks doortrekken in de tijd</td><td>Een jaar aan uurcijfers → de stroomvraag van morgen. <a href="bezoekers.html">Stroomvraag voorspellen →</a></td></tr>
       </tbody>
       <tbody>
         <tr><th scope="rowgroup" colspan="4">Reinforcement Learning · Acties en robotica</th></tr>
