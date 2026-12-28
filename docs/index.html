@@ -64,25 +64,8 @@
       </div>
     </figure>
     <p>Je krijgt dus geen geschreven antwoord terug, maar een keuze met voor elke afdeling een percentage. Je code kan die gegevens direct uitlezen. Je hoeft het model ook niet in een prompt uit te leggen hoe het antwoord eruit moet zien. Kiezen uit een lijst zit in het model ingebakken en daar is het voor geoptimaliseerd.</p>
-    <details class="voorbeeldmails">
-      <summary>Bekijk de scores voor alle zeven afdelingen bij vijf voorbeeldmails</summary>
-    <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
-      <table class="afdelingen">
-        <caption>Scores van Jev voor vijf fictieve mails</caption>
-        <thead><tr><th scope="col">Mail</th><th scope="col">Inlichtingen</th><th scope="col">Nieuwe reparaties</th><th scope="col">Planning</th><th scope="col">Facturatie</th><th scope="col">Nazorg</th><th scope="col">Onderdelen</th><th scope="col">Klantenservice</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?</th><td>0%</td><td>6%</td><td class="gekozen">92%</td><td>0%</td><td>1%</td><td>0%</td><td>1%</td></tr>
-          <tr><th scope="row">Wat kost het om de pomp te vervangen en wanneer kunnen jullie langskomen?</th><td>12%</td><td class="gekozen">63%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>25%</td></tr>
-          <tr><th scope="row">De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</th><td>3%</td><td>0%</td><td>0%</td><td>7%</td><td class="gekozen">82%</td><td>0%</td><td>8%</td></tr>
-          <tr><th scope="row">Kan ik bij jullie ook terecht voor een nieuwe pomp?</th><td>34%</td><td>5%</td><td>0%</td><td>0%</td><td>0%</td><td class="gekozen">61%</td><td>0%</td></tr>
-          <tr><th scope="row">De reparatie is nog niet betaald. Wanneer komt de monteur terug?</th><td>0%</td><td>0%</td><td>19%</td><td class="gekozen">44%</td><td>1%</td><td>0%</td><td>36%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
-    </details>
     <p>Bij een test die ik met 1.000 e-mails heb gedaan, zie je dat Jev zonder extra training in <strong>98,6%</strong> van de gevallen de juiste afdeling koos. Nimble, dat je ook lokaal kunt draaien, haalde zonder finetuning 82,5% en met finetuning <strong>95,0%</strong>. Ter vergelijking: het kleine Qwen-model dat ik in mijn vorige blog had gefinetuned, kwam op dezelfde e-mails uit op 82,3%.</p>
-    <p><a href="afdeling.html">Probeer zelf een mail te classificeren →</a></p>
+    <p><a href="classification.html">Bekijk alle resultaten en probeer het zelf →</a></p>
 
     <h3>Voorbeeld 2 · Object Detection</h3>
     <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie een kader om het object tekenen.</p>
@@ -298,7 +281,7 @@
     <p>Voor samenvatten ontbreekt de categorie <em>Summarization</em>. Wis het filter Translation en typ <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=summarize"><code>summarize</code></a> in <strong>Search models</strong>. Zo vind je <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a>. Dat model is speciaal gemaakt om lange teksten in te korten. Via de systeemprompt kun je onder meer taal, lengte en nadruk bepalen.</p>
     <p>Een zoekwoord werkt vooral goed als het in de modelnaam voorkomt. Bij de vertaalmodellen van Tencent kom je met <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt2"><code>hy-mt2</code></a> verder zodra je de familienaam kent. Wis eerdere filters als een model dat je verwacht ontbreekt.</p>
     <h3>Van tekst naar een keuze</h3>
-    <p>Neem de mail over de afspraak met de monteur. Je wilt per afdeling een score. Laat links <strong>Text</strong> aangevinkt, wis de zoekterm en kies bovenaan <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Decisions</a>. Open <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> en klik op <strong>API</strong>. Je geeft de mail en de mogelijke afdelingen mee. Je code kan de hoogste score gebruiken of bij twijfel iemand laten meekijken.</p>
+    <p>Neem weer de mail over de lekkende koelkast. Je wilt per afdeling een score. Laat links <strong>Text</strong> aangevinkt, wis de zoekterm en kies bovenaan <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Decisions</a>. Open <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> en klik op <strong>API</strong>. Je geeft de mail en de mogelijke afdelingen mee. Je code kan de hoogste score gebruiken of bij twijfel iemand laten meekijken.</p>
     <p>Ook bij andere tabbladen helpt het om eerst te bedenken wat je code nodig heeft. Onder <strong>Retrieval</strong> levert <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=embeddings">Embeddings</a> vectoren waarmee je zelf kunt zoeken. Bij <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=rerank">Rerank</a> stuur je een vraag en een lijst met gevonden teksten mee om ze op relevantie te sorteren.</p>
     <h3>Prijs en snelheid vergelijken</h3>
     <p>Kies <strong>Table</strong> boven de resultaten. <strong>Context</strong> vertelt hoeveel tokens er in één verzoek passen. <strong>Latency</strong> laat zien hoe lang je op het begin van het antwoord wacht en <strong>Throughput</strong> hoeveel tokens er daarna per seconde volgen. Voor één suggestie in je editor telt vooral de wachttijd. Bij een lang antwoord speelt ook de uitvoersnelheid mee.</p>

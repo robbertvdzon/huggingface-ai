@@ -233,3 +233,16 @@ blockquote dd { margin: 0; }
 .modelkeuze th:nth-child(2) { width: 30%; }
 .modelkeuze th[scope="row"] { background: transparent; font-weight: 400; }
 .modelkeuze small { display: block; margin-top: .2rem; }
+
+.scroll .meting { min-width: 39rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meting tbody th { background: transparent; font-weight: 500; }
+.meting tr > :not(:first-child) { text-align: right; }
+.meting td:nth-child(2) { color: var(--teal); font-weight: 700; }
+.meting tbody tr:nth-child(even) { background: #ecf1ea; }
+.scroll:has(.meting) { margin-bottom: 1.5rem; }
+
+.nimble { margin-block: 1.6rem; }
+.nimble img { display: block; width: 100%; min-width: 40rem; height: auto; }
+.nimble figcaption { text-align: center; font-size: .9rem; }
+.nimble strong { display: inline-block; color: var(--teal); }
+.nimble strong + strong { color: var(--rust); }

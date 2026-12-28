@@ -13,5 +13,5 @@ Probeer de modellen lokaal of via OpenRouter. Open de pagina van je keuze voor d
 - [Een werkbon inkorten](https://robbertvdzon.github.io/huggingface-ai/samenvatten.html) · Samenvatten via Ollama of OpenRouter (met API-sleutel)
 - [Namen in een archieftekst vinden](https://robbertvdzon.github.io/huggingface-ai/archief.html) · Relaties herkennen via Ollama
 - [Verkeersdrukte voorspellen](https://robbertvdzon.github.io/huggingface-ai/verkeer.html) · Tabular Regression via FastAPI
-- [Mails doorsturen](https://robbertvdzon.github.io/huggingface-ai/afdeling.html) · Text Classification met Jev via OpenRouter
+- [Mails doorsturen](https://robbertvdzon.github.io/huggingface-ai/classification.html) · Text Classification met Jev via OpenRouter
 - [Elektriciteitsverbruik voorspellen](https://robbertvdzon.github.io/huggingface-ai/bezoekers.html) · Time Series Forecasting met Amazon Chronos-2
