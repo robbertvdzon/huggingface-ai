@@ -43,14 +43,13 @@
 
     <p>We beginnen met drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
-    <h3>Voorbeeld 1 · Text Classification – E-mails automatisch doorsturen</h3>
+    <h3>Voorbeeld 1 · Text Classification</h3>
     <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een taalmodel natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
     <p><a href="https://openrouter.ai/typesafe/jev-1.16">TypeSafe Jev 1.16</a> en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke-Nimble-9B van Bespoke Labs</a> zijn voorbeelden van dit soort modellen. Je geeft de e-mail en de mogelijke categorieën mee en krijgt voor iedere categorie een score terug.</p>
     <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
       <div>
         <span class="soort-io">Invoer · mail en zeven afdelingen</span>
         <q>De koelkast lekt weer. Moet ik opnieuw voorrijkosten betalen?</q>
-        <small>Bij elke afdeling geef je een korte omschrijving mee.</small>
       </div>
       <div class="modelnaam"><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a></div>
       <div>
@@ -64,7 +63,7 @@
         <small>De overige drie afdelingen scoren afgerond 0%.</small>
       </div>
     </figure>
-    <p>Je code kan de mail meteen naar Nazorg sturen. Liggen de twee hoogste scores dicht bij elkaar, dan kun je een medewerker laten meekijken.</p>
+    <p>Je krijgt dus geen geschreven antwoord terug, maar een keuze met voor elke afdeling een percentage. Je code kan die gegevens direct uitlezen. Je hoeft het model ook niet in een prompt uit te leggen hoe het antwoord eruit moet zien. Kiezen uit een lijst zit in het model ingebakken en daar is het voor geoptimaliseerd.</p>
     <details class="voorbeeldmails">
       <summary>Bekijk de scores voor alle zeven afdelingen bij vijf voorbeeldmails</summary>
     <div class="scroll" role="region" tabindex="0" aria-label="Scores per afdeling">
@@ -82,10 +81,10 @@
     </div>
     <p>De laatste mail gaat over een betaling én een afspraak. Facturatie krijgt met 44% de hoogste score, op de voet gevolgd door Klantenservice met 36%. Je zou zo’n mail eerst door een medewerker kunnen laten beoordelen.</p>
     </details>
-    <p>Op dezelfde 1.000 testmails koos de kleine, gefinetunede Qwen in 82,3% van de gevallen de juiste afdeling. Jev haalde zonder extra training <strong>98,6%</strong>. Ook lokaal lukte het om hoger te scoren. Met finetuning ging Nimble van <strong>82,5% naar 95,0%</strong>.</p>
+    <p>Bij een test die ik met 1.000 e-mails heb gedaan, zie je dat Jev zonder extra training in <strong>98,6%</strong> van de gevallen de juiste afdeling koos. Nimble, dat je ook lokaal kunt draaien, haalde zonder finetuning 82,5% en met finetuning <strong>95,0%</strong>. Ter vergelijking: het kleine Qwen-model dat ik in mijn vorige blog had gefinetuned, kwam op dezelfde e-mails uit op 82,3%.</p>
     <p><a href="afdeling.html">Probeer zelf een mail te classificeren →</a></p>
 
-    <h3>Voorbeeld 2 · Object Detection – Wat zie je op deze straatfoto?</h3>
+    <h3>Voorbeeld 2 · Object Detection</h3>
     <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie een kader om het object tekenen.</p>
     <figure class="modelproef" aria-label="DETR herkent een bus, vier personen en een stropdas">
       <div class="foto">
@@ -109,7 +108,7 @@
     <p>Op deze <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">foto van Ultralytics</a> herkent DETR een bus, vier personen en zelfs een stropdas. Voor de bus geeft het model het label <code>bus</code>, een score van 99,96% en de punten <code>(33, 230)</code> en <code>(805, 738)</code>. Met die twee hoeken tekent de browser het blauwe kader.</p>
     <p><a href="beeld.html">Probeer het met de straatfoto en een foto van twee katten →</a></p>
 
-    <h3>Voorbeeld 3 · Time Series Forecasting – Het elektriciteitsverbruik van morgen voorspellen</h3>
+    <h3>Voorbeeld 3 · Time Series Forecasting</h3>
     <p>Hoeveel elektriciteit heeft Nederland morgen om acht uur ’s ochtends nodig? Met een model voor <strong>Time Series Forecasting</strong> kun je toekomstige waarden voorspellen op basis van historische gegevens. Voor dit voorbeeld geven we <a href="https://huggingface.co/amazon/chronos-2">Amazon Chronos-2</a> een jaar aan Nederlandse stroomgegevens en buitentemperaturen, aangevuld met de dag van de week en de weersverwachting voor morgen. We laten het model voor ieder uur van 1 oktober 2025 een voorspelling doen en vergelijken die met het werkelijke verbruik. De gemiddelde absolute afwijking is die dag <strong>1,56%</strong>.</p>
     <figure class="stroom">
       <strong>Nederland · woensdag 1 oktober 2025</strong>
