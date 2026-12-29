@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Heb je altijd een frontiermodel nodig? · Robbert van der Zon</title>
-  <meta name="description" content="Hoe vind je het juiste AI-model voor je toepassing? Ontdek alternatieven voor frontiermodellen met Hugging Face en OpenRouter en probeer ze zelf.">
+  <title>Zoveel soorten AI-modellen, en we laten ze alleen tekst schrijven · Robbert van der Zon</title>
+  <meta name="description" content="Zo vind je met Hugging Face en OpenRouter een AI-model dat bij je taak past. Met voorbeelden voor e-mails indelen, objecten herkennen en stroomverbruik voorspellen.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=modelkeuze2">
 </head>
@@ -19,32 +19,28 @@
 <main>
   <section class="hero">
     <div>
-      <h1>Heb je altijd een <em>frontiermodel</em> nodig?</h1>
-      <p class="subkop">Hoe vind je het juiste AI-model voor je toepassing?</p>
-      <p>Als softwareontwikkelaar werk ik dagelijks met AI-modellen zoals Claude en GPT. De krachtigste modellen van dit moment worden ook wel <em>frontiermodellen</em> genoemd.</p>
-      <p>Ook als ik zelf een applicatie bouw waarin ik AI wil toepassen, grijp ik al snel naar de modellen van OpenAI en Anthropic. Daarbij zoek ik meestal naar het snelste en goedkoopste model dat de taak goed genoeg kan uitvoeren.</p>
+      <h1>Zoveel soorten <span style="white-space:nowrap">AI-modellen</span>, en we laten ze alleen <em>tekst schrijven</em></h1>
+      <p class="subkop">Zo vind je met Hugging Face en OpenRouter een model dat bij je taak past</p>
+      <p>Als softwareontwikkelaar werk ik dagelijks met AI-modellen zoals Claude en GPT. Ik stel een vraag en krijg een geschreven antwoord terug. Ook als ik AI in een eigen applicatie wil gebruiken, kies ik bijna vanzelf zo’n model. Ik let dan op prijs, kwaliteit en snelheid, maar sta er niet bij stil of ik wel het juiste type model gebruik. Ik denk dat ik niet de enige ben.</p>
     </div>
     <figure>
       <a href="https://huggingface.co/models"><img src="huggingface-tasks.png" width="439" height="445" alt="Hugging Face Models met het tabblad Tasks en de filters voor multimodale modellen."></a>
     </figure>
     <div class="intro">
-      <p>Wat me opviel, is dat ik eigenlijk altijd hetzelfde soort model kies. Een model waar ik een prompt in stop en een tekstueel antwoord uit terugkrijg. Soms rechtstreeks via een API, soms via een agent zoals Claude Code of Codex.</p>
-      <p>Maar er zijn veel meer soorten AI-modellen. Sommige zijn bijvoorbeeld speciaal ontwikkeld om gesproken taal om te zetten in tekst of om te bepalen in hoeverre twee teksten inhoudelijk op elkaar lijken.</p>
-      <p>In <a href="https://robbertvdzon.github.io/finetunen-ai/">mijn vorige blog</a> werkte ik een voorbeeld uit van een applicatie die e-mails automatisch naar de juiste afdeling stuurde. Maar is een model dat tekst genereert daarvoor eigenlijk wel de beste keuze?</p>
-      <p>Dat leek me een goede aanleiding om eens uit te zoeken welke soorten AI-modellen er allemaal zijn, hoe je een geschikt model vindt en hoe je dat vervolgens vanuit je eigen applicatie aanroept. Hiervoor gebruik ik Hugging Face en OpenRouter.</p>
+      <p>Toch zijn er ook modellen die iets heel anders teruggeven: een score per categorie, de plek van objecten op een foto of het verwachte stroomverbruik van morgen.</p>
+      <p>In <a href="https://robbertvdzon.github.io/finetunen-ai/">mijn vorige blog</a> werkte ik een voorbeeld uit van een applicatie die e-mails automatisch naar de juiste afdeling stuurt. Maar is een model dat tekst schrijft daarvoor eigenlijk wel de beste keuze?</p>
+      <p>Dat leek me een goede aanleiding om uit te zoeken welke soorten AI-modellen er zijn, hoe je een geschikt model vindt en hoe je het vanuit je eigen applicatie aanroept. Hiervoor gebruik ik Hugging Face en OpenRouter.</p>
     </div>
   </section>
   <article>
     <h2 id="modellen">Welke soorten modellen zijn er?</h2>
-    <p>Als je regelmatig ChatGPT, Claude of Qwen gebruikt, ben je waarschijnlijk gewend dat je een AI-model een vraag stelt en een tekstueel antwoord terugkrijgt.</p>
-    <p>Er zijn echter ook modellen die op een heel andere manier werken. Je hoeft ze soms niet eens een vraag te stellen. Je geeft ze bijvoorbeeld een stuk tekst en krijgt een lijst met percentages terug. Of je geeft ze een foto en krijgt de coördinaten terug van de objecten die het model op de foto herkent.</p>
-    <p>Als softwareontwikkelaar maakt dat verschil. De manier waarop je zo’n model aanroept, welke gegevens je meegeeft en het formaat van het resultaat kunnen per model verschillen.</p>
-    <p>Hugging Face noemt dit <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
+    <p>Als softwareontwikkelaar merk je meteen verschil tussen al die soorten. De manier waarop je een model aanroept, welke gegevens je meegeeft en het formaat van het resultaat kunnen per model verschillen. Soms hoef je niet eens een vraag te stellen en is een foto of een reeks getallen genoeg.</p>
+    <p>Hugging Face deelt modellen in op <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
 
     <p>We beginnen met drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification</h3>
-    <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een taalmodel natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
+    <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een model als Claude of GPT natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
     <p><a href="https://openrouter.ai/typesafe/jev-1.16">TypeSafe Jev 1.16</a> en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Bespoke-Nimble-9B van Bespoke Labs</a> zijn voorbeelden van dit soort modellen. Je geeft de e-mail en de mogelijke categorieën mee en krijgt voor iedere categorie een score terug.</p>
     <figure class="modelproef" aria-label="Jev kiest een afdeling voor een mail">
       <div>
