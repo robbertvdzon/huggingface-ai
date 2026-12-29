@@ -6,7 +6,7 @@
   <title>Zoveel soorten AI-modellen, en we laten ze alleen tekst schrijven · Robbert van der Zon</title>
   <meta name="description" content="Zo vind je met Hugging Face en OpenRouter een AI-model dat bij je taak past. Met voorbeelden voor e-mails indelen, objecten herkennen en stroomverbruik voorspellen.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=2839e19dd3">
+  <link rel="stylesheet" href="stijl.css?v=ee0ce34935">
 </head>
 <body>
 <header>
@@ -99,21 +99,55 @@
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
     <h3>Voorbeeld 4 · Token Classification</h3>
-    <p>Stel dat je de contactgegevens uit een e-mail wilt overnemen in een formulier. Een model voor <strong>Token Classification</strong> markeert welke stukjes tekst een e-mailadres, telefoonnummer of plaatsnaam zijn. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> doet dat voor Nederlandse tekst. Uit ‘Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem’ haalt het deze vier gegevens:</p>
-    <pre><code>EMAIL    sam@example.org  10–25
-PHONE    06-12345678      33–44
-ADDRESS  Kerkstraat 12    66–79
-CITY     Haarlem          83–90</code></pre>
-    <p>De getallen zijn de begin- en eindpositie. Zo weet je code precies waar elk gegeven in de e-mail staat.</p>
+    <p>Stel dat je de contactgegevens uit een e-mail wilt overnemen in een formulier. Een model voor <strong>Token Classification</strong> markeert welke stukjes tekst een e-mailadres, telefoonnummer of plaatsnaam zijn. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> doet dat voor Nederlandse tekst.</p>
+    <figure class="modelproef gegevens" aria-label="LokaalHub vindt vier contactgegevens in een e-mail">
+      <div>
+        <span class="soort-io">Invoer · e-mail</span>
+        <div class="briefje">Mail naar <mark class="mail">sam@example.org</mark> of bel <mark class="tel">06-12345678</mark> voor een afspraak op <mark class="huis">Kerkstraat 12</mark> in <mark class="plaats">Haarlem</mark></div>
+      </div>
+      <div class="modelnaam"><a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a></div>
+      <div>
+        <span class="soort-io">Uitvoer · label, tekst en positie</span>
+        <ul>
+          <li class="mail"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span><small>EMAIL</small>sam@example.org</span><small>10–25</small></li>
+          <li class="tel"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><span><small>PHONE</small>06-12345678</span><small>33–44</small></li>
+          <li class="huis"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg><span><small>ADDRESS</small>Kerkstraat 12</span><small>66–79</small></li>
+          <li class="plaats"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.500 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span><small>CITY</small>Haarlem</span><small>83–90</small></li>
+        </ul>
+      </div>
+    </figure>
+    <p>Rechts staat van elk gegeven de begin- en eindpositie. Zo weet je code precies waar het in de e-mail staat.</p>
     <p><a href="mail.html">Vergelijk het met Qwen en probeer het zelf →</a></p>
 
     <h3>Voorbeeld 5 · Sentiment bepalen</h3>
-    <p>Met de modellen uit voorbeeld 1 kun je meer dan e-mails doorsturen. Je bepaalt zelf uit welke antwoorden het model kiest, dus je kunt ook vragen of een klant tevreden is. Geef je Nimble de keuze uit positief, negatief en neutraal, dan krijgt ‘Wat een ellende, mijn oven is alweer kapot’ <strong>99,75%</strong> voor negatief. ‘Kan de monteur vrijdag komen?’ krijgt 99,79% voor neutraal.</p>
+    <p>Met de modellen uit voorbeeld 1 kun je meer dan e-mails doorsturen. Je bepaalt zelf uit welke antwoorden het model kiest, dus je kunt ook vragen of een klant tevreden is. Hier kiest Nimble uit positief, neutraal en negatief.</p>
+    <figure class="modelproef gevoel" aria-label="Nimble bepaalt het sentiment van drie klantberichten">
+      <span class="soort-io">Invoer · klantbericht</span>
+      <div class="modelnaam"><a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a></div>
+      <span class="soort-io">Uitvoer · keuze en score</span>
+      <q>De monteur was vriendelijk en alles werkt weer prima!</q>
+      <div class="oordeel positief"><svg class="gezicht" aria-hidden="true" viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="20" r="18"/><circle class="oog" cx="14" cy="16" r="2"/><circle class="oog" cx="26" cy="16" r="2"/><path d="M12 23q8 9 16 0"/></svg><span><strong>positief</strong>99,94%</span></div>
+      <q>Kan de monteur vrijdag komen?</q>
+      <div class="oordeel neutraal"><svg class="gezicht" aria-hidden="true" viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="20" r="18"/><circle class="oog" cx="14" cy="16" r="2"/><circle class="oog" cx="26" cy="16" r="2"/><path d="M13 26h14"/></svg><span><strong>neutraal</strong>99,79%</span></div>
+      <q>Wat een ellende, mijn oven is alweer kapot.</q>
+      <div class="oordeel negatief"><svg class="gezicht" aria-hidden="true" viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="20" r="18"/><circle class="oog" cx="14" cy="16" r="2"/><circle class="oog" cx="26" cy="16" r="2"/><path d="M12 29q8-9 16 0"/></svg><span><strong>negatief</strong>99,75%</span></div>
+    </figure>
     <p><a href="sentiment.html">Probeer het met Jev of Nimble →</a></p>
 
     <h3>Voorbeeld 6 · Summarization</h3>
-    <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Hier komt dus wel geschreven tekst uit. <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> is er speciaal voor gemaakt, maar een algemeen model als Qwen kan het ook. Controleer wel of de samenvatting klopt. In een werkbon stond dat de klant donderdag teruggebeld wil worden. Qwen maakte daarvan: ‘Bel de klant op donderdag om een nieuwe afspraak te maken.’ De klant had alleen gevraagd om teruggebeld te worden. De reden heeft het model er zelf bij bedacht.</p>
-    <p><a href="samenvatten.html">Vergelijk ScaleDown en Qwen met dezelfde werkbon →</a></p>
+    <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Hier komt dus wel geschreven tekst uit. <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> is er speciaal voor gemaakt, maar een algemeen model als Qwen kan het ook. Hieronder vat Qwen een werkbon samen in maximaal twintig woorden.</p>
+    <figure class="modelproef inkorten" aria-label="Qwen vat een werkbon van 52 woorden samen in 9 woorden">
+      <div>
+        <span class="soort-io">Invoer · 52 woorden</span>
+        <div class="werkbon"><b>Werkbon</b>Dinsdag om 10.15 uur bij de klant geweest voor een oven die niet meer warm wordt. De stroomtoevoer en de thermostaat zijn in orde. Het <mark>verwarmingselement is doorgebrand</mark>. Dat onderdeel lag niet in de bus en <mark>is besteld</mark>. <mark>Levertijd twee werkdagen</mark>. De klant is op de hoogte en wil <mark>donderdag teruggebeld</mark> worden.</div>
+      </div>
+      <div class="modelnaam"><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a></div>
+      <div>
+        <span class="soort-io">Uitvoer · 9 woorden</span>
+        <div class="memo">Ovenverwarming defect; element besteld, levertijd 2 dagen, terugbelopdracht donderdag.</div>
+      </div>
+    </figure>
+    <p><a href="samenvatten.html">Probeer het zelf met ScaleDown of Qwen →</a></p>
 
     <h2 id="taken">Welk model past bij jouw taak?</h2>
     <p>Hieronder staat een selectie van toepassingen waarvoor je op zowel Hugging Face als OpenRouter een model vindt. Er zijn er veel meer, maar zo krijg je een idee van wat er kan.</p>
