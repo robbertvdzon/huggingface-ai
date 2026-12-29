@@ -209,18 +209,18 @@ blockquote dd { margin: 0; }
 .gegevens li svg { display: block; }
 .gegevens li small { font-weight: 400; font-size: .76rem; font-variant-numeric: tabular-nums; }
 .gegevens li span small { display: block; line-height: 1.2; }
-.gevoel { row-gap: .8rem; }
-.modelproef.gevoel .soort-io { margin: 0; }
-.modelproef.gevoel .modelnaam { grid-area: 2 / 2 / 5 / 3; }
-.gevoel .soort-io:first-child { grid-area: 1 / 1; }
-.gevoel .modelnaam + .soort-io { grid-area: 1 / 3; }
-.gevoel q { grid-column: 1; }
-.modelproef.gevoel q { position: relative; margin: 0; padding: .8rem 1rem; font-size: 1.08rem; background: white; border: 1px solid var(--line); border-radius: 1rem 1rem 1rem .2rem; box-shadow: 0 .3rem .9rem #132d3114; }
-.oordeel { grid-column: 3; display: flex; align-items: center; gap: .9rem; padding: .55rem .9rem; border-radius: .6rem; background: var(--vlak); }
-.oordeel strong { display: block; font-size: 1.02rem; }
-.oordeel.positief { --vlak: #dcefe6; --lijn: #00675e; }
-.oordeel.neutraal { --vlak: #e9ebe6; --lijn: #536764; }
-.oordeel.negatief { --vlak: #f9e1d5; --lijn: #b64022; }
+.gevoel { margin: 1.4rem 0; padding: 1.1rem clamp(.6rem, 2vw, 1.6rem); border-block: 1px solid var(--line); background: #fffdf8; }
+.gevoel table { width: 100%; margin: 0; border-collapse: separate; border-spacing: .4rem .55rem; table-layout: fixed; }
+.gevoel :is(th, td) { padding: 0; border: 0; background: transparent; }
+.gevoel thead th { font-size: .85rem; text-align: center; vertical-align: bottom; color: var(--lijn, var(--teal)); }
+.gevoel thead th:first-child { width: 46%; text-align: left; }
+.gevoel .gezicht { display: block; margin: 0 auto .3rem; }
+.gevoel tbody th { padding: .8rem 1rem; font: 1.08rem/1.35 Georgia, serif; text-align: left; background: white; border: 1px solid var(--line); border-radius: 1rem 1rem 1rem .2rem; }
+.gevoel td { padding: .8rem .3rem; text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; font-size: .9rem; color: #536764; background: #f3f3ec; border-radius: .6rem; }
+.gevoel td.keuze { font-size: 1.15rem; font-weight: 700; color: var(--ink); background: var(--vlak); }
+.gevoel .positief { --vlak: #cde8df; --lijn: #00675e; }
+.gevoel .neutraal { --vlak: #d9dfdb; --lijn: #536764; }
+.gevoel .negatief { --vlak: #f8d3c1; --lijn: #b64022; }
 .gezicht { flex: none; fill: white; stroke: var(--lijn); stroke-width: 2.4; stroke-linecap: round; }
 .gezicht .oog { fill: var(--lijn); stroke: none; }
 .gezicht path { fill: none; }
@@ -229,13 +229,16 @@ blockquote dd { margin: 0; }
 .werkbon b { display: block; margin-bottom: .4rem; font: 1.2rem Georgia, serif; }
 .memo { padding: 1.5rem 1.4rem; font: 1.3rem/1.45 Georgia, serif; background: #f8e7a8; transform: rotate(-1.2deg); box-shadow: 0 .4rem .9rem #132d3124; }
 @media (max-width: 820px) {
-  .modelproef.gevoel { grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; }
-  .modelproef.gevoel .modelnaam { grid-area: 1 / 1 / 2 / 3; }
-  .gevoel .modelnaam::before, .gevoel .modelnaam::after { content: none; }
-  .gevoel .soort-io:first-child { grid-area: 2 / 1; }
-  .gevoel .modelnaam + .soort-io { grid-area: 2 / 2; }
-  .modelproef.gevoel q { font-size: 1rem; }
-  .oordeel { grid-column: 2; flex-direction: column; gap: .2rem; text-align: center; align-self: stretch; justify-content: center; }
+  .gevoel table, .gevoel tbody { display: block; }
+  .gevoel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gevoel tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .gevoel tbody tr + tr { margin-top: 1.3rem; }
+  .gevoel tbody th { grid-column: 1 / -1; }
+  .gevoel td { padding: .5rem .3rem; }
+  .gevoel td::before { display: block; font-size: .8rem; font-weight: 400; }
+  .gevoel td.positief::before { content: "Positief"; }
+  .gevoel td.neutraal::before { content: "Neutraal"; }
+  .gevoel td.negatief::before { content: "Negatief"; }
 }
 
 .stroom { margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--line); }
