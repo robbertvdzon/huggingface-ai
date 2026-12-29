@@ -136,7 +136,7 @@ nav a[aria-current] { text-decoration: underline; }
 .proeven p { margin: 0; font-size: .92rem; line-height: 1.5; color: #344f4d; }
 .proeven a { color: var(--ink); text-decoration: none; }
 .proeven a::before { content: ""; position: absolute; inset: 0; }
-.proeven a::after { content: "→"; position: absolute; top: 1rem; right: 0; color: var(--teal); font: 1.2rem system-ui; }
+.proeven .verder { margin-top: .7rem; color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
 .proeven a:is(:hover, :focus-visible) { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1px; }
 article > h1 + .soort { margin-top: -1.5rem; }
 .terminal { display: flex; gap: .85rem; align-items: flex-start; }
