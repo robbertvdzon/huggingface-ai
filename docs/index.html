@@ -38,7 +38,7 @@
     <p>Hugging Face deelt modellen in op <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
     <p>OpenRouter kijkt vooral naar wat erin gaat en wat eruit komt. Er zijn op het moment van schrijven vijf soorten invoer: tekst, afbeeldingen, bestanden, audio en video. Daar staan negen soorten uitvoer tegenover, zoals tekst, afbeeldingen, spraak en <em>decisions</em>, waarbij het model kiest uit mogelijkheden die jij opgeeft. Die indeling is grover: vertalen en samenvatten zijn bij Hugging Face twee verschillende tasks, maar bij OpenRouter allebei tekst naar tekst.</p>
 
-    <p id="voorbeelden">Hieronder vind je zes voorbeelden: eerst drie uitgebreide en daarna drie korte. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
+    <p id="voorbeelden">Hieronder vind je zes voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification</h3>
     <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een model als Claude of GPT natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
@@ -65,7 +65,7 @@
     <p><a href="classification.html">Bekijk alle resultaten en probeer het zelf →</a></p>
 
     <h3>Voorbeeld 2 · Object Detection</h3>
-    <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie een kader om het object tekenen.</p>
+    <p>Een model als Claude of GPT kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie een kader om het object tekenen.</p>
     <figure class="modelproef" aria-label="DETR herkent een paard en twee personen">
       <div class="foto">
         <span class="soort-io">Invoer · foto zonder prompt</span>
@@ -99,7 +99,8 @@
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
     <h3>Voorbeeld 4 · Token Classification</h3>
-    <p>Stel dat je de contactgegevens uit een e-mail wilt overnemen in een formulier. Een model voor <strong>Token Classification</strong> markeert welke stukjes tekst een e-mailadres, telefoonnummer of plaatsnaam zijn. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> doet dat voor Nederlandse tekst.</p>
+    <p>Een klant mailt zijn adres en telefoonnummer, en iemand typt die over in het klantsysteem. Dat kan een model ook doen. Je kunt Claude of GPT vragen om de gegevens als JSON terug te geven, maar dan schrijft het model ze opnieuw op. Een fout in een telefoonnummer valt dan niet snel op.</p>
+    <p>Een model voor <strong>Token Classification</strong> schrijft niets. Het geeft aan welke stukjes van de tekst een e-mailadres, telefoonnummer of plaatsnaam zijn. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> doet dat voor Nederlandse tekst.</p>
     <figure class="modelproef gegevens" aria-label="LokaalHub vindt vier contactgegevens in een e-mail">
       <div>
         <span class="soort-io">Invoer · e-mail</span>
@@ -116,13 +117,15 @@
         </ul>
       </div>
     </figure>
-    <p>Rechts staat van elk gegeven de begin- en eindpositie. Zo weet je code precies waar het in de e-mail staat.</p>
+    <p>Rechts staat van elk gegeven de begin- en eindpositie. Je code knipt het telefoonnummer dus letterlijk uit de e-mail, van positie 33 tot 44. Het model kan nog wel iets missen of een verkeerd label geven, maar het verzint geen nummer.</p>
+    <p>Met dezelfde posities kun je gegevens ook onleesbaar maken, bijvoorbeeld voordat je een e-mail naar een andere dienst stuurt.</p>
     <p><a href="mail.html">Vergelijk het met Qwen en probeer het zelf →</a></p>
 
     <h3>Voorbeeld 5 · Sentiment bepalen</h3>
-    <p>Met de modellen uit voorbeeld 1 kun je meer dan e-mails doorsturen. Je bepaalt zelf uit welke antwoorden het model kiest, dus je kunt ook vragen of een klant tevreden is. Hieronder kiest <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a> uit positief, neutraal en negatief. Per bericht zie je hoe het model de 100% over die drie verdeelt.</p>
+    <p>Stel dat je wilt weten hoe tevreden klanten zijn, zonder alle berichten zelf te lezen. Daarvoor heb je geen nieuw model nodig. Jev en <a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a> uit voorbeeld 1 kiezen uit de antwoorden die jij meegeeft. Geef je geen afdelingen mee maar positief, neutraal en negatief, dan bepalen ze het sentiment.</p>
+    <p>Hieronder zie je hoe Nimble bij vier berichten de 100% over die drie verdeelt.</p>
     <figure class="gevoel">
-      <table aria-label="Scores van Nimble voor drie klantberichten">
+      <table aria-label="Scores van Nimble voor vier klantberichten">
         <thead><tr>
           <th scope="col">Klantbericht</th>
           <th scope="col" class="positief"><svg class="gezicht" aria-hidden="true" viewBox="0 0 40 40" width="44" height="44"><circle cx="20" cy="20" r="18"/><circle class="oog" cx="14" cy="16" r="2"/><circle class="oog" cx="26" cy="16" r="2"/><path d="M12 23q8 9 16 0"/></svg>Positief</th>
@@ -133,13 +136,17 @@
         <tr><th scope="row"><q>De monteur was vriendelijk en alles werkt weer prima!</q></th><td class="positief keuze">99,94%</td><td class="neutraal">0,03%</td><td class="negatief">0,03%</td></tr>
         <tr><th scope="row"><q>Kan de monteur vrijdag komen?</q></th><td class="positief">0,08%</td><td class="neutraal keuze">99,79%</td><td class="negatief">0,13%</td></tr>
         <tr><th scope="row"><q>Wat een ellende, mijn oven is alweer kapot.</q></th><td class="positief">0,02%</td><td class="neutraal">0,23%</td><td class="negatief keuze">99,75%</td></tr>
+        <tr><th scope="row"><q>De monteur was aardig, maar mijn oven doet het nog steeds niet.</q></th><td class="positief">0,38%</td><td class="neutraal">2,04%</td><td class="negatief keuze">97,58%</td></tr>
         </tbody>
       </table>
     </figure>
+    <p>Het laatste bericht bevat een compliment én een klacht. Nimble kiest duidelijk voor negatief, maar dat de monteur aardig was, zie je niet meer terug. Wil je dat ook weten, stel dan twee vragen. Over de monteur is de klant volgens Nimble voor 99,56% positief, over de reparatie voor 99,94% negatief.</p>
+    <p>Je kunt over hetzelfde bericht ook iets heel anders vragen, zoals welke afdeling het moet behandelen. Dat kan allemaal in één verzoek.</p>
     <p><a href="sentiment.html">Probeer het met Jev of Nimble →</a></p>
 
     <h3>Voorbeeld 6 · Summarization</h3>
-    <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Hier komt dus wel geschreven tekst uit. <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> is daar speciaal voor gemaakt. Hieronder heb ik het gevraagd om een werkbon samen te vatten in maximaal twintig woorden.</p>
+    <p>Een monteur schrijft na elk bezoek een werkbon. De planner wil alleen weten wat er nog moet gebeuren. Een model voor <strong>Summarization</strong> maakt van zo’n lange tekst een korte. Hier komt dus wel geschreven tekst uit, maar het model is speciaal voor deze taak gemaakt.</p>
+    <p>Ik heb <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> gevraagd om een werkbon samen te vatten in maximaal twintig woorden.</p>
     <figure class="modelproef inkorten" aria-label="ScaleDown vat een werkbon van 52 woorden samen in 10 woorden">
       <div>
         <span class="soort-io">Invoer · 52 woorden</span>
@@ -151,6 +158,8 @@
         <div class="memo">Verwarmingselement oven doorgebrand, besteld (2 werkdagen), klant wil donderdag teruggebeld.</div>
       </div>
     </figure>
+    <p>Van de 52 woorden blijven er 10 over. Het defect, de bestelling, de levertijd en de terugbelafspraak staan er nog in. Dat de stroomtoevoer en de thermostaat in orde zijn, is weggelaten.</p>
+    <p>Je geeft zelf aan hoe lang de samenvatting mag zijn en in welke taal. Zonder instructie kreeg ik bij een Nederlandse werkbon een Engelse samenvatting. Controleer ook of er niets belangrijks ontbreekt, want dat zie je niet aan de samenvatting zelf.</p>
     <p><a href="samenvatten.html">Probeer het zelf en vergelijk ScaleDown met Qwen →</a></p>
 
     <h2 id="taken">Welk model past bij jouw taak?</h2>
