@@ -208,7 +208,7 @@
     <p>Wil je zelf met een model aan de slag? Bij de <a href="taken.html">praktijkvoorbeelden</a> vind je de commando’s voor je Mac.</p>
 
     <h2 id="zoeken">Hoe zoek je een model op Hugging Face?</h2>
-    <p>Stel dat je applicatie de ruiter en het paard op een foto moet vinden, zoals in voorbeeld 2. Op Hugging Face staan ruim 3,3 miljoen modellen. Met twee filters houd je er twee over.</p>
+    <p>Stel dat je applicatie de ruiter en het paard op een foto moet vinden, zoals in voorbeeld 2. Je wilt het model niet zelf draaien, maar aanroepen via de API van Hugging Face. Van de ruim 3,3 miljoen modellen houd je met twee filters er twee over.</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen na elk filter op Hugging Face">
       <table style="min-width:0">
         <thead><tr><th scope="col">Stap</th><th scope="col">Wat kies je?</th><th scope="col">Modellen</th></tr></thead>
@@ -228,18 +228,27 @@
     <h3>2. Kies hoe je het wilt gebruiken</h3>
     <p>Met <strong>Inference Available</strong> zie je alleen modellen die je direct via een API kunt aanroepen. Draai je het model liever zelf? Sla dit filter dan over.</p>
     <h3>3. Filter verder op wat jij belangrijk vindt</h3>
-    <p>Boven de filters staan ook de tabbladen <strong>Main</strong>, <strong>Libraries</strong>, <strong>Languages</strong>, <strong>Licenses</strong> en <strong>Other</strong>. Een paar voorbeelden, steeds samen met Object Detection:</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Extra filters op Hugging Face">
+    <p>Links op de pagina vind je alle filters, verdeeld over een paar tabbladen:</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Alle filters op Hugging Face">
       <table style="min-width:0">
-        <thead><tr><th scope="col">Wat wil je?</th><th scope="col">Filter</th><th scope="col">Modellen</th></tr></thead>
+        <thead><tr><th scope="col">Filter</th><th scope="col">Wat kies je ermee?</th></tr></thead>
         <tbody>
-          <tr><td>Een licentie die commercieel gebruik toestaat</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;license=license:apache-2.0">Licenses → apache-2.0</a></td><td>3.120</td></tr>
-          <tr><td>Een model dat in de browser draait</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;library=transformers.js">Libraries → Transformers.js</a></td><td>85</td></tr>
-          <tr><td>Een klein model</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;num_parameters=min:0,max:1B">Main → Parameters, tot 1B</a></td><td>2.981</td></tr>
+          <tr><th scope="row">Tasks</th><td>De taak, zoals Object Detection of Translation.</td></tr>
+          <tr><th scope="row">Parameters</th><td>De grootte van het model. Een kleiner model heeft minder geheugen nodig.</td></tr>
+          <tr><th scope="row">Libraries</th><td>De software waarmee je het model gebruikt, zoals Transformers of Transformers.js voor in de browser.</td></tr>
+          <tr><th scope="row">Languages</th><td>De taal waarvoor het model is gemaakt. Handig bij tekst en spraak.</td></tr>
+          <tr><th scope="row">Licenses</th><td>De voorwaarden voor gebruik, zoals Apache 2.0.</td></tr>
+          <tr><th scope="row">Apps</th><td>Het programma waarmee je het model op je eigen computer draait, zoals Ollama of LM Studio.</td></tr>
+          <tr><th scope="row">Inference Providers</th><td>De aanbieder die het model via een API beschikbaar maakt. <em>Inference Available</em> kiest ze allemaal tegelijk.</td></tr>
+          <tr><th scope="row">Hardware</th><td>Je eigen computer of videokaart. Die stel je in bij je account.</td></tr>
+          <tr><th scope="row">Model Tree</th><td>Een origineel model of een afgeleide versie, bijvoorbeeld bijgetraind (<em>Finetunes</em>) of verkleind (<em>Quantizations</em>).</td></tr>
+          <tr><th scope="row">One-click Deployment</th><td>De clouddienst waarop je het model direct kunt installeren.</td></tr>
+          <tr><th scope="row">Misc</th><td>Overige kenmerken, zoals 4-bit of beschikbare testresultaten.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Je kunt filters combineren. Ze werken met de gegevens die bij een model zijn ingevuld. Ontbreekt zo’n gegeven, dan valt een geschikt model soms ook weg. Bij modellen voor tekst of spraak is <strong>Languages</strong> handig, bijvoorbeeld om op Nederlands te filteren.</p>
+    <p>Je kunt filters combineren. Samen met Object Detection geeft de licentie <a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;license=license:apache-2.0">Apache 2.0</a> nog 3.120 modellen. Met <a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;library=transformers.js">Transformers.js</a> zijn het er 85. Filters werken met de gegevens die bij een model zijn ingevuld. Ontbreekt zo’n gegeven, dan kan een geschikt model ook wegvallen.</p>
+    <p>Boven de resultaten kun je zoeken op naam en sorteren, bijvoorbeeld op het aantal downloads.</p>
     <h3 id="modelkaart">4. Lees de modelkaart</h3>
     <p>Een van de twee modellen is <a href="https://huggingface.co/facebook/detr-resnet-50">facebook/detr-resnet-50</a>, het model uit voorbeeld 2. Op de modelkaart controleer je drie dingen:</p>
     <ul>
@@ -270,17 +279,32 @@
     <p>De meeste van deze modellen geven alleen een keuze of een score. In de beschrijving van <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> staat dat het ook <em>bounding boxes</em> teruggeeft. Dat zijn de kaders die we zoeken.</p>
     <p>Jev werkt anders dan DETR. Je beschrijft zelf wat je zoekt, bijvoorbeeld <code>the rider in the photo</code>, en krijgt daar één kader voor terug. Je krijgt <a href="https://openrouter.ai/docs/guides/community/jev#box-questions">volgens de documentatie</a> ook een kader als het object niet op de foto staat. Vraag daarom in hetzelfde verzoek of het er wel op staat.</p>
     <h3>3. Filter verder op wat jij belangrijk vindt</h3>
-    <p>Links staan nog veel meer filters. Een paar voorbeelden, steeds samen met Image en Decisions:</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Extra filters op OpenRouter">
+    <p>Ook OpenRouter heeft links nog veel meer filters:</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Alle filters op OpenRouter">
       <table style="min-width:0">
-        <thead><tr><th scope="col">Wat wil je?</th><th scope="col">Filter</th><th scope="col">Modellen</th></tr></thead>
+        <thead><tr><th scope="col">Filter</th><th scope="col">Wat kies je ermee?</th></tr></thead>
         <tbody>
-          <tr><td>Je gegevens worden niet bewaard</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;zdr=strict">Zero data retention → Strict</a></td><td>27</td></tr>
-          <tr><td>Verwerking binnen de EU</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;region=eu">In-region routing → EU</a></td><td>2</td></tr>
+          <tr><th scope="row">Input modalities</th><td>Wat erin gaat: tekst, afbeeldingen, bestanden, audio of video.</td></tr>
+          <tr><th scope="row">Discounted</th><td>Alleen modellen met korting.</td></tr>
+          <tr><th scope="row">Context length</th><td>Hoeveel tokens er in één verzoek passen.</td></tr>
+          <tr><th scope="row">Prompt pricing en Output pricing</th><td>De prijs voor invoer en voor uitvoer.</td></tr>
+          <tr><th scope="row">Series</th><td>De modelfamilie, zoals GPT, Claude of Gemini.</td></tr>
+          <tr><th scope="row">Categories</th><td>De toepassing, zoals Programming of Translation.</td></tr>
+          <tr><th scope="row">Supported parameters</th><td>De instellingen die je kunt meesturen, zoals <code>tools</code> of <code>temperature</code>.</td></tr>
+          <tr><th scope="row">Distillable</th><td>Of je met de uitvoer een ander model mag trainen.</td></tr>
+          <tr><th scope="row">Zero data retention</th><td>Of je gegevens na verwerking worden bewaard.</td></tr>
+          <tr><th scope="row">In-region routing</th><td>Of je verzoek binnen de EU of de VS wordt verwerkt.</td></tr>
+          <tr><th scope="row">Model age</th><td>Hoe nieuw het model is.</td></tr>
+          <tr><th scope="row">Tool calling</th><td>Hoe vaak het model een tool op de juiste manier aanroept.</td></tr>
+          <tr><th scope="row">Throughput</th><td>De snelheid in tokens per seconde.</td></tr>
+          <tr><th scope="row">Inactive models</th><td>Toont ook verouderde modellen.</td></tr>
+          <tr><th scope="row">Artificial Analysis en Design Arena</th><td>Scores van deze twee vergelijkingssites, bijvoorbeeld voor programmeren of ontwerpen.</td></tr>
+          <tr><th scope="row">Providers</th><td>Het bedrijf dat het model draait.</td></tr>
+          <tr><th scope="row">Model authors</th><td>Het bedrijf dat het model heeft gemaakt.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Let op wat er wegvalt. Met het EU-filter verdwijnt Jev uit de lijst. Je kunt ook filteren op prijs (<strong>Prompt pricing</strong>), op hoeveel tekst er in één verzoek past (<strong>Context length</strong>) en op aanbieder (<strong>Providers</strong>). Zoek je een taalmodel, dan helpt <strong>Categories</strong>, met toepassingen als Programming en Translation.</p>
+    <p>Let op wat er wegvalt als je filters combineert. Van de 32 modellen blijven er 27 over met <a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;zdr=strict">Zero data retention → Strict</a>. Met <a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;region=eu">In-region routing → EU</a> zijn het er nog 2, en daar zit Jev niet bij.</p>
     <h3>4. Bekijk de modelpagina</h3>
     <p>Op de modelpagina vind je de prijs en de snelheid. Jev 1.16 kost normaal $0,042 per miljoen tokens invoer en de uitvoer is gratis. Bij <strong>Latency</strong> zie je hoe lang je op een antwoord wacht. Test het daarna met je eigen foto’s.</p>
   </article>
