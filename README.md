@@ -1,6 +1,6 @@
 # Hoe vind je een AI-model op Hugging Face?
 
-[Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Praktijkvoorbeelden](https://robbertvdzon.github.io/huggingface-ai/taken.html)
+[Lees de blog](https://robbertvdzon.github.io/huggingface-ai/) · [Praktijkvoorbeelden](https://robbertvdzon.github.io/huggingface-ai/#voorbeelden)
 
 Probeer de modellen lokaal of via OpenRouter. Open de pagina van je keuze voor de volledige commando’s. Zes voorbeelden gebruiken Ollama en jq. Voor Fill-Mask start je Transformers via uvx en voor de verkeersproef start je FastAPI via uv. Er is geen checkout nodig.
 
