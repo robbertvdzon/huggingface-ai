@@ -217,6 +217,7 @@ blockquote dd { margin: 0; }
 .gevoel .gezicht { display: block; margin: 0 auto .3rem; }
 .gevoel tbody th { padding: .8rem 1rem; font: 1.08rem/1.35 Georgia, serif; text-align: left; background: white; border: 1px solid var(--line); border-radius: 1rem 1rem 1rem .2rem; }
 .gevoel td { padding: .8rem .3rem; text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; font-size: .9rem; color: #536764; background: #f3f3ec; border-radius: .6rem; }
+.gevoel td.deels { font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--vlak) 50%, #fffdf8); }
 .gevoel td.keuze { font-size: 1.15rem; font-weight: 700; color: var(--ink); background: var(--vlak); }
 .gevoel .positief { --vlak: #cde8df; --lijn: #00675e; }
 .gevoel .neutraal { --vlak: #d9dfdb; --lijn: #536764; }
