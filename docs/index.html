@@ -99,9 +99,9 @@
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
     <h2 id="taken">Welk model past bij jouw taak?</h2>
-    <p>Hieronder staat een selectie van toepassingen, met per toepassing waar je op Hugging Face en OpenRouter kunt zoeken. Er zijn er veel meer, maar zo krijg je een idee van wat er kan.</p>
+    <p>Hieronder staat een selectie van toepassingen waarvoor je op zowel Hugging Face als OpenRouter een model vindt. Er zijn er veel meer, maar zo krijg je een idee van wat er kan.</p>
     <p>Zoek links wat je wilt doen en klik op de taak of de pijl. Je krijgt dan meteen een lijst met passende modellen. Staat er een modelnaam bij, dan is dat een voorbeeld om mee te beginnen. Test wel zelf hoe goed het met jouw gegevens werkt.</p>
-    <p>Een streepje betekent dat OpenRouter voor die taak geen filter heeft. Bij ‘via prompt’ gebruik je een algemeen model en beschrijf je de taak zelf.</p>
+    <p>Bij ‘via prompt’ gebruik je een algemeen model en beschrijf je de taak zelf.</p>
 
     <h3 id="groep-1">Tekst schrijven en begrijpen</h3>
     <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-1">
@@ -112,7 +112,6 @@
           <tr><th scope="row">Een foutmelding vertalen</th><td><a href="https://huggingface.co/models?pipeline_tag=translation">Translation</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;categories=translation">Text → Text</a> · <a href="https://openrouter.ai/tencent/hy-mt2-7b">Hy-MT2 7B</a><small>Tabblad Text · Categorie Translation</small></td></tr>
           <tr><th scope="row">Een werkbon samenvatten</th><td><a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=summarize">Text → Text</a> · <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a><small>Tabblad Text · Zoek op summarize</small></td></tr>
           <tr><th scope="row">Een antwoord zoeken in een handleiding</th><td><a href="https://huggingface.co/models?pipeline_tag=question-answering">Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a><small>Tabblad Text · Via prompt · geef de passage mee</small></td></tr>
-          <tr><th scope="row">Een ontbrekend woord invullen</th><td><a href="https://huggingface.co/models?pipeline_tag=fill-mask">Fill-Mask</a></td><td>—<small>Geen Fill-Mask-filter</small></td></tr>
           <tr><th scope="row">Alle namen in een mail markeren</th><td><a href="https://huggingface.co/models?pipeline_tag=token-classification">Token Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a> · <a href="https://openrouter.ai/scaledown/extract">ScaleDown Extract</a><small>Tabblad Text · Tekstfragmenten met posities</small></td></tr>
           <tr><th scope="row">Een mail doorsturen naar een afdeling</th><td><a href="https://huggingface.co/models?pipeline_tag=text-classification">Text Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Text → Decisions</a> · <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a><small>Tabblad Decisions · Score per afdeling</small></td></tr>
         </tbody>
@@ -141,8 +140,6 @@
         <tbody>
           <tr><th scope="row">Een productfoto indelen</th><td><a href="https://huggingface.co/models?pipeline_tag=image-classification">Image Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">Image → Decisions</a> · <a href="https://openrouter.ai/heygen/heygen-decision-1-turbo">HeyGen Decision 1 Turbo</a><small>Tabblad Decisions · Geef de categorieën mee</small></td></tr>
           <tr><th scope="row">Fietsen op een straatfoto omkaderen</th><td><a href="https://huggingface.co/models?pipeline_tag=object-detection">Object Detection</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=decisions">Image + Text → Decisions</a> · <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a><small>Tabblad Decisions · Vraag om kaders rond fietsen</small></td></tr>
-          <tr><th scope="row">De weg pixel voor pixel markeren</th><td><a href="https://huggingface.co/models?pipeline_tag=image-segmentation">Image Segmentation</a></td><td>—<small>Geen segmentatiefilter</small></td></tr>
-          <tr><th scope="row">De afstand tot objecten schatten</th><td><a href="https://huggingface.co/models?pipeline_tag=depth-estimation">Depth Estimation</a></td><td>—<small>Geen dieptekaartfilter</small></td></tr>
           <tr><th scope="row">Vragen hoeveel stoelen op een foto staan</th><td><a href="https://huggingface.co/models?pipeline_tag=visual-question-answering">Visual Question Answering</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=text">Image + Text → Text</a> · <a href="https://openrouter.ai/qwen/qwen3-vl-8b-instruct">Qwen3-VL 8B</a><small>Tabblad Text · Via prompt · vraag naar het aantal</small></td></tr>
           <tr><th scope="row">Een bijschrift voor een foto maken</th><td><a href="https://huggingface.co/models?pipeline_tag=image-to-text">Image-to-Text</a></td><td><a href="https://openrouter.ai/models?input_modalities=image,text&amp;output_modalities=text">Image + Text → Text</a> · <a href="https://openrouter.ai/qwen/qwen3-vl-8b-instruct">Qwen3-VL 8B</a><small>Tabblad Text · Via prompt · vraag om een bijschrift</small></td></tr>
           <tr><th scope="row">Vergelijkbare productfoto’s zoeken</th><td><a href="https://huggingface.co/models?pipeline_tag=image-feature-extraction">Image Feature Extraction</a></td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=embeddings">Image → Embeddings</a> · <a href="https://openrouter.ai/cohere/embed-v4">Cohere Embed v4</a><small>Tabblad Retrieval · Vergelijk zelf de vectoren</small></td></tr>
@@ -175,7 +172,6 @@
           <tr><th scope="row">Muziek maken bij een beschrijving</th><td><a href="https://huggingface.co/models?pipeline_tag=text-to-audio">Text-to-Audio</a></td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=audio">Text → Audio</a> · <a href="https://openrouter.ai/google/lyria-4">Lyria 4</a><small>Tabblad Audio · Voor muziek</small></td></tr>
           <tr><th scope="row">Actiepunten uit een opname halen</th><td><a href="https://huggingface.co/models?pipeline_tag=audio-text-to-text">Audio-Text-to-Text</a></td><td><a href="https://openrouter.ai/models?input_modalities=audio,text&amp;output_modalities=text">Audio + Text → Text</a> · <a href="https://openrouter.ai/mistralai/voxtral-small-24b-2507">Voxtral Small</a><small>Tabblad Text · Via prompt · vraag om actiepunten</small></td></tr>
           <tr><th scope="row">Een geluidsfragment indelen</th><td><a href="https://huggingface.co/models?pipeline_tag=audio-classification">Audio Classification</a></td><td><a href="https://openrouter.ai/models?input_modalities=audio&amp;output_modalities=decisions">Audio → Decisions</a> · <a href="https://openrouter.ai/heygen/heygen-decision-1-turbo">HeyGen Decision 1 Turbo</a><small>Tabblad Decisions · Geef de categorieën mee</small></td></tr>
-          <tr><th scope="row">De tijdstippen van spraak bepalen</th><td><a href="https://huggingface.co/models?pipeline_tag=voice-activity-detection">Voice Activity Detection</a></td><td>—<small>Geen apart filter voor spraakdetectie</small></td></tr>
         </tbody>
       </table>
     </div>
@@ -193,18 +189,6 @@
       </table>
     </div>
 
-    <h3 id="groep-7">Voorspellen met gegevens</h3>
-    <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-7">
-      <table class="modelkeuze" aria-labelledby="groep-7">
-        <thead><tr><th scope="col">Wat wil je doen?</th><th scope="col">Hugging Face · taak</th><th scope="col">OpenRouter · invoer → uitvoer</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">De stroomvraag van morgen voorspellen</th><td><a href="https://huggingface.co/models?pipeline_tag=time-series-forecasting">Time Series Forecasting</a></td><td>—<small>Geen tijdreeksfilter</small></td></tr>
-          <tr><th scope="row">Een woningprijs schatten</th><td><a href="https://huggingface.co/models?pipeline_tag=tabular-regression">Tabular Regression</a></td><td>—<small>Geen filter voor tabelregressie</small></td></tr>
-          <tr><th scope="row">Voorspellen of een klant opzegt</th><td><a href="https://huggingface.co/models?pipeline_tag=tabular-classification">Tabular Classification</a></td><td>—<small>Geen filter voor tabelclassificatie</small></td></tr>
-          <tr><th scope="row">Voorspellen welke knopen verbonden raken</th><td><a href="https://huggingface.co/models?pipeline_tag=graph-ml">Graph Machine Learning</a></td><td>—<small>Geen filter voor graafmodellen</small></td></tr>
-        </tbody>
-      </table>
-    </div>
     <p>Wil je zelf met een model aan de slag? Bij de <a href="taken.html">praktijkvoorbeelden</a> vind je de commando’s voor je Mac.</p>
 
     <h2 id="zoeken">Hoe zoek je een model op Hugging Face?</h2>
@@ -257,7 +241,6 @@
       <li><strong>Hoe roep je het aan?</strong> Bij <strong>Inference Providers</strong> zie je welke aanbieder het model draait.</li>
       <li><strong>Wat kost het en hoe snel is het?</strong> Bij DETR staat dat er niet bij. Je <a href="https://huggingface.co/docs/inference-providers/pricing#hf-inference-cost">betaalt voor de rekentijd</a>, dus meet het met een paar foto’s. Voor bekende taalmodellen heeft Hugging Face wel <a href="https://huggingface.co/inference/models">een overzicht met prijs en snelheid per aanbieder</a>.</li>
     </ul>
-    <p>Test het daarna met een paar van je eigen foto’s. <a href="taken.html">Bekijk alle lokale voorbeelden →</a></p>
 
     <h2 id="openrouter">Hoe zoek je een model op OpenRouter?</h2>
     <p>We zoeken weer een model dat de ruiter en het paard kan vinden. OpenRouter heeft geen filter voor Object Detection. Je begint daarom met wat erin gaat en wat eruit komt.</p>
@@ -280,12 +263,13 @@
     <p>De meeste van deze modellen geven alleen een keuze of een score. In de beschrijving van <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> staat dat het ook <em>bounding boxes</em> teruggeeft. Dat zijn de kaders die we zoeken.</p>
     <p>Jev werkt anders dan DETR. Je beschrijft zelf wat je zoekt, bijvoorbeeld <code>the rider in the photo</code>, en krijgt daar één kader voor terug. Je krijgt <a href="https://openrouter.ai/docs/guides/community/jev#box-questions">volgens de documentatie</a> ook een kader als het object niet op de foto staat. Vraag daarom in hetzelfde verzoek of het er wel op staat.</p>
     <h3>3. Filter verder op wat jij belangrijk vindt</h3>
-    <p>Ook OpenRouter heeft links nog veel meer filters:</p>
+    <p>Ook OpenRouter heeft nog veel meer filters. De uitvoer kies je met de tabbladen boven de resultaten, de rest staat links:</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Alle filters op OpenRouter">
       <table style="min-width:0">
         <thead><tr><th scope="col">Filter</th><th scope="col">Wat kies je ermee?</th></tr></thead>
         <tbody>
           <tr><th scope="row">Input modalities</th><td>Wat erin gaat: tekst, afbeeldingen, bestanden, audio of video.</td></tr>
+          <tr><th scope="row">Tabbladen boven de resultaten</th><td>Wat eruit komt: bijvoorbeeld <em>Text</em>, <em>Image</em>, <em>Video</em>, <em>Audio</em> of <em>3D</em>. Bij <em>Decisions</em> krijg je een keuze, score of kader. <em>Retrieval</em> is voor zoeken en sorteren op relevantie.</td></tr>
           <tr><th scope="row">Discounted</th><td>Alleen modellen met korting.</td></tr>
           <tr><th scope="row">Context length</th><td>Hoeveel tokens er in één verzoek passen.</td></tr>
           <tr><th scope="row">Prompt pricing en Output pricing</th><td>De prijs voor invoer en voor uitvoer.</td></tr>
