@@ -6,7 +6,7 @@
   <title>Zoveel soorten AI-modellen, en we laten ze alleen tekst schrijven · Robbert van der Zon</title>
   <meta name="description" content="Zo vind je met Hugging Face en OpenRouter een AI-model dat bij je taak past. Met voorbeelden voor e-mails indelen, objecten herkennen en stroomverbruik voorspellen.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=c9d9ed0d79">
+  <link rel="stylesheet" href="stijl.css?v=847a8e746e">
 </head>
 <body>
 <header>
@@ -189,7 +189,93 @@
       </table>
     </div>
 
-    <p>Wil je zelf met een model aan de slag? Bij de <a href="taken.html">praktijkvoorbeelden</a> vind je de commando’s voor je Mac.</p>
+
+    <h2 id="voorbeelden">AI-modellen zelf proberen</h2>
+    <p>Kies een proef en kopieer de commando’s naar Terminal op je Mac. Bij elk voorbeeld staat welke software je nodig hebt. Voor OpenRouter heb je een API-sleutel nodig. De lokale voorbeelden werken zonder account.</p>
+    <ul class="proeven">
+      <li>
+        <div class="taaknaam"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5h20v14H2z M2 5l10 8L22 5"/></svg>Text Classification</div>
+        <h3><a href="classification.html">Mails doorsturen</a></h3>
+        <p><b>OpenRouter · REST</b><br>Laat Jev kiezen uit de zeven afdelingen van de reparatiedienst.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h3m12 0h3M3 19h13M10 9H9v6h1m4-6h1v6h-1"/></svg>
+          Fill-Mask
+        </div>
+        <h3><a href="fill-mask.html">Een woord invullen</a></h3>
+        <p><b>Transformers · REST</b><br>Welke vijf aanvullingen geeft BERTje voor ‘De monteur komt … langs’?</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 7l10 7L22 7"/></svg>
+          Gegevens uit tekst
+        </div>
+        <h3><a href="mail.html">Contactgegevens vinden</a></h3>
+        <p><b>Ollama · REST</b><br>Laat Qwen contactgegevens omzetten naar JSON. Vergelijk met Token Classification voor de exacte posities.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 10v.6m6-.6v.6M8.5 14q3.5 4 7 0"/></svg>
+          Text Classification
+        </div>
+        <h3><a href="sentiment.html">Sentiment bepalen</a></h3>
+        <p><b>OpenRouter of Ollama · REST</b><br>Laat Jev of Nimble dezelfde mail indelen op sentiment en afdeling. Je kiest zelf de labels.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>
+          Sentence Similarity
+        </div>
+        <h3><a href="zoeken.html">Zoeken op betekenis</a></h3>
+        <p><b>OpenRouter of Ollama · REST</b><br>Zoek de best passende mail met embeddings en bereken de overeenkomst met je zoekvraag.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M7 8h10v8H7Z"/></svg>
+          Beeldherkenning
+        </div>
+        <h3><a href="beeld.html">Objecten op een foto vinden</a></h3>
+        <p><b>DETR · lokaal</b><br>Bekijk de kaders om de katten en ontdek wat DETR bij een springruiter herkent.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+          Text Generation
+        </div>
+        <h3><a href="code.html">Code aanvullen</a></h3>
+        <p><b>OpenRouter of Ollama · REST</b><br>Laat een codemodel het volgende token voorspellen na een plusteken.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4"/></svg>
+          Samenvatten
+        </div>
+        <h3><a href="samenvatten.html">Een werkbon inkorten</a></h3>
+        <p><b>OpenRouter of Ollama · REST</b><br>Vergelijk hoe ScaleDown en Qwen een terugbelafspraak samenvatten.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6.5 15M13.5 8l4 7M8 18h8"/></svg>
+          Relaties herkennen
+        </div>
+        <h3><a href="archief.html">Een archief doorzoeken</a></h3>
+        <p><b>Ollama · REST</b><br>Maak van een archiefzin een gebeurtenis in JSON. Vergelijk met de namen die GLiNER herkent.</p>
+      </li>
+      <li>
+        <div class="taaknaam">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>
+          Tabular Regression
+        </div>
+        <h3><a href="verkeer.html">Verkeersdrukte voorspellen</a></h3>
+        <p><b>FastAPI · REST</b><br>Voorspel de verkeersdrukte voor een werkdag en een weekenddag met een regressiemodel.</p>
+      </li>
+      <li>
+        <div class="taaknaam"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18M5 16l4-7 4 5 7-10"/></svg>Time Series Forecasting</div>
+        <h3><a href="bezoekers.html">Elektriciteitsverbruik voorspellen</a></h3>
+        <p><b>Amazon Chronos-2 · lokaal</b><br>Voorspel de Nederlandse stroomvraag per uur en vergelijk die met de werkelijke cijfers van 1 oktober.</p>
+      </li>
+    </ul>
 
     <h2 id="zoeken">Hoe zoek je een model op Hugging Face?</h2>
     <p>Stel dat je applicatie de ruiter en het paard op een foto moet vinden, zoals in voorbeeld 2. Je wilt het model niet zelf draaien, maar aanroepen via de API van Hugging Face. Van de ruim 3,3 miljoen modellen houd je met twee filters er twee over.</p>
@@ -246,10 +332,10 @@
     <p>We zoeken weer een model dat de ruiter en het paard kan vinden. OpenRouter heeft geen filter voor Object Detection. Je begint daarom met wat erin gaat en wat eruit komt.</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen per zoekstap op OpenRouter">
       <table style="min-width:0">
-        <thead><tr><th scope="col">Stap</th><th scope="col">Wat kies je?</th><th scope="col">Modellen</th></tr></thead>
+        <thead><tr><th scope="col">Stap</th><th scope="col">Invoer</th><th scope="col">Uitvoer</th><th scope="col">Modellen</th></tr></thead>
         <tbody>
-          <tr><td>1. Invoer en uitvoer</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">Image → Decisions</a></td><td>32</td></tr>
-          <tr><td>2. Beschrijving</td><td>Wie geeft een kader terug?</td><td><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a></td></tr>
+          <tr><td>1. Filter</td><td>Image</td><td>Decisions</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">32</a></td></tr>
+          <tr><td>2. Lees de beschrijving</td><td>Een foto</td><td>Een kader</td><td><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a></td></tr>
         </tbody>
       </table>
     </div>

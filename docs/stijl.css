@@ -132,7 +132,7 @@ nav a[aria-current] { text-decoration: underline; }
 .taaknaam, .soort { color: var(--rust); font-size: .85rem; font-weight: 650; }
 .taaknaam { display: flex; align-items: center; gap: .55rem; }
 .taaknaam svg { flex: none; }
-.proeven h2 { margin: .6rem 0 .45rem; font-size: clamp(1.45rem, 2.2vw, 1.64rem); line-height: 1.14; letter-spacing: -.03em; }
+.proeven :is(h2, h3) { font-family: Georgia, serif; font-weight: 400; margin: .6rem 0 .45rem; font-size: clamp(1.45rem, 2.2vw, 1.64rem); line-height: 1.14; letter-spacing: -.03em; }
 .proeven p { margin: 0; font-size: .92rem; line-height: 1.5; color: #344f4d; }
 .proeven a { color: var(--ink); text-decoration: none; }
 .proeven a::before { content: ""; position: absolute; inset: 0; }
