@@ -208,15 +208,14 @@
     <p>Wil je zelf met een model aan de slag? Bij de <a href="taken.html">praktijkvoorbeelden</a> vind je de commando’s voor je Mac.</p>
 
     <h2 id="zoeken">Hoe zoek je een model op Hugging Face?</h2>
-    <p>Op Hugging Face staan ruim 3,3 miljoen modellen. Met drie filters houd je een korte lijst over. Stel dat je de Engelse foutmeldingen van je applicatie naar het Nederlands wilt vertalen, via een API.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen na elk filter">
+    <p>Stel dat je applicatie de ruiter en het paard op een foto moet vinden, zoals in voorbeeld 2. Op Hugging Face staan ruim 3,3 miljoen modellen. Met twee filters houd je er twee over.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen na elk filter op Hugging Face">
       <table style="min-width:0">
         <thead><tr><th scope="col">Stap</th><th scope="col">Wat kies je?</th><th scope="col">Modellen</th></tr></thead>
         <tbody>
-          <tr><td>Begin</td><td><a href="https://huggingface.co/models">Alle modellen</a></td><td>3.373.660</td></tr>
-          <tr><td>1. Taak</td><td><a href="https://huggingface.co/models?pipeline_tag=translation">Tasks → Translation</a></td><td>20.380</td></tr>
-          <tr><td>2. Taal</td><td><a href="https://huggingface.co/models?pipeline_tag=translation&amp;language=nl">Languages → Dutch</a></td><td>960</td></tr>
-          <tr><td>3. Gebruik</td><td><a href="https://huggingface.co/models?pipeline_tag=translation&amp;language=nl&amp;inference_provider=all">Inference Available</a></td><td><strong>5</strong></td></tr>
+          <tr><td>Begin</td><td><a href="https://huggingface.co/models">Alle modellen</a></td><td>3.373.602</td></tr>
+          <tr><td>1. Taak</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection">Tasks → Object Detection</a></td><td>8.701</td></tr>
+          <tr><td>2. Gebruik</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;inference_provider=all">Inference Available</a></td><td><strong>2</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -224,54 +223,66 @@
     <h3>1. Kies de taak</h3>
     <p>Open <a href="https://huggingface.co/models">Models</a> en kies links onder <strong>Tasks</strong> wat het model moet doen. Je hoeft nog geen modelnaam te kennen.</p>
     <figure class="scherm">
-      <a href="vertalen.png?v=2"><img src="vertalen.png?v=2" width="1280" height="304" style="height:auto" alt="Hugging Face met links het geselecteerde filter Translation en rechts de 20.380 resultaten uitgelicht." loading="lazy"></a>
+      <a href="hf-object-detection.png"><img src="hf-object-detection.png" alt="Hugging Face met links het geselecteerde filter Object Detection en rechts de 8.701 resultaten uitgelicht." loading="lazy"></a>
     </figure>
-    <h3>2. Kies de taal</h3>
-    <p>Kies onder <strong>Languages</strong> de taal waarmee je werkt. Dit filter gebruikt de labels die makers zelf invullen. Vind je niets, zoek dan ook eens zonder taalfilter.</p>
-    <h3>3. Kies waar je het wilt gebruiken</h3>
-    <p>Met <strong>Inference Available</strong> zie je modellen die je direct via een API kunt aanroepen. Wil je het model op je eigen computer draaien? Kies dan onder <strong>Apps</strong> bijvoorbeeld <a href="https://huggingface.co/models?pipeline_tag=translation&amp;language=nl&amp;apps=ollama">Ollama</a>. Dan blijven er 222 over.</p>
+    <h3>2. Kies hoe je het wilt gebruiken</h3>
+    <p>Met <strong>Inference Available</strong> zie je alleen modellen die je direct via een API kunt aanroepen. Draai je het model liever zelf? Sla dit filter dan over.</p>
+    <h3>3. Filter verder op wat jij belangrijk vindt</h3>
+    <p>Boven de filters staan ook de tabbladen <strong>Main</strong>, <strong>Libraries</strong>, <strong>Languages</strong>, <strong>Licenses</strong> en <strong>Other</strong>. Een paar voorbeelden, steeds samen met Object Detection:</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Extra filters op Hugging Face">
+      <table style="min-width:0">
+        <thead><tr><th scope="col">Wat wil je?</th><th scope="col">Filter</th><th scope="col">Modellen</th></tr></thead>
+        <tbody>
+          <tr><td>Een licentie die commercieel gebruik toestaat</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;license=license:apache-2.0">Licenses → apache-2.0</a></td><td>3.120</td></tr>
+          <tr><td>Een model dat in de browser draait</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;library=transformers.js">Libraries → Transformers.js</a></td><td>85</td></tr>
+          <tr><td>Een klein model</td><td><a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;num_parameters=min:0,max:1B">Main → Parameters, tot 1B</a></td><td>2.981</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Je kunt filters combineren. Ze werken met de gegevens die bij een model zijn ingevuld. Ontbreekt zo’n gegeven, dan valt een geschikt model soms ook weg. Bij modellen voor tekst of spraak is <strong>Languages</strong> handig, bijvoorbeeld om op Nederlands te filteren.</p>
     <h3 id="modelkaart">4. Lees de modelkaart</h3>
-    <p>Een van de vijf modellen is <a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-nl">Helsinki-NLP/opus-mt-en-nl</a>. Op de modelkaart controleer je drie dingen:</p>
+    <p>Een van de twee modellen is <a href="https://huggingface.co/facebook/detr-resnet-50">facebook/detr-resnet-50</a>, het model uit voorbeeld 2. Op de modelkaart controleer je drie dingen:</p>
     <ul>
-      <li><strong>Doet het wat je zoekt?</strong> Dit model vertaalt van Engels naar Nederlands. Voor de andere kant op is er <a href="https://huggingface.co/Helsinki-NLP/opus-mt-nl-en">een apart model</a>.</li>
+      <li><strong>Doet het wat je zoekt?</strong> DETR is getraind op COCO, een verzameling foto’s met een vaste lijst objecten. Personen en paarden horen daarbij.</li>
       <li><strong>Mag je het gebruiken?</strong> De licentie is Apache 2.0, dus ook commercieel gebruik is toegestaan.</li>
       <li><strong>Hoe roep je het aan?</strong> Bij <strong>Inference Providers</strong> zie je welke aanbieder het model draait.</li>
     </ul>
-    <p>Test het daarna met een paar van je eigen foutmeldingen. Een goede score op de modelkaart zegt nog niet hoe het model met jouw teksten omgaat.</p>
-    <p><a href="taken.html">Bekijk alle lokale voorbeelden →</a></p>
+    <p>Test het daarna met een paar van je eigen foto’s. <a href="taken.html">Bekijk alle lokale voorbeelden →</a></p>
 
     <h2 id="openrouter">Hoe zoek je een model op OpenRouter?</h2>
-    <p>Op OpenRouter roep je alle modellen aan via dezelfde API. We zoeken weer een model dat Engelse foutmeldingen naar het Nederlands vertaalt.</p>
+    <p>We zoeken weer een model dat de ruiter en het paard kan vinden. OpenRouter heeft geen filter voor Object Detection. Je begint daarom met wat erin gaat en wat eruit komt.</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen per zoekstap op OpenRouter">
       <table style="min-width:0">
         <thead><tr><th scope="col">Stap</th><th scope="col">Wat kies je?</th><th scope="col">Modellen</th></tr></thead>
         <tbody>
-          <tr><td>1. Invoer en uitvoer</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a></td><td>490</td></tr>
-          <tr><td>2. Toepassing</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;categories=translation">Categories → Translation</a></td><td>37</td></tr>
-          <tr><td>Of zoek op naam</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt"><code>hy-mt</code></a></td><td>3</td></tr>
+          <tr><td>1. Invoer en uitvoer</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions">Image → Decisions</a></td><td>32</td></tr>
+          <tr><td>2. Beschrijving</td><td>Wie geeft een kader terug?</td><td><a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a></td></tr>
         </tbody>
       </table>
     </div>
     <p><small>Aantallen van 29 december 2026. Ze veranderen voortdurend.</small></p>
     <h3>1. Kies wat erin gaat en wat eruit komt</h3>
-    <p>Open <a href="https://openrouter.ai/models">Models</a>. Vink links bij <strong>Input modalities</strong> de optie <strong>Text</strong> aan en kies boven de resultaten het tabblad <strong>Text</strong>.</p>
-    <h3>2. Kies de toepassing</h3>
-    <p>Klap links <strong>Categories</strong> open, klik op <strong>More…</strong> en kies <strong>Translation</strong>. Je ziet nu vooral algemene taalmodellen die ook kunnen vertalen.</p>
+    <p>Open <a href="https://openrouter.ai/models">Models</a> en vink links bij <strong>Input modalities</strong> de optie <strong>Image</strong> aan. Kies daarna boven de resultaten het tabblad <strong>Decisions</strong>. Deze modellen schrijven geen tekst, maar geven bijvoorbeeld een keuze, een score of een kader terug.</p>
     <figure class="scherm">
-      <a href="openrouter-vertalen.png?v=2"><img src="openrouter-vertalen.png?v=2" alt="OpenRouter met links Text en Translation aangevinkt en boven de resultaten het tabblad Text met 37 modellen." loading="lazy"></a>
+      <a href="openrouter-decisions.png"><img src="openrouter-decisions.png" alt="OpenRouter met links Image aangevinkt en boven de resultaten het tabblad Decisions met 32 modellen." loading="lazy"></a>
     </figure>
-    <h3>3. Zoek ook op naam</h3>
-    <p>Niet elk model staat in een categorie. De vertaalmodellen van Tencent ontbreken bijvoorbeeld bij Translation. Wis dat filter en zoek op <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt"><code>hy-mt</code></a>, dan vind je ze wel.</p>
+    <h3>2. Lees de beschrijving</h3>
+    <p>De meeste van deze modellen geven alleen een keuze of een score. In de beschrijving van <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> staat dat het ook <em>bounding boxes</em> teruggeeft. Dat zijn de kaders die we zoeken.</p>
+    <p>Jev werkt anders dan DETR. Je beschrijft zelf wat je zoekt, bijvoorbeeld <code>the rider in the photo</code>, en krijgt daar één kader voor terug. Je krijgt <a href="https://openrouter.ai/docs/guides/community/jev#box-questions">volgens de documentatie</a> ook een kader als het object niet op de foto staat. Vraag daarom in hetzelfde verzoek of het er wel op staat.</p>
+    <h3>3. Filter verder op wat jij belangrijk vindt</h3>
+    <p>Links staan nog veel meer filters. Een paar voorbeelden, steeds samen met Image en Decisions:</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Extra filters op OpenRouter">
+      <table style="min-width:0">
+        <thead><tr><th scope="col">Wat wil je?</th><th scope="col">Filter</th><th scope="col">Modellen</th></tr></thead>
+        <tbody>
+          <tr><td>Je gegevens worden niet bewaard</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;zdr=strict">Zero data retention → Strict</a></td><td>27</td></tr>
+          <tr><td>Verwerking binnen de EU</td><td><a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;region=eu">In-region routing → EU</a></td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Let op wat er wegvalt. Met het EU-filter verdwijnt Jev uit de lijst. Je kunt ook filteren op prijs (<strong>Prompt pricing</strong>), op hoeveel tekst er in één verzoek past (<strong>Context length</strong>) en op aanbieder (<strong>Providers</strong>). Zoek je een taalmodel, dan helpt <strong>Categories</strong>, met toepassingen als Programming en Translation.</p>
     <h3>4. Bekijk de modelpagina</h3>
-    <p>Bij <a href="https://openrouter.ai/tencent/hy-mt2-7b">Hy-MT2 7B</a> controleer je drie dingen:</p>
-    <ul>
-      <li><strong>Doet het wat je zoekt?</strong> Het is een vertaalmodel. Op de <a href="https://huggingface.co/tencent/Hy-MT2-7B">modelkaart bij Hugging Face</a> staat dat het Nederlands ondersteunt.</li>
-      <li><strong>Wat kost het?</strong> $0,074 per miljoen tokens invoer en $0,295 per miljoen tokens uitvoer.</li>
-      <li><strong>Hoe snel is het?</strong> <strong>Latency</strong> is de wachttijd en <strong>Throughput</strong> het aantal tokens per seconde.</li>
-    </ul>
-    <p>Test het daarna met je eigen meldingen. Blijft <code>{name}</code> in <code>File {name} could not be opened</code> bijvoorbeeld intact?</p>
-    <h3>Geen tekst nodig, maar een keuze?</h3>
-    <p>Kies dan bovenaan <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Decisions</a> in plaats van Text. Daar vind je modellen zoals <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a>, die een score per antwoord geven.</p>
+    <p>Op de modelpagina vind je de prijs en de snelheid. Jev 1.16 kost normaal $0,042 per miljoen tokens invoer en de uitvoer is gratis. Bij <strong>Latency</strong> zie je hoe lang je op een antwoord wacht. Test het daarna met je eigen foto’s.</p>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/finetunen-ai/">Finetunen</a></footer>
