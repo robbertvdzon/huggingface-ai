@@ -284,13 +284,12 @@
     <p>Je kunt filters combineren. Samen met Object Detection geeft de licentie <a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;license=license:apache-2.0">Apache 2.0</a> nog 3.120 modellen. Met <a href="https://huggingface.co/models?pipeline_tag=object-detection&amp;library=transformers.js">Transformers.js</a> zijn het er 85. Filters werken met de gegevens die bij een model zijn ingevuld. Ontbreekt zo’n gegeven, dan kan een geschikt model ook wegvallen.</p>
     <p>Boven de resultaten kun je zoeken op naam en sorteren, bijvoorbeeld op het aantal downloads.</p>
     <h3 id="modelkaart">Lees de modelkaart</h3>
-    <p>Een van de twee modellen is <a href="https://huggingface.co/facebook/detr-resnet-50">facebook/detr-resnet-50</a>, het model uit voorbeeld 2. Op de modelkaart controleer je vier dingen:</p>
-    <ul>
-      <li><strong>Doet het wat je zoekt?</strong> DETR is getraind op COCO, een verzameling foto’s met een vaste lijst objecten. Personen en paarden horen daarbij.</li>
-      <li><strong>Mag je het gebruiken?</strong> De licentie is Apache 2.0, dus ook commercieel gebruik is toegestaan.</li>
-      <li><strong>Hoe roep je het aan?</strong> Bij <strong>Inference Providers</strong> zie je welke aanbieder het model draait.</li>
-      <li><strong>Wat kost het en hoe snel is het?</strong> Bij DETR staat dat er niet bij. Je <a href="https://huggingface.co/docs/inference-providers/pricing#hf-inference-cost">betaalt voor de rekentijd</a>, dus meet het met een paar foto’s. Voor bekende taalmodellen heeft Hugging Face wel <a href="https://huggingface.co/inference/models">een overzicht met prijs en snelheid per aanbieder</a>.</li>
-    </ul>
+    <p>Een van de twee modellen is <a href="https://huggingface.co/facebook/detr-resnet-50">facebook/detr-resnet-50</a>, het model uit voorbeeld 2. Op de modelkaart controleer je of het doet wat je zoekt, of je het mag gebruiken en hoe je het aanroept.</p>
+    <figure class="scherm">
+      <a href="hf-modelkaart.png"><img src="hf-modelkaart.png" width="2560" height="1310" style="height:auto" alt="De modelkaart van DETR met drie pijlen: het is getraind op COCO en herkent mensen en paarden, de licentie Apache 2.0 staat zakelijk gebruik toe en bij Inference Providers staat dat je het via een API kunt aanroepen." loading="lazy"></a>
+    </figure>
+    <p>DETR is getraind op COCO, een verzameling foto’s met een vaste lijst objecten. Mensen en paarden horen daarbij.</p>
+    <p>De prijs en snelheid staan er bij DETR niet bij. Je <a href="https://huggingface.co/docs/inference-providers/pricing#hf-inference-cost">betaalt voor de rekentijd</a>, dus meet het met een paar foto’s. Voor bekende taalmodellen heeft Hugging Face wel <a href="https://huggingface.co/inference/models">een overzicht met prijs en snelheid per aanbieder</a>.</p>
 
     <h2 id="openrouter">Hoe zoek je een model op OpenRouter?</h2>
     <p>We zoeken weer een model dat de ruiter en het paard kan vinden. OpenRouter heeft geen filter voor Object Detection. Je begint daarom met wat erin gaat en wat eruit komt.</p>
@@ -304,16 +303,14 @@
       </table>
     </div>
     <p><small>Aantallen van 29 december 2026. Ze veranderen voortdurend.</small></p>
-    <h3>1. Kies wat erin gaat en wat eruit komt</h3>
-    <p>Open <a href="https://openrouter.ai/models">Models</a> en vink links bij <strong>Input modalities</strong> de optie <strong>Image</strong> aan. Kies daarna boven de resultaten het tabblad <strong>Decisions</strong>. Deze modellen schrijven geen tekst, maar geven bijvoorbeeld een keuze, een score of een kader terug.</p>
     <figure class="scherm">
-      <a href="openrouter-decisions.png"><img src="openrouter-decisions.png" alt="OpenRouter met links Image aangevinkt en boven de resultaten het tabblad Decisions met 32 modellen." loading="lazy"></a>
+      <a href="openrouter-filters.png"><img src="openrouter-filters.png" width="2560" height="1280" style="height:auto" alt="De modellenpagina van OpenRouter met drie pijlen: vink links Image aan als invoer, kies boven de resultaten het tabblad Decisions als uitvoer en lees in de beschrijving van Jev 1.16 dat het bounding boxes teruggeeft." loading="lazy"></a>
     </figure>
-    <h3>2. Lees de beschrijving</h3>
+    <h3>Lees de beschrijving</h3>
     <p>De meeste van deze modellen geven alleen een keuze of een score. In de beschrijving van <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> staat dat het ook <em>bounding boxes</em> teruggeeft. Dat zijn de kaders die we zoeken.</p>
     <p>Een filter voor kaders is er niet, en zoeken op <code>bounding boxes</code> levert niets op. Je moet de beschrijvingen dus zelf lezen. Handiger is <a href="https://openrouter.ai/api/v1/models?output_modalities=decisions">de API van OpenRouter</a>: daarmee haal je alle beschrijvingen in één keer op en doorzoek je ze zelf.</p>
     <p>Jev werkt anders dan DETR. Je beschrijft zelf wat je zoekt, bijvoorbeeld <code>the rider in the photo</code>, en krijgt daar één kader voor terug. Je krijgt <a href="https://openrouter.ai/docs/guides/community/jev#box-questions">volgens de documentatie</a> ook een kader als het object niet op de foto staat. Vraag daarom in hetzelfde verzoek of het er wel op staat.</p>
-    <h3>3. Filter verder op wat jij belangrijk vindt</h3>
+    <h3>Filter verder op wat jij belangrijk vindt</h3>
     <p>Ook OpenRouter heeft nog veel meer filters. De uitvoer kies je met de tabbladen boven de resultaten, de rest staat links:</p>
     <div class="scroll" role="region" tabindex="0" aria-label="Alle filters op OpenRouter">
       <table style="min-width:0">
@@ -341,8 +338,12 @@
       </table>
     </div>
     <p>Let op wat er wegvalt als je filters combineert. Van de 32 modellen blijven er 27 over met <a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;zdr=strict">Zero data retention → Strict</a>. Met <a href="https://openrouter.ai/models?input_modalities=image&amp;output_modalities=decisions&amp;region=eu">In-region routing → EU</a> zijn het er nog 2, en daar zit Jev niet bij.</p>
-    <h3>4. Bekijk de modelpagina</h3>
-    <p>Op de modelpagina vind je de prijs en de snelheid. Jev 1.16 kost normaal $0,042 per miljoen tokens invoer en de uitvoer is gratis. Bij <strong>Latency</strong> zie je hoe lang je op een antwoord wacht. Test het daarna met je eigen foto’s.</p>
+    <h3>Bekijk de modelpagina</h3>
+    <p>Op de modelpagina van Jev vind je onder <strong>Providers</strong> de prijs en de snelheid.</p>
+    <figure class="scherm">
+      <a href="openrouter-modelpagina.png"><img src="openrouter-modelpagina.png" width="2130" height="1000" style="height:auto" alt="Het overzicht Providers op de pagina van Jev 1.16 met twee pijlen: de prijs per miljoen tokens en de wachttijd bij Latency." loading="lazy"></a>
+    </figure>
+    <p>Jev kost normaal $0,042 per miljoen tokens invoer. Op het moment van schrijven is dat met korting $0,021. De uitvoer is gratis. Test het daarna met je eigen foto’s.</p>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/finetunen-ai/">Finetunen</a></footer>
