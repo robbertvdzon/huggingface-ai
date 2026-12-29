@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Objecten op een foto herkennen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=c183cfbf1d">
+  <link rel="stylesheet" href="stijl.css?v=5b17a5bc08">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -54,35 +54,32 @@ for item in detecteer(url, threshold=0.8):
         continue
     print(item["label"], round(item["score"], 4), item["box"])
 PYTHON</code></pre>
-<h2>Wat valt er op in deze straat?</h2>
-<p>Hoeveel mensen zie je bij de bus? Kijk ook eens naar de linkerrand van de foto.</p>
+<h2>Wie staat er nog meer op de foto?</h2>
+<p>Je ziet meteen het paard en de ruiter. Kijk ook eens rechtsboven.</p>
 <figure class="detectie straat">
   <div class="paar">
-    <div><strong>Origineel</strong><img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Voetgangers op de stoep voor een stadsbus"></div>
-    <div><strong>Alle zes detecties</strong>
+    <div><strong>Origineel</strong><img width="828" height="1023" src="springruiter.jpg" alt="Springruiter in rode jas springt met een grijs paard over een hindernis op de Olympische Spelen"></div>
+    <div><strong>Alle drie detecties</strong>
       <div class="kaders">
-        <img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Voetgangers op de stoep voor een stadsbus">
-        <span class="kader tie" style="left:34.321%;top:43.981%;width:2.222%;height:4.815%" title="stropdas · 85,64%"><b>stropdas</b></span>
-        <span class="kader person" style="left:27.284%;top:37.500%;width:15.062%;height:41.944%" title="persoon · 99,90%"><b>persoon</b></span>
-        <span class="kader person" style="left:82.469%;top:36.481%;width:17.407%;height:45.556%" title="persoon · 99,94%"><b>persoon</b></span>
-        <span class="kader person" style="left:0.000%;top:51.481%;width:9.136%;height:30.000%" title="persoon · 98,62%"><b>persoon</b></span>
-        <span class="kader person" style="left:6.790%;top:36.852%;width:23.210%;height:46.944%" title="persoon · 99,96%"><b>persoon</b></span>
-        <span class="kader bus" style="left:4.074%;top:21.296%;width:95.309%;height:47.037%" title="bus · 99,96%"><b>bus</b></span>
+        <img width="828" height="1023" src="springruiter.jpg" alt="Springruiter in rode jas springt met een grijs paard over een hindernis op de Olympische Spelen">
+        <span class="kader person" style="left:78.502%;top:0.098%;width:16.908%;height:12.512%" title="persoon · 99,73%"><b>persoon</b></span>
+        <span class="kader person" style="left:37.319%;top:13.978%;width:47.343%;height:42.229%" title="persoon · 98,35%"><b>persoon</b></span>
+        <span class="kader horse" style="left:31.280%;top:33.529%;width:60.024%;height:56.305%" title="paard · 99,95%"><b>paard</b></span>
       </div>
     </div>
   </div>
-  <figcaption>Foto van <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">Ultralytics</a> · 810 × 1080 pixels</figcaption>
+  <figcaption>Foto: <a href="https://www.flickr.com/photos/cmaccubbin/2820097248/">‘Cleared’ van cmaccubbin</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, kaders toegevoegd · 828 × 1023 pixels</figcaption>
 </figure>
-<p>Hetzelfde model vindt een bus, vier personen en een stropdas. Het kleine oranje kader valt binnen een groter kader. Een object kan dus onderdeel zijn van een ander object. De stropdas kreeg een score van 0,8564. Verhoog je de drempel van 0,8 naar 0,9, dan verdwijnt alleen die detectie.</p>
-<h3>Probeer de straatfoto op je Mac</h3>
-<p>Dit commando laat alle objecten met een score vanaf 0,8 zien. Verander <code>threshold=0.8</code> in <code>threshold=0.9</code> om het verschil te zien.</p>
+<p>Hetzelfde model vindt een paard en twee personen. De kaders van het paard en de ruiter overlappen elkaar, want DETR zoekt elk object apart. De ruiter kreeg een score van 0,9835 en de persoon op de achtergrond zelfs 0,9973. Verhoog je de drempel van 0,8 naar 0,99, dan verdwijnt dus juist de ruiter. Een strengere drempel geeft niet vanzelf een beter resultaat.</p>
+<h3>Probeer de springruiter op je Mac</h3>
+<p>Dit commando laat alle objecten met een score vanaf 0,8 zien. Verander <code>threshold=0.8</code> in <code>threshold=0.99</code> om het verschil te zien.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
 import torch
 from transformers import pipeline
 torch.set_num_threads(1)
 detecteer = pipeline("object-detection", model="facebook/detr-resnet-50",
     model_kwargs={"use_pretrained_backbone": False}, device="cpu", use_fast=True)
-url = "https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg"
+url = "https://robbertvdzon.github.io/huggingface-ai/springruiter.jpg"
 for item in detecteer(url, threshold=0.8):
     print(item["label"], round(item["score"], 4), item["box"])
 PYTHON</code></pre>

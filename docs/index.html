@@ -6,7 +6,7 @@
   <title>Zoveel soorten AI-modellen, en we laten ze alleen tekst schrijven · Robbert van der Zon</title>
   <meta name="description" content="Zo vind je met Hugging Face en OpenRouter een AI-model dat bij je taak past. Met voorbeelden voor e-mails indelen, objecten herkennen en stroomverbruik voorspellen.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=modelkeuze2">
+  <link rel="stylesheet" href="stijl.css?v=5b17a5bc08">
 </head>
 <body>
 <header>
@@ -66,27 +66,25 @@
 
     <h3>Voorbeeld 2 · Object Detection</h3>
     <p>Een chatmodel kan in woorden beschrijven wat er op een foto staat. <a href="https://huggingface.co/facebook/detr-resnet-50">DETR met ResNet-50 van Facebook</a> is een model voor <strong>Object Detection</strong>. Het geeft per herkend object een label, een score en vier coördinaten. Daarmee kan je applicatie een kader om het object tekenen.</p>
-    <figure class="modelproef" aria-label="DETR herkent een bus, vier personen en een stropdas">
+    <figure class="modelproef" aria-label="DETR herkent een paard en twee personen">
       <div class="foto">
-        <span class="soort-io">Invoer · straatfoto zonder prompt</span>
-        <img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Voetgangers op de stoep voor een stadsbus">
+        <span class="soort-io">Invoer · foto zonder prompt</span>
+        <img width="828" height="1023" src="springruiter.jpg" alt="Springruiter in rode jas springt met een grijs paard over een hindernis op de Olympische Spelen">
       </div>
       <div class="modelnaam"><a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a></div>
       <div class="foto">
         <span class="soort-io">Uitvoer · labels, scores en coördinaten</span>
         <div class="kaders">
-          <img width="810" height="1080" src="https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg" alt="Kaders om de bus, vier personen en een stropdas">
-        <span class="kader tie" style="left:34.321%;top:43.981%;width:2.222%;height:4.815%" title="stropdas · 85,64%"><b>stropdas</b></span>
-        <span class="kader person" style="left:27.284%;top:37.500%;width:15.062%;height:41.944%" title="persoon · 99,90%"><b>persoon</b></span>
-        <span class="kader person" style="left:82.469%;top:36.481%;width:17.407%;height:45.556%" title="persoon · 99,94%"><b>persoon</b></span>
-        <span class="kader person" style="left:0.000%;top:51.481%;width:9.136%;height:30.000%" title="persoon · 98,62%"><b>persoon</b></span>
-        <span class="kader person" style="left:6.790%;top:36.852%;width:23.210%;height:46.944%" title="persoon · 99,96%"><b>persoon</b></span>
-        <span class="kader bus" style="left:4.074%;top:21.296%;width:95.309%;height:47.037%" title="bus · 99,96%"><b>bus</b></span>
+          <img width="828" height="1023" src="springruiter.jpg" alt="Kaders om het paard, de ruiter en iemand op de achtergrond">
+        <span class="kader person" style="left:78.502%;top:0.098%;width:16.908%;height:12.512%" title="persoon · 99,73%"><b>persoon</b></span>
+        <span class="kader person" style="left:37.319%;top:13.978%;width:47.343%;height:42.229%" title="persoon · 98,35%"><b>persoon</b></span>
+        <span class="kader horse" style="left:31.280%;top:33.529%;width:60.024%;height:56.305%" title="paard · 99,95%"><b>paard</b></span>
         </div>
       </div>
     </figure>
-    <p>Op deze <a href="https://github.com/ultralytics/assets/blob/main/im/bus.jpg">foto van Ultralytics</a> herkent DETR een bus, vier personen en zelfs een stropdas. Voor de bus geeft het model het label <code>bus</code>, een score van 99,96% en de punten <code>(33, 230)</code> en <code>(805, 738)</code>. Met die twee hoeken tekent de browser het blauwe kader.</p>
-    <p><a href="beeld.html">Probeer het met de straatfoto en een foto van twee katten →</a></p>
+    <p class="fotobron">Foto: <a href="https://www.flickr.com/photos/cmaccubbin/2820097248/">‘Cleared’ van cmaccubbin</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, kaders toegevoegd</p>
+    <p>Op deze foto van de Olympische Spelen van 2008 herkent DETR het paard, de ruiter en zelfs iemand op de achtergrond. Voor het paard geeft het model het label <code>horse</code>, een score van 99,95% en de punten <code>(259, 343)</code> en <code>(756, 919)</code>. Met die twee hoeken tekent de browser het blauwe kader.</p>
+    <p><a href="beeld.html">Probeer het met de springruiter en een foto van twee katten →</a></p>
 
     <h3>Voorbeeld 3 · Time Series Forecasting</h3>
     <p>Hoeveel elektriciteit heeft Nederland morgen om acht uur ’s ochtends nodig? Met een model voor <strong>Time Series Forecasting</strong> kun je toekomstige waarden voorspellen op basis van historische gegevens. Voor dit voorbeeld geven we <a href="https://huggingface.co/amazon/chronos-2">Amazon Chronos-2</a> een jaar aan Nederlandse stroomgegevens en buitentemperaturen, aangevuld met de dag van de week en de weersverwachting voor morgen. We laten het model voor ieder uur van 1 oktober 2025 een voorspelling doen en vergelijken die met het werkelijke verbruik. De gemiddelde absolute afwijking is die dag <strong>1,56%</strong>.</p>
@@ -100,10 +98,10 @@
     </figure>
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
 
-    <h2 id="taken">40 toepassingen op Hugging Face en OpenRouter</h2>
-    <p>Wil je een e-mail doorsturen naar de juiste afdeling? Dan wil je per afdeling een score. Wil je alvast een antwoord opstellen? Dan wil je tekst. Dezelfde mail gaat erin, maar je zoekt twee verschillende modellen.</p>
-    <p>Op <strong>Hugging Face</strong> kies je onder <em>Tasks</em> wat het model moet doen. Op <strong>OpenRouter</strong> lees je de pijl als <em>invoer → uitvoer</em>. Vink links bij <em>Input modalities</em> de invoer aan en kies boven de resultaten het tabblad dat onder de pijl staat. Voor het doorsturen van een mail kies je bijvoorbeeld links <em>Text</em> en bovenaan <em>Decisions</em>.</p>
-    <p>Klik op de taak of de pijl om de gefilterde lijst te openen. Een categorie zoals Translation kan andere resultaten geven dan zoeken op de naam van een vertaalmodel. De modelnaam ernaast brengt je naar een concreet voorbeeld. Bij ‘via prompt’ beschrijf je de taak zelf. Een streepje betekent dat er voor die taak geen apart OpenRouter-filter is. De voorbeelden zijn gekozen op basis van de modelbeschrijvingen. Test zelf hoe goed ze met jouw gegevens werken.</p>
+    <h2 id="taken">Welk model past bij jouw taak?</h2>
+    <p>Hieronder staat een selectie van toepassingen, met per toepassing waar je op Hugging Face en OpenRouter kunt zoeken. Er zijn er veel meer, maar zo krijg je een idee van wat er kan.</p>
+    <p>Zoek links wat je wilt doen en klik op de taak of de pijl. Je krijgt dan meteen een lijst met passende modellen. Staat er een modelnaam bij, dan is dat een voorbeeld om mee te beginnen. Test wel zelf hoe goed het met jouw gegevens werkt.</p>
+    <p>Een streepje betekent dat OpenRouter voor die taak geen filter heeft. Bij ‘via prompt’ gebruik je een algemeen model en beschrijf je de taak zelf.</p>
 
     <h3 id="groep-1">Tekst schrijven en begrijpen</h3>
     <div class="scroll" role="region" tabindex="0" aria-labelledby="groep-1">

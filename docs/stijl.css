@@ -171,13 +171,10 @@ blockquote dd { margin: 0; }
 .kaders { position: relative; }
 .kader { position: absolute; color: #ffe15a; border: 3px solid; box-shadow: 0 0 0 1px #0009; }
 .kader b { z-index: 2; white-space: nowrap; position: absolute; top: -2px; left: -2px; background: #ffe15a; color: #172f32; font: bold .76rem/1.4 system-ui; padding: 1px 5px; }
-.kader.bus { color: #63e3ff; }
-.bus b { background: #63e3ff; }
-.kader.tie { z-index: 1; color: #ff8e47; border-width: 2px; }
-.tie b { background: #ff8e47; left: 100%; top: 0; font-size: .68rem; }
+.kader.horse { color: #63e3ff; }
+.horse b { background: #63e3ff; }
 .person b { top: auto; bottom: 100%; font-size: .68rem; }
-.kader.person:nth-of-type(3) b { left: auto; right: -2px; }
-.kader.person:nth-of-type(4) b { top: 100%; bottom: auto; transform: translateY(60%); }
+.fotobron { font-size: .85rem; margin-top: -.6rem; }
 .detectie figcaption { font-size: .85rem; margin-top: .5rem; }
 @media (max-width: 700px) { .paar { grid-template-columns: 1fr; } }
 
