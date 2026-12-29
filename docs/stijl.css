@@ -225,11 +225,24 @@ blockquote dd { margin: 0; }
 .scroll .uurwaarden { min-width: 38rem; font-variant-numeric: tabular-nums; }
 .uurwaarden :is(th,td):not(:first-child) { text-align: right; }
 
-.scroll .modelkeuze { min-width: 46rem; table-layout: fixed; }
-.modelkeuze th:first-child { width: 34%; }
-.modelkeuze th:nth-child(2) { width: 30%; }
+.scroll .modelkeuze { min-width: 58rem; table-layout: fixed; }
+.modelkeuze thead th { width: 19%; }
+.modelkeuze thead th:first-child { width: 22%; }
+.modelkeuze thead th:nth-child(4) { width: 22%; }
 .modelkeuze th[scope="row"] { background: transparent; font-weight: 400; }
 .modelkeuze small { display: block; margin-top: .2rem; }
+@media (max-width: 44rem) {
+  .scroll .modelkeuze { min-width: 0; }
+  .modelkeuze, .modelkeuze tbody { display: block; }
+  .modelkeuze thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .modelkeuze tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .modelkeuze tbody :is(th,td) { display: block; width: auto; padding: 0; border: 0; }
+  .modelkeuze tbody th[scope="row"] { grid-column: 1 / -1; font-weight: 700; }
+  .modelkeuze td::before { display: block; font-size: .8rem; opacity: .75; }
+  .modelkeuze td:nth-child(2)::before { content: "Hugging Face"; }
+  .modelkeuze td:nth-child(4)::before { content: "OpenRouter"; }
+  .modelkeuze td:is(:nth-child(3),:nth-child(5))::before { content: "Voorbeeldmodel"; }
+}
 
 .scroll .meting { min-width: 39rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .meting tbody th { background: transparent; font-weight: 500; }
