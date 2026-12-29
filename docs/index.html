@@ -261,6 +261,7 @@
     </figure>
     <h3>2. Lees de beschrijving</h3>
     <p>De meeste van deze modellen geven alleen een keuze of een score. In de beschrijving van <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> staat dat het ook <em>bounding boxes</em> teruggeeft. Dat zijn de kaders die we zoeken.</p>
+    <p>Een filter voor kaders is er niet, en zoeken op <code>bounding boxes</code> levert niets op. Je moet de beschrijvingen dus zelf lezen. Handiger is <a href="https://openrouter.ai/api/v1/models?output_modalities=decisions">de API van OpenRouter</a>: daarmee haal je alle beschrijvingen in één keer op en doorzoek je ze zelf.</p>
     <p>Jev werkt anders dan DETR. Je beschrijft zelf wat je zoekt, bijvoorbeeld <code>the rider in the photo</code>, en krijgt daar één kader voor terug. Je krijgt <a href="https://openrouter.ai/docs/guides/community/jev#box-questions">volgens de documentatie</a> ook een kader als het object niet op de foto staat. Vraag daarom in hetzelfde verzoek of het er wel op staat.</p>
     <h3>3. Filter verder op wat jij belangrijk vindt</h3>
     <p>Ook OpenRouter heeft nog veel meer filters. De uitvoer kies je met de tabbladen boven de resultaten, de rest staat links:</p>
