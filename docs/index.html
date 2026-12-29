@@ -241,27 +241,37 @@
     <p><a href="taken.html">Bekijk alle lokale voorbeelden →</a></p>
 
     <h2 id="openrouter">Hoe zoek je een model op OpenRouter?</h2>
-    <p>Een foutmelding vertalen, een regel code aanvullen en een werkbon samenvatten. Bij alle drie gaat er tekst in en komt er tekst uit. Hoe vind je dan tussen al die tekstmodellen eentje dat speciaal voor vertalen is gemaakt?</p>
-    <h3>Zoeken op toepassing</h3>
-    <ol>
-      <li>Open <a href="https://openrouter.ai/models">Models</a>. Vink links bij <strong>Input modalities</strong> de optie <strong>Text</strong> aan. Daarmee selecteer je modellen die tekst accepteren.</li>
-      <li>Kies boven de resultaten het tabblad <strong>Text</strong>. Daarmee bepaal je wat je terug wilt krijgen.</li>
-      <li>Klap links <strong>Categories</strong> open en kies <strong>More…</strong>. Vink <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;categories=translation">Translation</a> aan. Hier vind je ook algemene taalmodellen die voor vertalen worden gebruikt.</li>
-    </ol>
+    <p>Op OpenRouter roep je alle modellen aan via dezelfde API. We zoeken weer een model dat Engelse foutmeldingen naar het Nederlands vertaalt.</p>
+    <div class="scroll" role="region" tabindex="0" aria-label="Aantal modellen per zoekstap op OpenRouter">
+      <table style="min-width:0">
+        <thead><tr><th scope="col">Stap</th><th scope="col">Wat kies je?</th><th scope="col">Modellen</th></tr></thead>
+        <tbody>
+          <tr><td>1. Invoer en uitvoer</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text">Text → Text</a></td><td>490</td></tr>
+          <tr><td>2. Toepassing</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;categories=translation">Categories → Translation</a></td><td>37</td></tr>
+          <tr><td>Of zoek op naam</td><td><a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt"><code>hy-mt</code></a></td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small>Aantallen van 29 december 2026. Ze veranderen voortdurend.</small></p>
+    <h3>1. Kies wat erin gaat en wat eruit komt</h3>
+    <p>Open <a href="https://openrouter.ai/models">Models</a>. Vink links bij <strong>Input modalities</strong> de optie <strong>Text</strong> aan en kies boven de resultaten het tabblad <strong>Text</strong>.</p>
+    <h3>2. Kies de toepassing</h3>
+    <p>Klap links <strong>Categories</strong> open, klik op <strong>More…</strong> en kies <strong>Translation</strong>. Je ziet nu vooral algemene taalmodellen die ook kunnen vertalen.</p>
     <figure class="scherm">
-      <a href="openrouter-vertalen.png"><img src="openrouter-vertalen.png" alt="OpenRouter met links Text en Translation aangevinkt en boven de resultaten het tabblad Text geselecteerd." loading="lazy"></a>
-      <figcaption>Linksboven kies je de invoer, boven de resultaten de uitvoer en linksonder de toepassing. Klik op de afbeelding om in te zoomen.</figcaption>
+      <a href="openrouter-vertalen.png?v=2"><img src="openrouter-vertalen.png?v=2" alt="OpenRouter met links Text en Translation aangevinkt en boven de resultaten het tabblad Text met 37 modellen." loading="lazy"></a>
     </figure>
-    <p>Open een modelpagina en lees waar het model voor is ontwikkeld. Tencent beschrijft <a href="https://openrouter.ai/tencent/hy-mt2-7b">Hy-MT2 7B</a> bijvoorbeeld als een vertaalmodel. Controleer of het jouw talenpaar ondersteunt. Probeer ook een melding als <code>File {name} could not be opened</code>. Blijft <code>{name}</code> intact na het vertalen?</p>
-    <h3>En als de categorie ontbreekt?</h3>
-    <p>Voor samenvatten ontbreekt de categorie <em>Summarization</em>. Wis het filter Translation en typ <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=summarize"><code>summarize</code></a> in <strong>Search models</strong>. Zo vind je <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a>. Dat model is speciaal gemaakt om lange teksten in te korten. Via de systeemprompt kun je onder meer taal, lengte en nadruk bepalen.</p>
-    <p>Een zoekwoord werkt vooral goed als het in de modelnaam voorkomt. Bij de vertaalmodellen van Tencent kom je met <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt2"><code>hy-mt2</code></a> verder zodra je de familienaam kent. Wis eerdere filters als een model dat je verwacht ontbreekt.</p>
-    <h3>Van tekst naar een keuze</h3>
-    <p>Neem weer de mail over de lekkende koelkast. Je wilt per afdeling een score. Laat links <strong>Text</strong> aangevinkt, wis de zoekterm en kies bovenaan <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Decisions</a>. Open <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16</a> en klik op <strong>API</strong>. Je geeft de mail en de mogelijke afdelingen mee. Je code kan de hoogste score gebruiken of bij twijfel iemand laten meekijken.</p>
-    <p>Ook bij andere tabbladen helpt het om eerst te bedenken wat je code nodig heeft. Onder <strong>Retrieval</strong> levert <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=embeddings">Embeddings</a> vectoren waarmee je zelf kunt zoeken. Bij <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=rerank">Rerank</a> stuur je een vraag en een lijst met gevonden teksten mee om ze op relevantie te sorteren.</p>
-    <h3>Prijs en snelheid vergelijken</h3>
-    <p>Kies <strong>Table</strong> boven de resultaten. <strong>Context</strong> vertelt hoeveel tokens er in één verzoek passen. <strong>Latency</strong> laat zien hoe lang je op het begin van het antwoord wacht en <strong>Throughput</strong> hoeveel tokens er daarna per seconde volgen. Voor één suggestie in je editor telt vooral de wachttijd. Bij een lang antwoord speelt ook de uitvoersnelheid mee.</p>
-    <p>In de tabel met tekstmodellen staan onder <strong>Input</strong> en <strong>Output</strong> de tarieven voor het lezen en schrijven van tokens. Bij een lange werkbon en een korte samenvatting betaal je vooral voor de invoer als de tarieven vergelijkbaar zijn. Controleer op de modelpagina de eenheid en de aanbieders. Bij beeld en geluid kan de prijs bijvoorbeeld per afbeelding of per seconde gelden.</p>
+    <h3>3. Zoek ook op naam</h3>
+    <p>Niet elk model staat in een categorie. De vertaalmodellen van Tencent ontbreken bijvoorbeeld bij Translation. Wis dat filter en zoek op <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=text&amp;q=hy-mt"><code>hy-mt</code></a>, dan vind je ze wel.</p>
+    <h3>4. Bekijk de modelpagina</h3>
+    <p>Bij <a href="https://openrouter.ai/tencent/hy-mt2-7b">Hy-MT2 7B</a> controleer je drie dingen:</p>
+    <ul>
+      <li><strong>Doet het wat je zoekt?</strong> Het is een vertaalmodel. Op de <a href="https://huggingface.co/tencent/Hy-MT2-7B">modelkaart bij Hugging Face</a> staat dat het Nederlands ondersteunt.</li>
+      <li><strong>Wat kost het?</strong> $0,074 per miljoen tokens invoer en $0,295 per miljoen tokens uitvoer.</li>
+      <li><strong>Hoe snel is het?</strong> <strong>Latency</strong> is de wachttijd en <strong>Throughput</strong> het aantal tokens per seconde.</li>
+    </ul>
+    <p>Test het daarna met je eigen meldingen. Blijft <code>{name}</code> in <code>File {name} could not be opened</code> bijvoorbeeld intact?</p>
+    <h3>Geen tekst nodig, maar een keuze?</h3>
+    <p>Kies dan bovenaan <a href="https://openrouter.ai/models?input_modalities=text&amp;output_modalities=decisions">Decisions</a> in plaats van Text. Daar vind je modellen zoals <a href="https://openrouter.ai/typesafe/jev-1.16">Jev</a>, die een score per antwoord geven.</p>
   </article>
 </main>
 <footer>Robbert van der Zon · Geschreven met Astra · <a href="https://github.com/robbertvdzon/huggingface-ai">Broncode op GitHub</a> · <a href="https://robbertvdzon.github.io/fizzbuzz-ai/">FizzBuzz</a> · <a href="https://robbertvdzon.github.io/finetunen-ai/">Finetunen</a></footer>
