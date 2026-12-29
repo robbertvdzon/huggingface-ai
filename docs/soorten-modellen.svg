@@ -1,59 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 480" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 386" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16">
   <defs>
-    <symbol id="p" viewBox="0 0 60 16" overflow="visible"><path d="M2 8h54M49 2l7 6-7 6"/></symbol>
+    <g id="i0" fill="none" stroke="#b64022" stroke-width="2.4" stroke-linejoin="round"><path d="M8 2h84a7 7 0 0 1 7 7v36a7 7 0 0 1-7 7H36L20 65V52H8a7 7 0 0 1-7-7V9a7 7 0 0 1 7-7z" fill="#fffdf8"/><path d="M42 20a8 8 0 1 1 11 8q-3 2-3 6M50 41v1" stroke-linecap="round" stroke-width="3.2"/></g>
+    <g id="o0" fill="none" stroke="#b64022" stroke-width="2.4" stroke-linecap="round"><rect x="1" y="1" width="98" height="64" rx="6" fill="#fffdf8"/><path d="M14 16h72M14 28h64M14 40h72M14 52h38" stroke-width="3"/></g>
+    <g id="i1" fill="none" stroke="#00675e" stroke-width="2.4" stroke-linejoin="round"><rect x="1" y="1" width="98" height="64" rx="6" fill="#fffdf8"/><path d="M4 5l46 34L96 5"/></g>
+    <g id="o1" fill="#00675e"><rect x="1" y="1" width="98" height="64" rx="6" fill="#fffdf8" stroke="#00675e" stroke-width="2.4"/><rect x="13" y="13" width="72" height="10" rx="2"/><rect x="13" y="28" width="22" height="10" rx="2" opacity=".45"/><rect x="13" y="43" width="13" height="10" rx="2" opacity=".45"/></g>
+    <g id="i2"><rect x="1" y="1" width="98" height="64" rx="6" fill="#fffdf8" stroke="#00675e" stroke-width="2.4"/><g fill="#7fa79f"><rect x="13" y="22" width="48" height="26" rx="4"/><circle cx="24" cy="50" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="80" cy="24" r="5"/><path d="M74 31h12v23H74z"/></g><path d="M18 27h9v8h-9zM32 27h9v8h-9zM46 27h9v8h-9z" fill="#fffdf8"/></g>
+    <g id="o2"><use href="#i2"/><path d="M8 16h58v43H8zM70 14h20v45H70z" fill="none" stroke="#b64022" stroke-width="2.4"/></g>
+    <g id="i3" fill="none" stroke="#00675e" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="98" height="64" rx="6" fill="#fffdf8" stroke-width="2.4"/><path d="M12 10v45h77" stroke="#97ada6" stroke-width="2"/><path d="M17 47l9-17 9 9 10-22 9 17" stroke-width="3"/></g>
+    <g id="o3"><use href="#i3"/><path d="M54 34l9-10 8 8 8-17 8 8" fill="none" stroke="#b64022" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/></g>
   </defs>
-  <g stroke="#cbd5cd"><path d="M0 120h460M0 240h460M0 360h460"/></g>
-
-  <!-- vraag naar tekst -->
-  <g stroke="#b64022" stroke-width="2.2">
-    <path d="M38 22h84a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H66L50 88V74H38a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#fffdf8"/>
-    <use href="#p" x="195" y="42" width="60" height="16"/>
-    <rect x="310" y="16" width="120" height="68" rx="6" fill="#fffdf8"/>
-    <path d="M324 32h92M324 44h84M324 56h92M324 68h50" stroke-width="3"/>
+  <g transform="translate(4 4)">
+    <rect width="256" height="112" rx="9" fill="#f8f6ef" stroke="#b64022" stroke-width="1.6"/>
+    <text x="14" y="22" fill="#b64022">vraag → geschreven antwoord</text>
+    <g transform="translate(16 32) scale(.72)"><use href="#i0"/><path d="M122 33h46m-7-6l7 6-7 6" fill="none" stroke="#b64022" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><use href="#o0" x="190"/></g>
   </g>
-  <text x="80" y="58" font-size="26" font-weight="700" text-anchor="middle" fill="#b64022">?</text>
-
-  <!-- mail naar scores -->
-  <g stroke="#00675e" stroke-width="2.2">
-    <rect x="30" y="137" width="100" height="66" rx="6" fill="#fffdf8"/>
-    <path d="M32 141l48 36 48-36"/>
-    <use href="#p" x="195" y="162" width="60" height="16"/>
+  <g transform="translate(62 92)">
+    <rect width="256" height="112" rx="9" fill="#f8f6ef" stroke="#00675e" stroke-width="1.6"/>
+    <text x="14" y="22" fill="#00675e">e-mail → score per afdeling</text>
+    <g transform="translate(16 32) scale(.72)"><use href="#i1"/><path d="M122 33h46m-7-6l7 6-7 6" fill="none" stroke="#00675e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><use href="#o1" x="190"/></g>
   </g>
-  <g fill="#00675e">
-    <rect x="310" y="141" width="98" height="13" rx="2"/>
-    <g opacity=".45"><rect x="310" y="163" width="26" height="13" rx="2"/><rect x="310" y="185" width="14" height="13" rx="2"/></g>
+  <g transform="translate(120 180)">
+    <rect width="256" height="112" rx="9" fill="#f8f6ef" stroke="#00675e" stroke-width="1.6"/>
+    <text x="14" y="22" fill="#00675e">foto → plek van objecten</text>
+    <g transform="translate(16 32) scale(.72)"><use href="#i2"/><path d="M122 33h46m-7-6l7 6-7 6" fill="none" stroke="#00675e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><use href="#o2" x="190"/></g>
   </g>
-  <g font-size="13" fill="#132d31"><text x="415" y="152" font-weight="700">82%</text><text x="343" y="174">8%</text><text x="331" y="196">7%</text></g>
-
-  <!-- foto naar kaders -->
-  <g stroke="#00675e" stroke-width="2.2">
-    <rect x="30" y="256" width="100" height="70" rx="6" fill="#fffdf8"/>
-    <use href="#p" x="195" y="283" width="60" height="16"/>
-    <rect x="310" y="256" width="120" height="70" rx="6" fill="#fffdf8"/>
-  </g>
-  <g fill="#7fa79f">
-    <rect x="42" y="280" width="50" height="28" rx="4"/><circle cx="53" cy="310" r="5"/><circle cx="81" cy="310" r="5"/>
-    <circle cx="111" cy="284" r="5"/><path d="M105 292h12v23h-12z"/>
-    <rect x="326" y="280" width="54" height="28" rx="4"/><circle cx="338" cy="310" r="5"/><circle cx="368" cy="310" r="5"/>
-    <circle cx="407" cy="284" r="5"/><path d="M401 292h12v23h-12z"/>
-  </g>
-  <g fill="#fffdf8"><path d="M47 285h10v9H47zM62 285h10v9H62zM77 285h10v9H77zM332 285h11v9h-11zM348 285h11v9h-11zM364 285h11v9h-11z"/></g>
-  <g stroke="#b64022" stroke-width="2.2"><rect x="320" y="273" width="66" height="46"/><rect x="395" y="273" width="24" height="46"/></g>
-
-  <!-- meetwaarden naar voorspelling -->
-  <g stroke="#00675e" stroke-width="2.2">
-    <path d="M30 376v66h100" stroke="#97ada6"/>
-    <path d="M36 428l14-22 14 12 16-30 16 24 14-14 16 8" stroke-width="2.8"/>
-    <use href="#p" x="195" y="402" width="60" height="16"/>
-    <path d="M310 376v66h120" stroke="#97ada6"/>
-    <path d="M316 428l12-22 12 12 14-30 12 24" stroke-width="2.8"/>
-    <path d="M366 412l16-16 14 12 14-26 14 14" stroke="#b64022" stroke-width="2.8" stroke-dasharray="2 6"/>
-  </g>
-
-  <g font-size="14.5" fill="#132d31" text-anchor="middle">
-    <text x="80" y="108">vraag</text><text x="370" y="108">geschreven antwoord</text>
-    <text x="80" y="226">e-mail</text><text x="370" y="226">score per afdeling</text>
-    <text x="80" y="347">foto</text><text x="370" y="347">plek van objecten</text>
-    <text x="80" y="466">verbruik tot nu toe</text><text x="370" y="466">verbruik van morgen</text>
+  <g transform="translate(178 268)">
+    <rect width="256" height="112" rx="9" fill="#f8f6ef" stroke="#00675e" stroke-width="1.6"/>
+    <text x="14" y="22" fill="#00675e">verbruik → voorspelling</text>
+    <g transform="translate(16 32) scale(.72)"><use href="#i3"/><path d="M122 33h46m-7-6l7 6-7 6" fill="none" stroke="#00675e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><use href="#o3" x="190"/></g>
   </g>
 </svg>
