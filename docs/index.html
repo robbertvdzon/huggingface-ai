@@ -6,7 +6,7 @@
   <title>Zoveel soorten AI-modellen, en we laten ze alleen tekst schrijven · Robbert van der Zon</title>
   <meta name="description" content="Zo vind je met Hugging Face en OpenRouter een AI-model dat bij je taak past. Met voorbeelden voor e-mails indelen, objecten herkennen en stroomverbruik voorspellen.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=7bf4cc1935">
+  <link rel="stylesheet" href="stijl.css?v=2839e19dd3">
 </head>
 <body>
 <header>
@@ -38,7 +38,7 @@
     <p>Hugging Face deelt modellen in op <a href="https://huggingface.co/models"><em>tasks</em></a> (taken) en onderscheidt er op het moment van schrijven <strong>52</strong>. Een task beschrijft wat een model doet, welke invoer het verwacht en wat je als resultaat terugkrijgt.</p>
     <p>OpenRouter kijkt vooral naar wat erin gaat en wat eruit komt. Er zijn op het moment van schrijven vijf soorten invoer: tekst, afbeeldingen, bestanden, audio en video. Daar staan negen soorten uitvoer tegenover, zoals tekst, afbeeldingen, spraak en <em>decisions</em>, waarbij het model kiest uit mogelijkheden die jij opgeeft. Die indeling is grover: vertalen en samenvatten zijn bij Hugging Face twee verschillende tasks, maar bij OpenRouter allebei tekst naar tekst.</p>
 
-    <p>We beginnen met drie voorbeelden. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
+    <p id="voorbeelden">Hieronder vind je zes voorbeelden: eerst drie uitgebreide en daarna drie korte. Bij elk voorbeeld zie je welk model je kunt gebruiken, wat je het meegeeft en wat je code terugkrijgt.</p>
 
     <h3>Voorbeeld 1 · Text Classification</h3>
     <p>In mijn <a href="https://robbertvdzon.github.io/finetunen-ai/">vorige blog over finetunen</a> wilde ik binnenkomende e-mails van een reparatiedienst automatisch doorsturen naar de juiste afdeling. Je kunt een model als Claude of GPT natuurlijk vragen om te bepalen welke afdeling dat moet zijn. Maar er zijn ook modellen die speciaal ontwikkeld zijn om teksten in categorieën in te delen. Dit noemen we <strong>Text Classification</strong>.</p>
@@ -97,6 +97,23 @@
       <figcaption>De piek viel zoals voorspeld om 19.00 uur. De grootste afwijking zat om 13.00 uur, toen het model de vraag met 534 MW overschatte.</figcaption>
     </figure>
     <p><a href="bezoekers.html">Zelf elektriciteitsverbruik voorspellen →</a></p>
+
+    <h3>Voorbeeld 4 · Token Classification</h3>
+    <p>Stel dat je de contactgegevens uit een e-mail wilt overnemen in een formulier. Een model voor <strong>Token Classification</strong> markeert welke stukjes tekst een e-mailadres, telefoonnummer of plaatsnaam zijn. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> doet dat voor Nederlandse tekst. Uit ‘Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem’ haalt het deze vier gegevens:</p>
+    <pre><code>EMAIL    sam@example.org  10–25
+PHONE    06-12345678      33–44
+ADDRESS  Kerkstraat 12    66–79
+CITY     Haarlem          83–90</code></pre>
+    <p>De getallen zijn de begin- en eindpositie. Zo weet je code precies waar elk gegeven in de e-mail staat.</p>
+    <p><a href="mail.html">Vergelijk het met Qwen en probeer het zelf →</a></p>
+
+    <h3>Voorbeeld 5 · Sentiment bepalen</h3>
+    <p>Met de modellen uit voorbeeld 1 kun je meer dan e-mails doorsturen. Je bepaalt zelf uit welke antwoorden het model kiest, dus je kunt ook vragen of een klant tevreden is. Geef je Nimble de keuze uit positief, negatief en neutraal, dan krijgt ‘Wat een ellende, mijn oven is alweer kapot’ <strong>99,75%</strong> voor negatief. ‘Kan de monteur vrijdag komen?’ krijgt 99,79% voor neutraal.</p>
+    <p><a href="sentiment.html">Probeer het met Jev of Nimble →</a></p>
+
+    <h3>Voorbeeld 6 · Summarization</h3>
+    <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Hier komt dus wel geschreven tekst uit. <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> is er speciaal voor gemaakt, maar een algemeen model als Qwen kan het ook. Controleer wel of de samenvatting klopt. In een werkbon stond dat de klant donderdag teruggebeld wil worden. Qwen maakte daarvan: ‘Bel de klant op donderdag om een nieuwe afspraak te maken.’ De klant had alleen gevraagd om teruggebeld te worden. De reden heeft het model er zelf bij bedacht.</p>
+    <p><a href="samenvatten.html">Vergelijk ScaleDown en Qwen met dezelfde werkbon →</a></p>
 
     <h2 id="taken">Welk model past bij jouw taak?</h2>
     <p>Hieronder staat een selectie van toepassingen waarvoor je op zowel Hugging Face als OpenRouter een model vindt. Er zijn er veel meer, maar zo krijg je een idee van wat er kan.</p>
@@ -189,39 +206,6 @@
       </table>
     </div>
 
-
-    <h2 id="voorbeelden">Wat kun je nog meer met gespecialiseerde modellen?</h2>
-    <p>Hierboven heb je drie voorbeelden gezien en in de tabellen staat wat er nog meer kan. Hieronder vind je nog een paar voorbeelden.</p>
-    <p>Bij elk voorbeeld hoort een eigen pagina met een uitwerking. Daar lees je welk model ik gebruik, wat je het meegeeft en wat je terugkrijgt. Je vindt er ook de commando’s om het zelf op je Mac te proberen.</p>
-    <ul class="proeven">
-      <li>
-        <div class="taaknaam">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 7l10 7L22 7"/></svg>
-          Gegevens uit tekst
-        </div>
-        <h3><a href="mail.html">Contactgegevens vinden</a></h3>
-        <p><b>Ollama · REST</b><br>Laat Qwen contactgegevens omzetten naar JSON. Vergelijk met Token Classification voor de exacte posities.</p>
-        <p class="verder" aria-hidden="true">Bekijk de uitwerking →</p>
-      </li>
-      <li>
-        <div class="taaknaam">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 10v.6m6-.6v.6M8.5 14q3.5 4 7 0"/></svg>
-          Text Classification
-        </div>
-        <h3><a href="sentiment.html">Sentiment bepalen</a></h3>
-        <p><b>OpenRouter of Ollama · REST</b><br>Laat Jev of Nimble dezelfde mail indelen op sentiment en afdeling. Je kiest zelf de labels.</p>
-        <p class="verder" aria-hidden="true">Bekijk de uitwerking →</p>
-      </li>
-      <li>
-        <div class="taaknaam">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4"/></svg>
-          Samenvatten
-        </div>
-        <h3><a href="samenvatten.html">Een werkbon inkorten</a></h3>
-        <p><b>OpenRouter of Ollama · REST</b><br>Vergelijk hoe ScaleDown en Qwen een terugbelafspraak samenvatten.</p>
-        <p class="verder" aria-hidden="true">Bekijk de uitwerking →</p>
-      </li>
-    </ul>
 
     <h2 id="zoeken">Hoe zoek je een model op Hugging Face?</h2>
     <p>Stel dat je applicatie de ruiter en het paard op een foto moet vinden, zoals in voorbeeld 2. Je wilt het model niet zelf draaien, maar aanroepen via de API van Hugging Face. Van de ruim 3,3 miljoen modellen houd je met twee filters er twee over.</p>
