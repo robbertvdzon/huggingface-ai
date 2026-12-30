@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elektriciteitsverbruik voorspellen met Chronos-2 · Robbert van der Zon</title>
+  <title>Time Series Forecasting: stroomverbruik voorspellen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=stroom1">
   <script defer src="kopieer.js"></script>
@@ -18,8 +18,13 @@
 </header>
 <main>
 <article>
-<h1>Hoeveel stroom heeft Nederland <em>op 1 oktober</em> nodig?</h1>
-<p class="soort">Time Series Forecasting · Amazon Chronos-2 op je Mac</p>
+<h1>Time Series Forecasting <em>in de praktijk</em></h1>
+<p>Een <strong>time series</strong>, in het Nederlands een tijdreeks, is een rij metingen op volgorde van tijd. Denk aan het stroomverbruik per uur, de verkoop per dag of het aantal bezoekers per week. Een model voor <strong>Time Series Forecasting</strong> voorspelt hoe zo’n rij verdergaat.</p>
+<p>Je geeft het model geen vraag of prompt, maar een reeks getallen. Je krijgt ook getallen terug. Het model zoekt naar patronen in je cijfers, zoals een piek die elke ochtend terugkomt of minder verbruik in het weekend.</p>
+<p>Je hoeft het model daarvoor niet zelf te trainen. Het heeft al van heel veel andere tijdreeksen geleerd welke patronen vaak voorkomen. Je kunt ook gegevens meegeven die invloed hebben op de uitkomst, zoals de temperatuur.</p>
+<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
+
+<h2>Hoeveel stroom heeft Nederland op 1 oktober nodig?</h2>
 <p>Stel dat je op 30 september wilt weten wanneer de stroomvraag morgen het hoogst is. Wordt het ’s ochtends, als bedrijven opstarten, of ’s avonds, als veel mensen rond dezelfde tijd koken? We laten <a href="https://huggingface.co/amazon/chronos-2">Amazon Chronos-2</a> voor elk uur een voorspelling doen en vergelijken die met de cijfers die later zijn gepubliceerd.</p>
 <figure class="stroom">
       <strong>Nederland · woensdag 1 oktober 2025</strong>
