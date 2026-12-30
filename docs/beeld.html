@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Objecten op een foto herkennen · Robbert van der Zon</title>
+  <title>Object Detection: objecten op een foto vinden · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=5b17a5bc08">
   <script defer src="kopieer.js"></script>
@@ -18,10 +18,17 @@
 </header>
 <main>
 <article>
-<h1>Wat herkent een model op een foto?</h1>
-<p class="soort">Object Detection · DETR op je Mac</p>
-<p>Geef <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a> een foto en je krijgt per object een label, een score en vier coördinaten. De browser tekent er hieronder een kader mee. Je hebt geen prompt nodig.</p>
-<p>Voor de twee losse commando’s heb je <a href="https://docs.astral.sh/uv/">uv</a> nodig. Installeer het zo nodig met <code>brew install uv</code>. Plak het commando van je keuze in Terminal. De eerste keer download je ook het model en de benodigde pakketten.</p>
+<h1>Object Detection <em>in de praktijk</em></h1>
+<p>Een model voor <strong>Object Detection</strong> zoekt objecten op een foto. Het vertelt niet alleen wat er op staat, maar ook waar. Denk aan auto’s tellen op een parkeerplaats, controleren of een schap leeg is of zien of er iemand op een camerabeeld staat.</p>
+<p>Je geeft het model alleen een foto, zonder vraag of prompt. Voor elk object krijg je drie dingen terug:</p>
+<ul>
+  <li><strong>een label:</strong> wat het is, bijvoorbeeld ‘paard’</li>
+  <li><strong>een score:</strong> hoe zeker het model is</li>
+  <li><strong>vier coördinaten:</strong> de plek op de foto, waarmee je code een kader kan tekenen</li>
+</ul>
+<p>Het model herkent alleen objecten die het tijdens de training heeft geleerd. Bij <a href="https://huggingface.co/facebook/detr-resnet-50">DETR</a>, het model op deze pagina, is dat een vaste lijst van alledaagse dingen, zoals mensen, dieren, auto’s en meubels. Zoek je iets wat daar niet op staat, dan heb je een ander model nodig of moet je zelf trainen.</p>
+<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
+
 <h2>Waar liggen de twee katten?</h2>
 <figure class="detectie katten">
   <div class="paar">
@@ -41,6 +48,7 @@
 cat 0.9987 {'xmin': 345, 'ymin': 23, 'xmax': 640, 'ymax': 368}</code></pre>
 <p>De oorsprong ligt linksboven in de foto. Het kader van de linkerkat begint 13 pixels naar rechts en 52 pixels naar beneden. Het eindigt bij (314, 470). Op een kleiner scherm schalen de kaders mee met de foto.</p>
 <h3>Probeer de kattenfoto op je Mac</h3>
+<p>Je hebt hiervoor <a href="https://docs.astral.sh/uv/">uv</a> nodig. Installeer het zo nodig met <code>brew install uv</code>. Plak daarna het commando in Terminal. De eerste keer download je ook het model en de benodigde pakketten.</p>
 <p>Dit commando toont alleen de katten. Verwijder de regels met <code>if</code> en <code>continue</code> om ook de andere objecten te zien.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 --with torchvision==0.23.0 --with timm --with pillow python - &lt;&lt;'PYTHON'
 import torch
