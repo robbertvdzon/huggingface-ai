@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Een werkbon inkorten · Robbert van der Zon</title>
+  <title>Summarization: een werkbon samenvatten · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=a39811d287">
   <script defer src="kopieer.js"></script>
@@ -18,16 +18,20 @@
 </header>
 <main>
 <article>
-<h1>Een werkbon inkorten</h1>
-<p class="soort">Summarization · OpenRouter of Ollama via REST</p>
-<p>De monteur kwam dinsdag langs. De klant wil donderdag teruggebeld worden. Welke dag moet de planning in de agenda zetten? Probeer dezelfde werkbon met een gespecialiseerd samenvattingsmodel en een algemeen taalmodel.</p>
-<p>Kies één van de twee routes. Beide gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h1>Summarization <em>in de praktijk</em></h1>
+<p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Denk aan een werkbon, een lang mailgesprek of het verslag van een vergadering.</p>
+<p>Je geeft het model de tekst en eventueel een instructie, zoals de maximale lengte, de taal of wat er in ieder geval in moet staan. Je krijgt geschreven tekst terug, net als bij Claude of GPT. Het verschil is dat dit model speciaal voor samenvatten is gemaakt.</p>
+<p>Controleer wel of de samenvatting klopt. Het model kan iets belangrijks weglaten of er iets bij verzinnen.</p>
+<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
+
 <h2>Via OpenRouter met ScaleDown Summarize</h2>
-<p>Op Hugging Face heet deze taak <a href="https://huggingface.co/models?pipeline_tag=summarization">Summarization</a>. OpenRouter biedt hiervoor <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a> aan. Dit model is speciaal gemaakt om teksten in te korten. Op de modelpagina staat wat je per token betaalt. Gebruik de fictieve werkbon hieronder, want de tekst gaat naar OpenRouter en ScaleDown.</p>
+<p>Op OpenRouter vind je hiervoor <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a>. Op de modelpagina staat wat je per token betaalt. Gebruik de fictieve werkbon hieronder, want de tekst gaat naar OpenRouter en ScaleDown.</p>
+<p>De voorbeelden op deze pagina gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
 <h3>Je API-sleutel invoeren</h3>
 <p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
 <pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
 <h3>Wat moet de planning doen?</h3>
+<p>De monteur kwam dinsdag langs en de klant wil donderdag teruggebeld worden. We vragen het model om alleen op te schrijven wat er nog moet gebeuren.</p>
 <p>Geef in <code>system</code> aan wat er in de samenvatting moet staan. De werkbon zelf gaat in <code>user</code>.</p>
 <pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \

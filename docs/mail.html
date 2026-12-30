@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contactgegevens uit een mail halen · Robbert van der Zon</title>
+  <title>Token Classification: contactgegevens uit een e-mail halen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=a39811d287">
   <script defer src="kopieer.js"></script>
@@ -18,9 +18,37 @@
 </header>
 <main>
 <article>
-<h1>Contactgegevens uit een mail halen</h1>
-<p class="soort">Contactgegevens · Ollama en REST</p>
-<p>Voor het vullen van een formulier kun je <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> vragen om JSON. Dit model genereert tekst. Wil je voor <strong>Token Classification</strong> ook de exacte posities in de bronzin? Daarvoor staat onderaan een aparte proef met een gespecialiseerd model.</p><h3>Eenmalig op je Mac</h3>
+<h1>Token Classification <em>in de praktijk</em></h1>
+<p>Een model voor <strong>Token Classification</strong> zoekt bepaalde gegevens in een tekst, zoals namen, telefoonnummers of adressen. Een <em>token</em> is een woord of een stukje daarvan. Het model geeft elk stukje een label, bijvoorbeeld ‘telefoonnummer’ of ‘plaats’.</p>
+<p>Je geeft het model alleen de tekst. Je krijgt per gegeven het label, een score en de plek in de tekst terug. Het model schrijft zelf niets, dus je code haalt de gegevens letterlijk uit het origineel.</p>
+<p>Dat is handig om een formulier in te vullen, of om persoonsgegevens onleesbaar te maken.</p>
+<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
+
+<h2>Contactgegevens uit een e-mail halen</h2>
+<p>Stel dat een klant dit bericht stuurt: ‘Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem’. <a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a>, een model voor Nederlandse tekst, vindt daarin vier gegevens:</p>
+<pre><code>EMAIL sam@example.org 10 25 0.9654
+PHONE 06-12345678 33 44 0.9703
+ADDRESS Kerkstraat 12 66 79 0.8887
+CITY Haarlem 83 90 0.9649</code></pre>
+<p>Op elke regel staan het label, de gevonden tekst, de begin- en eindpositie en de score. Het telefoonnummer staat dus op positie 33 tot 44.</p>
+<h3>Zelf proberen op je Mac</h3>
+<p>Je hebt hiervoor <a href="https://docs.astral.sh/uv/">uv</a> nodig. Installeer het zo nodig met <code>brew install uv</code>. Plak daarna het commando in Terminal. De eerste keer download je ook het model en de benodigde pakketten.</p>
+<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
+from transformers import AutoTokenizer, pipeline
+naam = "LokaalHub/nl-lokaal-middel"
+tokenizer = AutoTokenizer.from_pretrained(naam, trim_offsets=False)
+herken = pipeline("token-classification", model=naam,
+    tokenizer=tokenizer, aggregation_strategy="simple", device="cpu")
+tekst = "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"
+for groep in herken(tekst):
+    begin, eind = groep["start"], groep["end"]
+    print(groep["entity_group"], tekst[begin:eind], begin, eind, round(float(groep["score"]), 4))
+PYTHON</code></pre>
+<p>Zet je eigen zin in <code>tekst</code> om te zien wat het model daarin vindt.</p>
+
+<h2>Ter vergelijking: Qwen</h2>
+<p>Je kunt ook een algemeen model als <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> vragen om de gegevens als JSON terug te geven. Qwen schrijft ze dan opnieuw op en geeft geen posities.</p>
+<h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
 <p>Ollama laadt het model bij de eerste aanvraag. De voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando, installeer het dan met <code>brew install jq</code>.</p>
@@ -41,20 +69,7 @@
   "straat": "Kerkstraat 12",
   "plaats": "Haarlem"
 }</code></pre>
-<p>Controleer voor gebruik of de waarden letterlijk in het oorspronkelijke bericht staan. Verwijder het telefoonnummer eens en kijk of je daarvoor <code>null</code> terugkrijgt.</p><details><summary>Token Classification met posities via Transformers</summary>
-<p>Voor deze vergelijking gebruik je <a href="https://docs.astral.sh/uv/">uv</a>. Installeer het zo nodig met <code>brew install uv</code>. De Python-code tussen de twee markeringen draait lokaal.</p>
-<pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
-from transformers import AutoTokenizer, pipeline
-naam = "LokaalHub/nl-lokaal-middel"
-tokenizer = AutoTokenizer.from_pretrained(naam, trim_offsets=False)
-herken = pipeline("token-classification", model=naam,
-    tokenizer=tokenizer, aggregation_strategy="simple", device="cpu")
-tekst = "Mail naar sam@example.org of bel 06-12345678 voor een afspraak op Kerkstraat 12 in Haarlem"
-for groep in herken(tekst):
-    print(groep["entity_group"], tekst[groep["start"]:groep["end"]])
-PYTHON</code></pre>
-<p><a href="https://huggingface.co/LokaalHub/nl-lokaal-middel">LokaalHub</a> geeft scores per stukje tekst. Transformers voegt bij elkaar horende tokens samen. Met <code>start</code> en <code>end</code> haal je de waarde uit de invoer. Hiervoor is er geen directe Ollama-route.</p></details>
-
+<p>Controleer voor gebruik of de waarden letterlijk in het oorspronkelijke bericht staan. Verwijder het telefoonnummer eens en kijk of je daarvoor <code>null</code> terugkrijgt.</p>
 <p><a class="cta" href="./#voorbeelden">← Alle voorbeelden</a></p>
 </article>
 </main>

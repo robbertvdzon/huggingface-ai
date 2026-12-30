@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Het sentiment van een bericht bepalen · Robbert van der Zon</title>
+  <title>Sentiment van een bericht bepalen · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stijl.css?v=fa83605571">
   <script defer src="kopieer.js"></script>
@@ -18,16 +18,20 @@
 </header>
 <main>
 <article>
-<h1>Het sentiment van een bericht bepalen</h1>
-<p class="soort">Text Classification · OpenRouter of Ollama via REST</p>
-<p>‘Kan de monteur vrijdag komen?’ Voor een klanttevredenheidsrapport is dit een neutraal bericht. Voor de mailrouter hoort het bij Planning. Hoe haal je beide antwoorden uit dezelfde zin?</p>
-<p>Met een beslismodel geef je per vraag een lijst mogelijke antwoorden mee. Probeer het via OpenRouter met Jev of lokaal met Nimble. Beide voorbeelden gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h1>Sentiment bepalen <em>in de praktijk</em></h1>
+<p>Is een klant tevreden, ontevreden of geen van beide? Dat heet het <strong>sentiment</strong> van een bericht. Het is een vorm van <a href="classification.html">Text Classification</a>: je deelt een tekst in bij een van de categorieën die je vooraf kiest. Hier zijn dat positief, neutraal en negatief.</p>
+<p>Je geeft het model het bericht en de drie categorieën, elk met een korte uitleg. Je krijgt de keuze terug, met een score per categorie. Liggen de scores dicht bij elkaar, dan twijfelt het model.</p>
+<p>Zo kun je bijvoorbeeld bijhouden hoe tevreden klanten zijn, of boze berichten als eerste laten beantwoorden.</p>
+<p>Op deze pagina zie je hoe dat werkt met Jev via OpenRouter en met Nimble op je eigen computer.</p>
+
 <h2>Via OpenRouter met Jev 1.16</h2>
-<p>Met <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16 van TypeSafe</a> kun je beide vragen in één REST-verzoek stellen. OpenRouter heeft hiervoor een aparte <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API</a>. Je betaalt per invoertoken. Gebruik de fictieve mail hieronder, want het bericht gaat naar OpenRouter en TypeSafe.</p>
+<p>Met <a href="https://openrouter.ai/typesafe/jev-1.16">Jev 1.16 van TypeSafe</a> kun je meerdere vragen in één REST-verzoek stellen. OpenRouter heeft hiervoor een aparte <a href="https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/">Decisions API</a>. Je betaalt per invoertoken. Gebruik de fictieve mail hieronder, want het bericht gaat naar OpenRouter en TypeSafe.</p>
+<p>De voorbeelden op deze pagina gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
 <h3>Je API-sleutel invoeren</h3>
 <p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
 <pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
 <h3>Twee vragen over één mail</h3>
+<p>‘Kan de monteur vrijdag komen?’ is een neutraal bericht. Maar je wilt misschien ook weten welke afdeling het moet behandelen. Dat kan in hetzelfde verzoek.</p>
 <p>Zet de mail in <code>state</code>. Onder <code>questions</code> geef je elke vraag een eigen naam. Met <code>choice</code> laat je Jev één van de labels uit <code>criteria</code> kiezen. De tekst bij elk label legt uit wanneer het van toepassing is.</p>
 <pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/decisions \
   -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
@@ -98,14 +102,16 @@
   },
   "confidence": 0.9848
 }</code></pre>
-<p>Je applicatie kan <code>choice</code> direct uitlezen. In <code>probabilities</code> staat de verdeling over de opgegeven labels. Verander alleen de tekst in <code>state</code> om de andere twee berichten te proberen.</p>
+<p>Je applicatie kan <code>choice</code> direct uitlezen. In <code>probabilities</code> staat de verdeling over de opgegeven labels. Verander alleen de tekst in <code>state</code> om de andere berichten te proberen.</p>
 <div class="scroll" role="region" tabindex="0" aria-label="Sentimentscores van Nimble">
 <table><thead><tr><th>Bericht</th><th>Keuze</th><th>Score voor die keuze</th></tr></thead><tbody>
 <tr><td>Kan de monteur vrijdag komen?</td><td>neutraal</td><td>99,79%</td></tr>
 <tr><td>De monteur was vriendelijk en alles werkt weer prima!</td><td>positief</td><td>99,94%</td></tr>
 <tr><td>Wat een ellende, mijn oven is alweer kapot.</td><td>negatief</td><td>99,75%</td></tr>
+<tr><td>De monteur kwam te laat, maar mijn oven doet het weer.</td><td>negatief</td><td>59,83%</td></tr>
 </tbody></table>
 </div>
+<p>Bij het laatste bericht twijfelt Nimble: positief kreeg 35,39%. Zo’n bericht kun je door een medewerker laten bekijken.</p>
 <h3>Dezelfde mail, een andere indeling</h3>
 <p>Wil je weten naar welke afdeling de vraag over vrijdag moet? Verander de instructie en de labels. Het model blijft hetzelfde.</p>
 <pre class="terminal"><code>curl -fsS http://localhost:11434/v1/systemone \
