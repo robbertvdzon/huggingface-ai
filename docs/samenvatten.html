@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Summarization: een werkbon samenvatten · Robbert van der Zon</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stijl.css?v=a39811d287">
+  <link rel="stylesheet" href="stijl.css?v=352dc9dd87">
   <script defer src="kopieer.js"></script>
 </head>
 <body>
@@ -21,7 +21,6 @@
 <h1>Summarization <em>in de praktijk</em></h1>
 <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Denk aan een werkbon, een lang mailgesprek of het verslag van een vergadering.</p>
 <p>Je geeft het model de tekst en eventueel een instructie, zoals de maximale lengte, de taal of wat er in ieder geval in moet staan. Je krijgt geschreven tekst terug, net als bij Claude of GPT. Het verschil is dat dit model speciaal voor samenvatten is gemaakt.</p>
-<p>Controleer wel of de samenvatting klopt. Het model kan iets belangrijks weglaten of er iets bij verzinnen.</p>
 <p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
 
 <h2>Via OpenRouter met ScaleDown Summarize</h2>
@@ -32,6 +31,17 @@
 <pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
 <h3>Wat moet de planning doen?</h3>
 <p>De monteur kwam dinsdag langs en de klant wil donderdag teruggebeld worden. We vragen het model om alleen op te schrijven wat er nog moet gebeuren.</p>
+<figure class="modelproef inkorten" aria-label="ScaleDown vat een werkbon van 27 woorden samen in 6 woorden">
+  <div>
+    <span class="soort-io">Invoer · 27 woorden</span>
+    <div class="werkbon"><b>Werkbon</b>De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. <mark>De klant wil donderdag teruggebeld worden</mark>. Een nieuwe afspraak is nog niet gemaakt.</div>
+  </div>
+  <div class="modelnaam"><a href="https://openrouter.ai/scaledown/summarize">ScaleDown</a></div>
+  <div>
+    <span class="soort-io">Uitvoer · 6 woorden</span>
+    <div class="memo">De klant wil donderdag teruggebeld worden.</div>
+  </div>
+</figure>
 <p>Geef in <code>system</code> aan wat er in de samenvatting moet staan. De werkbon zelf gaat in <code>user</code>.</p>
 <pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
@@ -46,9 +56,20 @@
   if .error then error(.error.message)
   else .choices[0].message.content
   end'</code></pre>
-<p>Een goede samenvatting is bijvoorbeeld ‘Bel de klant donderdag terug.’ Controleer of het model van de terugbelafspraak per ongeluk een bezoek maakt of een tijdstip toevoegt.</p>
 <h2>Lokaal met Ollama en Qwen3.5</h2>
 <p><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> is een algemeen multimodaal model. Geef het dezelfde instructie en werkbon en vergelijk welke details beide modellen behouden.</p>
+<figure class="modelproef inkorten" aria-label="Qwen3.5 vat een werkbon van 27 woorden samen in 11 woorden">
+  <div>
+    <span class="soort-io">Invoer · 27 woorden</span>
+    <div class="werkbon"><b>Werkbon</b>De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. <mark>De klant wil donderdag teruggebeld worden</mark>. Een nieuwe afspraak is nog niet gemaakt.</div>
+  </div>
+  <div class="modelnaam"><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a></div>
+  <div>
+    <span class="soort-io">Uitvoer · 11 woorden</span>
+    <div class="memo">Bel de klant op donderdag om een nieuwe afspraak te maken.</div>
+  </div>
+</figure>
+<p>De dag klopt. De toevoeging ‘om een nieuwe afspraak te maken’ is een interpretatie. De klant vroeg alleen om teruggebeld te worden. Controleer dus ook bij korte samenvattingen of het model een toezegging toevoegt.</p>
 <h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
@@ -66,8 +87,6 @@
       {"role": "user", "content": "De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. De klant wil donderdag teruggebeld worden. Een nieuwe afspraak is nog niet gemaakt."}
     ]
   }' | jq -r '.message.content'</code></pre>
-<h3>Is de samenvatting juist?</h3><pre><code>Bel de klant op donderdag om een nieuwe afspraak te maken.</code></pre>
-<p>De dag klopt. De toevoeging ‘om een nieuwe afspraak te maken’ is een interpretatie. De klant vroeg alleen om teruggebeld te worden. Controleer dus ook bij korte samenvattingen of het model een toezegging toevoegt.</p>
 <p><a class="cta" href="./#voorbeelden">← Alle voorbeelden</a></p>
 </article>
 </main>
