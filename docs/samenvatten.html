@@ -21,16 +21,6 @@
 <h1>Summarization <em>in de praktijk</em></h1>
 <p>Een model voor <strong>Summarization</strong> maakt van een lange tekst een korte. Denk aan een werkbon, een lang mailgesprek of het verslag van een vergadering.</p>
 <p>Je geeft het model de tekst en eventueel een instructie, zoals de maximale lengte, de taal of wat er in ieder geval in moet staan. Je krijgt geschreven tekst terug, net als bij Claude of GPT. Het verschil is dat dit model speciaal voor samenvatten is gemaakt.</p>
-<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
-
-<h2>Via OpenRouter met ScaleDown Summarize</h2>
-<p>Op OpenRouter vind je hiervoor <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a>. Op de modelpagina staat wat je per token betaalt. Gebruik de fictieve werkbon hieronder, want de tekst gaat naar OpenRouter en ScaleDown.</p>
-<p>De voorbeelden op deze pagina gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
-<h3>Je API-sleutel invoeren</h3>
-<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
-<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
-<h3>Wat moet de planning doen?</h3>
-<p>De monteur kwam dinsdag langs en de klant wil donderdag teruggebeld worden. We vragen het model om alleen op te schrijven wat er nog moet gebeuren.</p>
 <figure class="modelproef inkorten" aria-label="ScaleDown vat een werkbon van 27 woorden samen in 6 woorden">
   <div>
     <span class="soort-io">Invoer · 27 woorden</span>
@@ -42,6 +32,16 @@
     <div class="memo">De klant wil donderdag teruggebeld worden.</div>
   </div>
 </figure>
+<p>Op deze pagina zie je hoe dat werkt en hoe je dat zelf kunt proberen.</p>
+
+<h2>Via OpenRouter met ScaleDown Summarize</h2>
+<p>Op OpenRouter vind je hiervoor <a href="https://openrouter.ai/scaledown/summarize">ScaleDown Summarize</a>. Op de modelpagina staat wat je per token betaalt. Gebruik de fictieve werkbon hieronder, want de tekst gaat naar OpenRouter en ScaleDown.</p>
+<p>De voorbeelden op deze pagina gebruiken <code>jq</code> om JSON te lezen. Ontbreekt dit commando op je Mac? Installeer het met <code>brew install jq</code>.</p>
+<h3>Je API-sleutel invoeren</h3>
+<p>Maak een <a href="https://openrouter.ai/settings/keys">API-sleutel</a> aan als je die nog niet hebt. Staat <code>OPENROUTER_API_KEY</code> al in je Terminal? Sla deze stap dan over. Voer anders dit commando uit en plak daarna je sleutel. Tijdens het plakken zie je geen tekens. Druk op Enter.</p>
+<pre class="terminal"><code>read -rs OPENROUTER_API_KEY</code></pre>
+<h3>Wat moet de planning doen?</h3>
+<p>De monteur kwam dinsdag langs en de klant wil donderdag teruggebeld worden. We vragen het model om alleen op te schrijven wat er nog moet gebeuren.</p>
 <p>Geef in <code>system</code> aan wat er in de samenvatting moet staan. De werkbon zelf gaat in <code>user</code>.</p>
 <pre class="terminal"><code>curl -sS https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer ${OPENROUTER_API_KEY:?Voer eerst je API-sleutel in}" \
@@ -56,20 +56,10 @@
   if .error then error(.error.message)
   else .choices[0].message.content
   end'</code></pre>
+<p>Dit komt eruit:</p>
+<pre><code>De klant wil donderdag teruggebeld worden.</code></pre>
 <h2>Lokaal met Ollama en Qwen3.5</h2>
 <p><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a> is een algemeen multimodaal model. Geef het dezelfde instructie en werkbon en vergelijk welke details beide modellen behouden.</p>
-<figure class="modelproef inkorten" aria-label="Qwen3.5 vat een werkbon van 27 woorden samen in 11 woorden">
-  <div>
-    <span class="soort-io">Invoer · 27 woorden</span>
-    <div class="werkbon"><b>Werkbon</b>De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. <mark>De klant wil donderdag teruggebeld worden</mark>. Een nieuwe afspraak is nog niet gemaakt.</div>
-  </div>
-  <div class="modelnaam"><a href="https://huggingface.co/Qwen/Qwen3.5-9B">Qwen3.5</a></div>
-  <div>
-    <span class="soort-io">Uitvoer · 11 woorden</span>
-    <div class="memo">Bel de klant op donderdag om een nieuwe afspraak te maken.</div>
-  </div>
-</figure>
-<p>De dag klopt. De toevoeging ‘om een nieuwe afspraak te maken’ is een interpretatie. De klant vroeg alleen om teruggebeld te worden. Controleer dus ook bij korte samenvattingen of het model een toezegging toevoegt.</p>
 <h3>Eenmalig op je Mac</h3>
 <p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a> of voer <code>ollama serve</code> uit in een apart Terminal-venster. Haal <a href="https://ollama.com/library/qwen3.5:9b">qwen3.5:9b</a> op (7,6 GB). Staat het al in <code>ollama list</code>? Dan kun je deze stap overslaan.</p>
 <pre class="terminal"><code>ollama pull qwen3.5:9b</code></pre>
@@ -87,6 +77,9 @@
       {"role": "user", "content": "De monteur kwam dinsdag voor de oven. Hij had het onderdeel niet bij zich. De klant wil donderdag teruggebeld worden. Een nieuwe afspraak is nog niet gemaakt."}
     ]
   }' | jq -r '.message.content'</code></pre>
+<p>Dit komt eruit:</p>
+<pre><code>Bel de klant op donderdag om een nieuwe afspraak te maken.</code></pre>
+<p>De dag klopt. De toevoeging ‘om een nieuwe afspraak te maken’ is een interpretatie. De klant vroeg alleen om teruggebeld te worden. Controleer dus ook bij korte samenvattingen of het model een toezegging toevoegt.</p>
 <p><a class="cta" href="./#voorbeelden">← Alle voorbeelden</a></p>
 </article>
 </main>
