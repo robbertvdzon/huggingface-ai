@@ -133,23 +133,19 @@
   </table>
 </div>
 <p>Nimble doet het zonder training net zo goed als mijn getrainde Qwen, maar is wel een stuk groter en trager. Jev is duidelijk het beste van de drie en kostte ongeveer één dollarcent voor alle 1.000 e-mails.</p>
-<p>Ter vergelijking: Claude Opus had er 999 goed, maar kostte bijna twee dollar.</p>
-<details>
-<summary>Hoe is dit gemeten?</summary>
-<p>De e-mails zijn verzonnen en voor elke mail ligt vooraf één juiste afdeling vast. De lokale modellen draaiden op een Mac met M1 Max en 64 GB geheugen.</p>
-<p>De tijd is de mediaan van 100 mails die één voor één zijn verwerkt. Bij Jev telt de netwerktijd mee. De kosten zijn de bedragen die OpenRouter voor de 1.000 mails rapporteerde. Met andere mails of instructies kunnen de uitkomsten anders zijn.</p>
-</details>
+<p>Ter vergelijking: Claude Opus had er 999 goed, maar kostte bijna twee dollar voor die 1.000 e-mails.</p>
 
 <h2 id="finetunen">Extra: wordt Nimble ook beter door finetuning?</h2>
-<p>In de vorige blog ging Qwen door finetuning van 279 naar 823 goede e-mails. Werkt dat ook bij Nimble, dat al veel beter begint? Ik combineerde <a href="https://robbertvdzon.github.io/finetunen-ai/methoden/">twee methodes uit die blog</a>: LoRA en een classificatielaag.</p>
+<p>In de vorige blog ging Qwen door finetuning van 279 naar 823 goede e-mails. Werkt dat ook bij Nimble, dat al veel beter begint? Ik combineerde <a href="https://robbertvdzon.github.io/finetunen-ai/methoden/">twee methodes uit die blog</a>: LoRA en een classificatielaag. Ook dit draait weer helemaal lokaal.</p>
   <table aria-label="Goede mails voor en na finetuning">
-    <thead><tr><th scope="col">Goed van de 1.000</th><th scope="col">Voor finetuning</th><th scope="col">Na finetuning</th></tr></thead>
+    <thead><tr><th scope="col">Goed van de 1.000</th><th scope="col">Voor finetuning</th><th scope="col">Na finetuning</th><th scope="col">Tijd per mail</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Qwen</th><td>279</td><td>823</td></tr>
-      <tr><th scope="row">Nimble</th><td>825</td><td><strong>950</strong></td></tr>
+      <tr><th scope="row">Qwen</th><td>279</td><td>823</td><td>0,06 s</td></tr>
+      <tr><th scope="row">Nimble</th><td>825</td><td><strong>950</strong></td><td>2,3 s</td></tr>
     </tbody>
   </table>
-<p>Nimble maakte daarna nog 50 fouten in plaats van 175. Daar waren 2.920 voorbeeldmails voor nodig, veel minder dan de 20.000 bij Qwen. Het voorbereiden en trainen duurde op mijn Mac ruim twee uur.</p>
+<p>Met 950 goede e-mails komt Nimble dicht in de buurt van Jev, dat er 986 goed had. Nimble is wel trager, maar draait op je eigen computer. Je betaalt dus niets per e-mail en je stuurt de e-mails niet naar een andere dienst.</p>
+<p>Voor de training waren 2.920 voorbeeldmails nodig, veel minder dan de 20.000 bij Qwen. Het voorbereiden en trainen duurde op mijn Mac ruim twee uur.</p>
 <p><a class="cta" href="./#voorbeelden">← Alle voorbeelden</a></p>
 </article>
 </main>
