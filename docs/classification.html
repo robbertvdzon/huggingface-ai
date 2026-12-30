@@ -100,19 +100,57 @@
     keuze: .choice,
     percentages: (.probabilities | with_entries(.value |= (. * 100 | round)))
   } end'</code></pre>
+<h3>Hoe lees je de uitkomst?</h3>
+<p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
+<p>Kies de vijfde mail. In de proef kreeg Facturatie 44% en Klantenservice 36%. Verwijder daarna in <code>state</code> de zin over de betaling en voer het commando nog eens uit. Welke afdeling krijgt nu de hoogste score?</p>
+
+<h2 id="lokaal">Zelf proberen met Nimble op je Mac</h2>
+<p><a href="https://huggingface.co/bespokelabs/Bespoke-Nimble-9B">Nimble</a> kiest net als Jev uit de categorieën die je meegeeft, maar draait op je eigen computer. Je hebt dus geen API-sleutel nodig en de mail gaat niet naar een andere dienst.</p>
+<h3>Nimble installeren</h3>
+<p>Start de <a href="https://ollama.com/download/mac">Ollama-app</a>. Je hebt versie 0.35.0 of hoger nodig. Download daarna <a href="https://ollama.com/library/nimble:9b">Nimble</a> (9,3 GB). Ook hier gebruik je <code>jq</code>, dat je installeert met <code>brew install jq</code>.</p>
+<pre class="terminal"><code>ollama pull nimble:9b</code></pre>
+<h3>Laat Nimble een afdeling kiezen</h3>
+<p>Dit commando gebruikt de mail die je hierboven hebt gekozen, met dezelfde vraag en dezelfde zeven afdelingen. Alleen het adres en de naam van het model zijn anders. De eerste keer duurt het wat langer, omdat het model nog moet laden.</p>
+<pre class="terminal"><code id="opdracht-lokaal">curl -sS http://localhost:11434/v1/systemone \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nimble:9b",
+    "state": "Kan de monteur bij zijn bezoek van vrijdag ook even naar de droger kijken?",
+    "questions": {
+      "afdeling": {
+        "type": "choice",
+        "instructions": "Welke afdeling van de reparatiedienst moet deze mail behandelen?",
+        "criteria": {
+          "Inlichtingen": "Diensten, prijzen en voorwaarden",
+          "Nieuwe reparaties": "Een eerste reparatie of bezoek aanvragen",
+          "Planning": "Een bestaande afspraak wijzigen",
+          "Facturatie": "Facturen, betalingen en terugbetalingen",
+          "Nazorg": "Problemen na een eerdere reparatie",
+          "Onderdelen": "Een los onderdeel bestellen of ruilen",
+          "Klantenservice": "Vragen voor meerdere afdelingen"
+        }
+      }
+    }
+  }' | jq -e '
+  if .error then error(.error.message? // .error)
+  else .answers.afdeling | {
+    keuze: .choice,
+    percentages: (.probabilities | with_entries(.value |= (. * 100 | round)))
+  } end'</code></pre>
+<p>Vergelijk de uitkomst met die van Jev. Bij de koelkast kiezen ze allebei Nazorg, Nimble met 70% en Jev met 82%. Bij de vraag over de droger gaan ze uit elkaar: Jev kiest Planning met 92%, maar Nimble twijfelt en kiest Nieuwe reparaties met 55%. Er is al een afspraak, dus Planning is hier de juiste afdeling.</p>
+
 <script>
   const invoer = document.querySelector('#invoer');
-  const opdracht = document.querySelector('#opdracht');
-  const sjabloon = opdracht.textContent;
+  const opdrachten = [...document.querySelectorAll('#opdracht, #opdracht-lokaal')];
+  const sjablonen = opdrachten.map((opdracht) => opdracht.textContent);
   function kiesVoorbeeld() {
-    opdracht.textContent = sjabloon.replace(JSON.stringify(invoer.options[0].value), JSON.stringify(invoer.value));
+    opdrachten.forEach((opdracht, i) => {
+      opdracht.textContent = sjablonen[i].replace(JSON.stringify(invoer.options[0].value), JSON.stringify(invoer.value));
+    });
   }
   invoer.addEventListener('change', kiesVoorbeeld);
   kiesVoorbeeld();
 </script>
-<h3>Hoe lees je de uitkomst?</h3>
-<p>In <code>choice</code> staat de keuze van Jev. Het commando vermenigvuldigt de waarden uit <code>probabilities</code> met 100 en rondt ze af op hele procenten. Een hoge score garandeert geen juiste keuze.</p>
-<p>Kies de vijfde mail. In de proef kreeg Facturatie 44% en Klantenservice 36%. Verwijder daarna in <code>state</code> de zin over de betaling en voer het commando nog eens uit. Welke afdeling krijgt nu de hoogste score?</p>
 
 <h2 id="resultaten">Is een speciaal model beter dan mijn gefinetunede Qwen?</h2>
 <p>In <a href="https://robbertvdzon.github.io/finetunen-ai/">mijn vorige blog</a> trainde ik een klein Qwen-model om e-mails naar de juiste van zeven afdelingen te sturen. De beste versie deed dat bij 823 van de 1.000 testmails goed. Daarvoor had ik wel 20.000 voorbeeldmails nodig.</p>
