@@ -31,6 +31,7 @@ PHONE 06-12345678 33 44 0.9703
 ADDRESS Kerkstraat 12 66 79 0.8887
 CITY Haarlem 83 90 0.9649</code></pre>
 <p>Op elke regel staan het label, de gevonden tekst, de begin- en eindpositie en de score. Het telefoonnummer staat dus op positie 33 tot 44.</p>
+<p>De labels liggen vast in het model. LokaalHub kent er 23, zoals <code>PERSON</code>, <code>IBAN</code> en <code>DATE_OF_BIRTH</code>. Je kiest dus niet zelf welke velden je krijgt, maar je code kan wel alleen de labels gebruiken die je nodig hebt. Zoek je iets anders, zoals een ordernummer, dan moet je het model finetunen of een model als <a href="https://huggingface.co/fastino/gliner2.5-multi-v1">GLiNER</a> gebruiken, waarbij je de labels zelf meegeeft.</p>
 <h3>Zelf proberen op je Mac</h3>
 <p>Je hebt hiervoor <a href="https://docs.astral.sh/uv/">uv</a> nodig. Installeer het zo nodig met <code>brew install uv</code>. Plak daarna het commando in Terminal. De eerste keer download je ook het model en de benodigde pakketten.</p>
 <pre class="terminal"><code>uv run --python 3.12 --with torch==2.8.0 --with transformers==4.57.3 python - &lt;&lt;'PYTHON'
